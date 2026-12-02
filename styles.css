@@ -83,3 +83,29 @@ img[src$="official-logo-transparent.png"]{object-fit:contain;}
 @media (max-width:950px){.v6-journey{grid-template-columns:repeat(3,minmax(0,1fr))}.v3-parent-section{grid-template-columns:1fr}}
 @media (max-width:730px){.v6-journey{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.v6-journey li{border-right:3px solid var(--yellow);padding:12px 12px 18px;min-width:0}.v6-step-image{width:120px}.v6-hero-art{width:100%}.v6-parent-figure{width:min(100%,370px)}.v6-question-footer{align-items:flex-start;flex-direction:column}.v6-final-figure{width:100%}}
 @media (max-width:420px){.v6-journey{grid-template-columns:1fr}.v6-step-image{width:126px}}
+
+/* Targeted homepage revisions: retain brand tokens, other pages and existing layout */
+#questions .v7-question-cards{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;align-items:stretch}
+#questions .v7-question-cards .question-card{min-height:178px;padding:22px;display:flex;align-items:center;justify-content:flex-start;line-height:1.9;font-size:clamp(.94rem,1.08vw,1.05rem);font-weight:750;border-radius:20px}
+.v6-hero-art .hero-caption{background:transparent;border:0;box-shadow:none;margin:0 auto;padding:10px 0 0}
+.v6-journey{direction:rtl}
+.v6-journey li{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px;padding:22px 10px 12px;min-height:237px;border-top:3px solid var(--yellow);border-right:0}
+.v6-journey li:before{position:absolute;top:3px;right:9px;font-size:.81rem;margin:0}
+.v6-journey .v6-step-image{width:min(100%,134px);height:132px;aspect-ratio:auto;object-fit:contain;display:block;margin:10px auto 0}
+.v7-step-label{font-size:.92rem;font-weight:700;line-height:1.9;margin:0;max-width:23ch;flex:1}
+.v6-about-portrait,.v6-about-image{background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;filter:none!important;mix-blend-mode:normal!important}
+.v6-about-image{width:min(100%,430px)!important;object-fit:contain!important}
+.v3-parent-section.v7-parent-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);align-items:center;gap:34px}
+.v7-parent-content{display:flex;flex-direction:column;gap:18px;min-width:0}
+.v7-parent-content>.card{width:100%}
+.v7-parent-grid .v6-parent-figure{grid-column:auto;grid-row:auto;width:100%;max-width:660px;margin:0;justify-self:center;align-self:center;overflow:visible}
+.v7-parent-grid .v6-parent-image{display:block;width:100%!important;max-width:660px!important;max-height:none!important;height:auto!important;object-fit:contain;box-shadow:none!important;border:0!important;background:transparent!important}
+.v6-final-cta .btn--yellow{background:#F0CF16;color:#141412}
+.v6-final-cta .btn--ghost-light{background:transparent;color:#EBEBEB;border:2px solid #EBEBEB}
+.v6-final-cta .btn--ghost-light:hover{background:#EBEBEB;color:#141412}
+.v6-final-cta .v6-final-figure{background:transparent;border:0;box-shadow:none}
+.v6-final-cta .v6-final-art{object-fit:contain;max-height:500px;filter:none!important;mix-blend-mode:normal}
+@media (max-width:1150px){#questions .v7-question-cards{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:950px){.v3-parent-section.v7-parent-grid{grid-template-columns:1fr;gap:14px}.v7-parent-grid .v6-parent-figure{width:min(100%,560px);margin:8px auto 0}.v6-journey li{min-height:220px}}
+@media (max-width:730px){#questions .v7-question-cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}#questions .v7-question-cards .question-card{min-height:122px;padding:20px}.v6-journey li{border-top:3px solid var(--yellow);border-right:0;padding:24px 12px 12px;min-height:210px}.v6-journey li:before{right:12px}.v6-journey .v6-step-image{width:min(100%,118px);height:115px}.v7-parent-grid .v6-parent-image{width:100%!important}}
+@media (max-width:480px){#questions .v7-question-cards{grid-template-columns:1fr}#questions .v7-question-cards .question-card{min-height:92px}.v6-journey{grid-template-columns:1fr}.v6-journey li{min-height:0;padding:24px 12px 20px}.v6-journey .v6-step-image{width:130px;height:120px}.v7-step-label{max-width:none}}
