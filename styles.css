@@ -117,3 +117,9 @@ img[src$="official-logo-transparent.png"]{object-fit:contain;}
  .v7-parent-grid .v6-parent-figure{width:min(100%,880px);max-width:none;margin:0 auto}
  .v7-parent-grid .v6-parent-image{max-width:880px!important}
 }
+
+/* Keep the full closing phrase on the second line of the homepage hero */
+.hero-title-two-lines .hero-title-first,.hero-title-two-lines .hero-title-second{display:block}
+.hero-title-two-lines .hero-title-second{font-size:clamp(1.28rem,3vw,2.7rem);white-space:nowrap;letter-spacing:-.02em}
+.hero-copy:has(.hero-title-two-lines){min-width:0}
+@media (max-width:730px){.hero-title-two-lines .hero-title-second{font-size:clamp(1.28rem,6vw,2rem)}}
