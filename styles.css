@@ -109,3 +109,11 @@ img[src$="official-logo-transparent.png"]{object-fit:contain;}
 @media (max-width:950px){.v3-parent-section.v7-parent-grid{grid-template-columns:1fr;gap:14px}.v7-parent-grid .v6-parent-figure{width:min(100%,560px);margin:8px auto 0}.v6-journey li{min-height:220px}}
 @media (max-width:730px){#questions .v7-question-cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}#questions .v7-question-cards .question-card{min-height:122px;padding:20px}.v6-journey li{border-top:3px solid var(--yellow);border-right:0;padding:24px 12px 12px;min-height:210px}.v6-journey li:before{right:12px}.v6-journey .v6-step-image{width:min(100%,118px);height:115px}.v7-parent-grid .v6-parent-image{width:100%!important}}
 @media (max-width:480px){#questions .v7-question-cards{grid-template-columns:1fr}#questions .v7-question-cards .question-card{min-height:92px}.v6-journey{grid-template-columns:1fr}.v6-journey li{min-height:0;padding:24px 12px 20px}.v6-journey .v6-step-image{width:130px;height:120px}.v7-step-label{max-width:none}}
+
+/* Ensure parent–teen illustration is genuinely 2x the previous desktop display size. */
+@media (min-width:951px){
+ .v3-parent-section.v7-parent-grid{grid-template-columns:1fr;gap:24px}
+ .v7-parent-content{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);align-items:start;gap:28px}
+ .v7-parent-grid .v6-parent-figure{width:min(100%,880px);max-width:none;margin:0 auto}
+ .v7-parent-grid .v6-parent-image{max-width:880px!important}
+}
