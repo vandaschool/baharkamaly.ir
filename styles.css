@@ -125,7 +125,7 @@ img[src$="official-logo-transparent.png"]{object-fit:contain;}
 
 
 /* Homepage hero: slightly smaller headline and larger, lower illustration */
-.hero-title-two-lines{font-size:clamp(1.3rem,2.65vw,2.35rem);font-weight:900;line-height:1.43;letter-spacing:-.02em}
+.hero-title-two-lines{font-size:clamp(1.4rem,2.85vw,2.52rem);font-weight:900;line-height:1.43;letter-spacing:-.02em}
 .hero-title-two-lines > span,.hero-title-two-lines > span > span{font-size:inherit!important;font-weight:inherit!important;font-family:inherit!important;line-height:inherit!important;letter-spacing:inherit!important}
 
 .hero-grid:has(.hero-title-two-lines){grid-template-columns:minmax(0,1.06fr) minmax(0,.94fr);gap:36px}
@@ -135,7 +135,7 @@ img[src$="official-logo-transparent.png"]{object-fit:contain;}
  .hero-grid:has(.hero-title-two-lines) .v6-hero-art{transform:translateY(20px)}
 }
 @media (max-width:730px){
- .hero-title-two-lines{font-size:clamp(1.03rem,4.65vw,1.85rem)}
+ .hero-title-two-lines{font-size:clamp(1.1rem,5vw,1.98rem)}
 
  .hero-grid:has(.hero-title-two-lines){grid-template-columns:1fr}
  .hero-grid:has(.hero-title-two-lines) .v6-hero-art{width:min(100%,500px);transform:translateY(10px)}
