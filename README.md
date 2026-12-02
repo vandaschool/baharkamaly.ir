@@ -5,8 +5,8 @@
 - صفحه اصلی: `index.html`
 - طراحی یکپارچه: `styles.css`
 - تعاملات بدون سرور: `app.js`
-- لوگوی رسمی بدون تغییر: `assets/bahar-kamali-logo.webp`
-- تصویر پرتره‌ای که قبلاً توسط صاحب برند برای سایت تأیید شده است: `images/bahar.png` (موجود در شاخه اصلی و بدون جایگزینی)
+- لوگوی رسمی بسته v3 (PNG بدون ویرایش): `assets/site-images/04_BRAND/site-header-and-footer-official-logo.png`
+- پرتره تصویرسازی‌شده قدیمی `images/bahar.png` در مخزن حفظ شده؛ تصویر واقعی پیشنهادی v3 در `assets/site-images/04_BRAND/home-about-bahar-real-photo-brand-background.webp` است و تا تأیید نهایی فقط در شاخه بازبینی استفاده می‌شود.
 
 ## اجرا
 
