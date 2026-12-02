@@ -1,0 +1,312 @@
+[
+  {
+    "file": "home-hero-main.png",
+    "folder": "01_MAIN_IMAGES",
+    "page": "Home",
+    "section": "Hero اصلی",
+    "purpose": "تصویر اصلی سکشن اول صفحه اصلی",
+    "recommended_use": "Hero image / desktop 40–55% width",
+    "notes": "برای کنار تیتر اصلی «قبل از انتخاب مسیر، خودت را کشف کن»؛ در موبایل زیر متن قرار بگیرد.",
+    "background": "transparent"
+  },
+  {
+    "file": "home-self-discovery-introduction.png",
+    "folder": "01_MAIN_IMAGES",
+    "page": "Home",
+    "section": "خودشناسی شغلی چیست؟",
+    "purpose": "تصویر اصلی معرفی مفهوم خودشناسی شغلی",
+    "recommended_use": "Content illustration",
+    "notes": "کنار توضیح علایق، توانمندی‌ها، ارزش‌ها و فرصت‌ها قرار بگیرد.",
+    "background": "transparent"
+  },
+  {
+    "file": "ages-13-15-discovery-page.png",
+    "folder": "01_MAIN_IMAGES",
+    "page": "Age 13–15 Page",
+    "section": "هیرو یا سکشن معرفی",
+    "purpose": "تصویر اصلی صفحه نوجوانان ۱۳ تا ۱۵ سال",
+    "recommended_use": "Hero/section image",
+    "notes": "برای انتقال حس کشف، تجربه و کنجکاوی؛ کودکانه نشود.",
+    "background": "transparent"
+  },
+  {
+    "file": "ages-16-18-career-path-page.png",
+    "folder": "01_MAIN_IMAGES",
+    "page": "Age 16–18 Page",
+    "section": "هیرو یا سکشن معرفی",
+    "purpose": "تصویر اصلی صفحه نوجوانان ۱۶ تا ۱۸ سال",
+    "recommended_use": "Hero/section image",
+    "notes": "برای انتقال حس شناخت عمیق‌تر و تصمیم‌گیری آگاهانه.",
+    "background": "transparent"
+  },
+  {
+    "file": "parents-guidance-page.png",
+    "folder": "01_MAIN_IMAGES",
+    "page": "Parents Page",
+    "section": "سکشن معرفی والدین",
+    "purpose": "تصویر اصلی صفحه ویژه والدین",
+    "recommended_use": "Hero/section image",
+    "notes": "بهتر است کنار تیتر مربوط به همراهی آگاهانه والدین قرار بگیرد.",
+    "background": "transparent"
+  },
+  {
+    "file": "magazine-learning-resources.png",
+    "folder": "01_MAIN_IMAGES",
+    "page": "Magazine / Blog",
+    "section": "هیرو مجله",
+    "purpose": "تصویر اصلی صفحه مجله، منابع یا مقالات",
+    "recommended_use": "Hero/section image",
+    "notes": "برای صفحه آرشیو مقالات یا بخش منابع استفاده شود.",
+    "background": "transparent"
+  },
+  {
+    "file": "start-contact-first-step.png",
+    "folder": "01_MAIN_IMAGES",
+    "page": "Start / Contact",
+    "section": "CTA یا ارتباط",
+    "purpose": "تصویر اصلی سکشن شروع مسیر یا فرم تماس",
+    "recommended_use": "CTA illustration",
+    "notes": "برای سکشن «از اینجا شروع کن» یا «ارتباط با من».",
+    "background": "transparent"
+  },
+  {
+    "file": "about-coaching-illustration.png",
+    "folder": "01_MAIN_IMAGES",
+    "page": "Coaching Process",
+    "section": "معرفی کوچینگ",
+    "purpose": "تصویر اصلی صفحه یا سکشن فرایند کوچینگ",
+    "recommended_use": "Content illustration",
+    "notes": "برای توضیح اینکه کوچینگ چگونه پیش می‌رود.",
+    "background": "transparent"
+  },
+  {
+    "file": "about-bahar-illustration-mini.png",
+    "folder": "02_SECTION_LINE_ART_DETAILS",
+    "page": "About",
+    "section": "کارت یا سکشن مکمل",
+    "purpose": "نسخه کوچک برای بخش معرفی بهار",
+    "recommended_use": "Card / thumbnail / support image",
+    "notes": "اگر عکس واقعی استفاده نمی‌شود، این فایل را به‌عنوان جایگزین کارت کوچک استفاده کنید.",
+    "background": "transparent"
+  },
+  {
+    "file": "ages-13-15-card-thumbnail.png",
+    "folder": "02_SECTION_LINE_ART_DETAILS",
+    "page": "Home",
+    "section": "کارت ۱۳ تا ۱۵ سال",
+    "purpose": "نسخه کوچک کارت سن ۱۳ تا ۱۵",
+    "recommended_use": "Card / thumbnail / support image",
+    "notes": "برای کارت لینک به صفحه اختصاصی این گروه سنی.",
+    "background": "transparent"
+  },
+  {
+    "file": "ages-16-18-card-thumbnail.png",
+    "folder": "02_SECTION_LINE_ART_DETAILS",
+    "page": "Home",
+    "section": "کارت ۱۶ تا ۱۸ سال",
+    "purpose": "نسخه کوچک کارت سن ۱۶ تا ۱۸",
+    "recommended_use": "Card / thumbnail / support image",
+    "notes": "برای کارت لینک به صفحه اختصاصی این گروه سنی.",
+    "background": "transparent"
+  },
+  {
+    "file": "coaching-process-roadmap.png",
+    "folder": "02_SECTION_LINE_ART_DETAILS",
+    "page": "Coaching Process",
+    "section": "نقشه مسیر",
+    "purpose": "نمایش ۵ مرحله مسیر خودشناسی",
+    "recommended_use": "Card / thumbnail / support image",
+    "notes": "اگر با SVG تعاملی ساخته نشد، این فایل به‌عنوان تصویر راهنما استفاده شود.",
+    "background": "transparent"
+  },
+  {
+    "file": "coaching-process-steps-mini.png",
+    "folder": "02_SECTION_LINE_ART_DETAILS",
+    "page": "Home / Coaching Process",
+    "section": "کارت کوچک فرایند",
+    "purpose": "نسخه کوچک از فرایند کوچینگ",
+    "recommended_use": "Card / thumbnail / support image",
+    "notes": "برای پیش‌نمایش فرایند در صفحه اصلی.",
+    "background": "transparent"
+  },
+  {
+    "file": "contact-cta-envelope-and-plane.png",
+    "folder": "02_SECTION_LINE_ART_DETAILS",
+    "page": "Contact",
+    "section": "CTA یا فوتر",
+    "purpose": "دعوت به ارتباط",
+    "recommended_use": "Card / thumbnail / support image",
+    "notes": "برای کنار دکمه تماس یا فرم ارتباط.",
+    "background": "transparent"
+  },
+  {
+    "file": "home-hero-mini-card.png",
+    "folder": "02_SECTION_LINE_ART_DETAILS",
+    "page": "Home",
+    "section": "کارت کوچک هیرو",
+    "purpose": "نسخه سبک‌تر تصویر هیرو",
+    "recommended_use": "Card / thumbnail / support image",
+    "notes": "برای کارت معرفی برند یا سکشن مکمل.",
+    "background": "transparent"
+  },
+  {
+    "file": "home-interests-strengths-values-opportunities.png",
+    "folder": "02_SECTION_LINE_ART_DETAILS",
+    "page": "Home",
+    "section": "چهار مؤلفه اصلی",
+    "purpose": "ترکیب بصری علایق/توانمندی‌ها/ارزش‌ها/فرصت‌ها",
+    "recommended_use": "Card / thumbnail / support image",
+    "notes": "کنار توضیح ۴ مؤلفه اصلی خودشناسی.",
+    "background": "transparent"
+  },
+  {
+    "file": "home-self-discovery-mini-card.png",
+    "folder": "02_SECTION_LINE_ART_DETAILS",
+    "page": "Home",
+    "section": "کارت خودشناسی",
+    "purpose": "پیش‌نمایش تمرین یا بخش خودشناسی",
+    "recommended_use": "Card / thumbnail / support image",
+    "notes": "برای باکس «خودشناسی را شروع کن».",
+    "background": "transparent"
+  },
+  {
+    "file": "magazine-home-card-thumbnail.png",
+    "folder": "02_SECTION_LINE_ART_DETAILS",
+    "page": "Home",
+    "section": "کارت مجله",
+    "purpose": "پیش‌نمایش بخش مجله",
+    "recommended_use": "Card / thumbnail / support image",
+    "notes": "برای سکشن «از مجله خودشناسی».",
+    "background": "transparent"
+  },
+  {
+    "file": "parents-home-card-thumbnail.png",
+    "folder": "02_SECTION_LINE_ART_DETAILS",
+    "page": "Home",
+    "section": "کارت والدین",
+    "purpose": "پیش‌نمایش سکشن ویژه والدین",
+    "recommended_use": "Card / thumbnail / support image",
+    "notes": "برای معرفی خلاصه صفحه والدین در صفحه اصلی.",
+    "background": "transparent"
+  },
+  {
+    "file": "self-discovery-interactive-exercise.png",
+    "folder": "02_SECTION_LINE_ART_DETAILS",
+    "page": "Start Self-Discovery",
+    "section": "تمرین تعاملی",
+    "purpose": "تصویر تمرین شروع خودشناسی",
+    "recommended_use": "Card / thumbnail / support image",
+    "notes": "برای صفحه تمرین یا فرم تعاملی شروع.",
+    "background": "transparent"
+  },
+  {
+    "file": "personal-growth-icon.png",
+    "folder": "03_SMALL_ICONS",
+    "page": "Home / About",
+    "section": "آیکون رشد فردی",
+    "purpose": "برای مفهوم رشد فردی",
+    "recommended_use": "Small icon / 32–72 px",
+    "notes": "بهتر است در کارت یا بولت‌لیست استفاده شود.",
+    "background": "transparent"
+  },
+  {
+    "file": "decision-making-icon.png",
+    "folder": "03_SMALL_ICONS",
+    "page": "Home / 16–18",
+    "section": "آیکون تصمیم‌گیری",
+    "purpose": "برای مفهوم تصمیم‌گیری",
+    "recommended_use": "Small icon / 32–72 px",
+    "notes": "در کارت‌ها یا مزیت‌ها استفاده شود.",
+    "background": "transparent"
+  },
+  {
+    "file": "interests-icon.png",
+    "folder": "03_SMALL_ICONS",
+    "page": "Home",
+    "section": "آیکون علایق",
+    "purpose": "برای مفهوم علایق",
+    "recommended_use": "Small icon / 32–72 px",
+    "notes": "در کنار عنوان یا لیست.",
+    "background": "transparent"
+  },
+  {
+    "file": "strengths-icon.png",
+    "folder": "03_SMALL_ICONS",
+    "page": "Home",
+    "section": "آیکون توانمندی‌ها",
+    "purpose": "برای مفهوم توانمندی‌ها",
+    "recommended_use": "Small icon / 32–72 px",
+    "notes": "در کنار عنوان یا لیست.",
+    "background": "transparent"
+  },
+  {
+    "file": "values-icon.png",
+    "folder": "03_SMALL_ICONS",
+    "page": "Home",
+    "section": "آیکون ارزش‌ها",
+    "purpose": "برای مفهوم ارزش‌ها",
+    "recommended_use": "Small icon / 32–72 px",
+    "notes": "در کنار عنوان یا لیست.",
+    "background": "transparent"
+  },
+  {
+    "file": "career-world-icon.png",
+    "folder": "03_SMALL_ICONS",
+    "page": "Home / Career Discovery",
+    "section": "آیکون دنیای مشاغل",
+    "purpose": "برای مفهوم فرصت‌ها و دنیای مشاغل",
+    "recommended_use": "Small icon / 32–72 px",
+    "notes": "در کنار عنوان یا لیست.",
+    "background": "transparent"
+  },
+  {
+    "file": "parents-icon.png",
+    "folder": "03_SMALL_ICONS",
+    "page": "Parents",
+    "section": "آیکون والدین",
+    "purpose": "برای سکشن ویژه والدین",
+    "recommended_use": "Small icon / 32–72 px",
+    "notes": "در کارت یا عنوان.",
+    "background": "transparent"
+  },
+  {
+    "file": "exercises-tools-icon.png",
+    "folder": "03_SMALL_ICONS",
+    "page": "Resources / Exercises",
+    "section": "آیکون ابزار و تمرین",
+    "purpose": "برای بخش تمرین‌ها و ابزارها",
+    "recommended_use": "Small icon / 32–72 px",
+    "notes": "در کارت یا عنوان.",
+    "background": "transparent"
+  },
+  {
+    "file": "official-logo-transparent.png",
+    "folder": "04_BRAND",
+    "page": "Global",
+    "section": "Header / Footer / Favicon base",
+    "purpose": "لوگوی اصلی برند",
+    "recommended_use": "Header logo / footer logo / brand reference",
+    "notes": "نسبت تصویر را حفظ کنید؛ نوشته و فرم لوگو را تغییر ندهید. برای فاوآیکون، نسخه ساده‌شده یا کراپ مناسب تهیه شود.",
+    "background": "transparent"
+  },
+  {
+    "file": "about-bahar-real-photo-transparent.png",
+    "folder": "04_BRAND",
+    "page": "About / Home",
+    "section": "معرفی بهار",
+    "purpose": "پرتره واقعی بدون پس‌زمینه",
+    "recommended_use": "Portrait overlay / about section",
+    "notes": "برای چیدمان‌های مینیمال روی بک‌گراند برند بسیار مناسب است.",
+    "background": "transparent"
+  },
+  {
+    "file": "design-reference-unified-line-art-sheet-transparent.png",
+    "folder": "04_BRAND",
+    "page": "Design System",
+    "section": "مرجع سبک",
+    "purpose": "شیت مرجع برای همسانی سبک تصویرسازی‌ها",
+    "recommended_use": "Reference only",
+    "notes": "برای توسعه دارایی‌های بعدی استفاده شود، نه لزوماً برای انتشار مستقیم.",
+    "background": "transparent"
+  }
+]

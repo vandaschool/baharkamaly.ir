@@ -1,0 +1,32 @@
+file,folder,page,section,purpose,recommended_use,notes,background
+home-hero-main.png,01_MAIN_IMAGES,Home,Hero اصلی,تصویر اصلی سکشن اول صفحه اصلی,Hero image / desktop 40–55% width,برای کنار تیتر اصلی «قبل از انتخاب مسیر، خودت را کشف کن»؛ در موبایل زیر متن قرار بگیرد.,transparent
+home-self-discovery-introduction.png,01_MAIN_IMAGES,Home,خودشناسی شغلی چیست؟,تصویر اصلی معرفی مفهوم خودشناسی شغلی,Content illustration,کنار توضیح علایق، توانمندی‌ها، ارزش‌ها و فرصت‌ها قرار بگیرد.,transparent
+ages-13-15-discovery-page.png,01_MAIN_IMAGES,Age 13–15 Page,هیرو یا سکشن معرفی,تصویر اصلی صفحه نوجوانان ۱۳ تا ۱۵ سال,Hero/section image,برای انتقال حس کشف، تجربه و کنجکاوی؛ کودکانه نشود.,transparent
+ages-16-18-career-path-page.png,01_MAIN_IMAGES,Age 16–18 Page,هیرو یا سکشن معرفی,تصویر اصلی صفحه نوجوانان ۱۶ تا ۱۸ سال,Hero/section image,برای انتقال حس شناخت عمیق‌تر و تصمیم‌گیری آگاهانه.,transparent
+parents-guidance-page.png,01_MAIN_IMAGES,Parents Page,سکشن معرفی والدین,تصویر اصلی صفحه ویژه والدین,Hero/section image,بهتر است کنار تیتر مربوط به همراهی آگاهانه والدین قرار بگیرد.,transparent
+magazine-learning-resources.png,01_MAIN_IMAGES,Magazine / Blog,هیرو مجله,تصویر اصلی صفحه مجله، منابع یا مقالات,Hero/section image,برای صفحه آرشیو مقالات یا بخش منابع استفاده شود.,transparent
+start-contact-first-step.png,01_MAIN_IMAGES,Start / Contact,CTA یا ارتباط,تصویر اصلی سکشن شروع مسیر یا فرم تماس,CTA illustration,برای سکشن «از اینجا شروع کن» یا «ارتباط با من».,transparent
+about-coaching-illustration.png,01_MAIN_IMAGES,Coaching Process,معرفی کوچینگ,تصویر اصلی صفحه یا سکشن فرایند کوچینگ,Content illustration,برای توضیح اینکه کوچینگ چگونه پیش می‌رود.,transparent
+about-bahar-illustration-mini.png,02_SECTION_LINE_ART_DETAILS,About,کارت یا سکشن مکمل,نسخه کوچک برای بخش معرفی بهار,Card / thumbnail / support image,اگر عکس واقعی استفاده نمی‌شود، این فایل را به‌عنوان جایگزین کارت کوچک استفاده کنید.,transparent
+ages-13-15-card-thumbnail.png,02_SECTION_LINE_ART_DETAILS,Home,کارت ۱۳ تا ۱۵ سال,نسخه کوچک کارت سن ۱۳ تا ۱۵,Card / thumbnail / support image,برای کارت لینک به صفحه اختصاصی این گروه سنی.,transparent
+ages-16-18-card-thumbnail.png,02_SECTION_LINE_ART_DETAILS,Home,کارت ۱۶ تا ۱۸ سال,نسخه کوچک کارت سن ۱۶ تا ۱۸,Card / thumbnail / support image,برای کارت لینک به صفحه اختصاصی این گروه سنی.,transparent
+coaching-process-roadmap.png,02_SECTION_LINE_ART_DETAILS,Coaching Process,نقشه مسیر,نمایش ۵ مرحله مسیر خودشناسی,Card / thumbnail / support image,اگر با SVG تعاملی ساخته نشد، این فایل به‌عنوان تصویر راهنما استفاده شود.,transparent
+coaching-process-steps-mini.png,02_SECTION_LINE_ART_DETAILS,Home / Coaching Process,کارت کوچک فرایند,نسخه کوچک از فرایند کوچینگ,Card / thumbnail / support image,برای پیش‌نمایش فرایند در صفحه اصلی.,transparent
+contact-cta-envelope-and-plane.png,02_SECTION_LINE_ART_DETAILS,Contact,CTA یا فوتر,دعوت به ارتباط,Card / thumbnail / support image,برای کنار دکمه تماس یا فرم ارتباط.,transparent
+home-hero-mini-card.png,02_SECTION_LINE_ART_DETAILS,Home,کارت کوچک هیرو,نسخه سبک‌تر تصویر هیرو,Card / thumbnail / support image,برای کارت معرفی برند یا سکشن مکمل.,transparent
+home-interests-strengths-values-opportunities.png,02_SECTION_LINE_ART_DETAILS,Home,چهار مؤلفه اصلی,ترکیب بصری علایق/توانمندی‌ها/ارزش‌ها/فرصت‌ها,Card / thumbnail / support image,کنار توضیح ۴ مؤلفه اصلی خودشناسی.,transparent
+home-self-discovery-mini-card.png,02_SECTION_LINE_ART_DETAILS,Home,کارت خودشناسی,پیش‌نمایش تمرین یا بخش خودشناسی,Card / thumbnail / support image,برای باکس «خودشناسی را شروع کن».,transparent
+magazine-home-card-thumbnail.png,02_SECTION_LINE_ART_DETAILS,Home,کارت مجله,پیش‌نمایش بخش مجله,Card / thumbnail / support image,برای سکشن «از مجله خودشناسی».,transparent
+parents-home-card-thumbnail.png,02_SECTION_LINE_ART_DETAILS,Home,کارت والدین,پیش‌نمایش سکشن ویژه والدین,Card / thumbnail / support image,برای معرفی خلاصه صفحه والدین در صفحه اصلی.,transparent
+self-discovery-interactive-exercise.png,02_SECTION_LINE_ART_DETAILS,Start Self-Discovery,تمرین تعاملی,تصویر تمرین شروع خودشناسی,Card / thumbnail / support image,برای صفحه تمرین یا فرم تعاملی شروع.,transparent
+personal-growth-icon.png,03_SMALL_ICONS,Home / About,آیکون رشد فردی,برای مفهوم رشد فردی,Small icon / 32–72 px,بهتر است در کارت یا بولت‌لیست استفاده شود.,transparent
+decision-making-icon.png,03_SMALL_ICONS,Home / 16–18,آیکون تصمیم‌گیری,برای مفهوم تصمیم‌گیری,Small icon / 32–72 px,در کارت‌ها یا مزیت‌ها استفاده شود.,transparent
+interests-icon.png,03_SMALL_ICONS,Home,آیکون علایق,برای مفهوم علایق,Small icon / 32–72 px,در کنار عنوان یا لیست.,transparent
+strengths-icon.png,03_SMALL_ICONS,Home,آیکون توانمندی‌ها,برای مفهوم توانمندی‌ها,Small icon / 32–72 px,در کنار عنوان یا لیست.,transparent
+values-icon.png,03_SMALL_ICONS,Home,آیکون ارزش‌ها,برای مفهوم ارزش‌ها,Small icon / 32–72 px,در کنار عنوان یا لیست.,transparent
+career-world-icon.png,03_SMALL_ICONS,Home / Career Discovery,آیکون دنیای مشاغل,برای مفهوم فرصت‌ها و دنیای مشاغل,Small icon / 32–72 px,در کنار عنوان یا لیست.,transparent
+parents-icon.png,03_SMALL_ICONS,Parents,آیکون والدین,برای سکشن ویژه والدین,Small icon / 32–72 px,در کارت یا عنوان.,transparent
+exercises-tools-icon.png,03_SMALL_ICONS,Resources / Exercises,آیکون ابزار و تمرین,برای بخش تمرین‌ها و ابزارها,Small icon / 32–72 px,در کارت یا عنوان.,transparent
+official-logo-transparent.png,04_BRAND,Global,Header / Footer / Favicon base,لوگوی اصلی برند,Header logo / footer logo / brand reference,نسبت تصویر را حفظ کنید؛ نوشته و فرم لوگو را تغییر ندهید. برای فاوآیکون، نسخه ساده‌شده یا کراپ مناسب تهیه شود.,transparent
+about-bahar-real-photo-transparent.png,04_BRAND,About / Home,معرفی بهار,پرتره واقعی بدون پس‌زمینه,Portrait overlay / about section,برای چیدمان‌های مینیمال روی بک‌گراند برند بسیار مناسب است.,transparent
+design-reference-unified-line-art-sheet-transparent.png,04_BRAND,Design System,مرجع سبک,شیت مرجع برای همسانی سبک تصویرسازی‌ها,Reference only,برای توسعه دارایی‌های بعدی استفاده شود، نه لزوماً برای انتشار مستقیم.,transparent

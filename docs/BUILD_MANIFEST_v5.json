@@ -1,0 +1,570 @@
+{
+  "version": "v5",
+  "files": [
+    {
+      "path": "404.html",
+      "sha": "347d56f15020a1d097a9c6a7281fed1a2fb5d826",
+      "size": 643
+    },
+    {
+      "path": "ASSET_APPROVALS.md",
+      "sha": "a7328fa2ba2d320c672367a2c89e04f95578e835",
+      "size": 1726
+    },
+    {
+      "path": "ASSET_APPROVALS_v3.md",
+      "sha": "7d3c4f96cc1d6c783fc0e2a9df770de94c27b92c",
+      "size": 1382
+    },
+    {
+      "path": "DESIGN_AUDIT.md",
+      "sha": "a56ed2f55f734a4599e4200ee6c75d49adf242af",
+      "size": 2776
+    },
+    {
+      "path": "IMPLEMENTATION_STATUS.md",
+      "sha": "977b1df2e957a05e82e18e1cd43d0ed513f4931a",
+      "size": 3632
+    },
+    {
+      "path": "IMPLEMENTATION_STATUS_v3.md",
+      "sha": "26d5d01eee8fa908580d1ae4f82bb86a9020842b",
+      "size": 3203
+    },
+    {
+      "path": "README.md",
+      "sha": "16b8a78fa120e74f28475e23c89c3205893d0bbd",
+      "size": 1630
+    },
+    {
+      "path": "about.html",
+      "sha": "633e5a99efc6889f286c7c337b1fcaab718d9b26",
+      "size": 12360
+    },
+    {
+      "path": "about/index.html",
+      "sha": "80cd886a195a8dbddd8f26c2551fd6eb9a4d745a",
+      "size": 552
+    },
+    {
+      "path": "app.js",
+      "sha": "eaa926326bcbb7cf4d1eee9cb1945d07931aae9a",
+      "size": 6317
+    },
+    {
+      "path": "article-fifteen.html",
+      "sha": "0aac4acf215353220c0c07b19851c64cdb566c0c",
+      "size": 7629
+    },
+    {
+      "path": "article-interests.html",
+      "sha": "545dd698fe66002d52891b8dc36a3811307f0b69",
+      "size": 7717
+    },
+    {
+      "path": "article-parents.html",
+      "sha": "c72b6db4b0aa12a7957c20c048da41385d760003",
+      "size": 7766
+    },
+    {
+      "path": "assets/bahar-kamali-logo.webp",
+      "sha": "82c60b5cd8f7ffd27f5d928981d654b25831ffa6",
+      "size": 40868
+    },
+    {
+      "path": "assets/site-images/01_MAIN_IMAGES/about-coaching-illustration.png",
+      "sha": "dc067511f2153e2ecaac52202ad15a8a2e33e9f0",
+      "size": 142167
+    },
+    {
+      "path": "assets/site-images/01_MAIN_IMAGES/about-coaching-illustration.webp",
+      "sha": "08f3a3f391671bdd12d0c78adc5a1d7d1f37e729",
+      "size": 85854
+    },
+    {
+      "path": "assets/site-images/01_MAIN_IMAGES/ages-13-15-discovery-page.png",
+      "sha": "547059b890d9969a3134897da601e416249437ec",
+      "size": 149699
+    },
+    {
+      "path": "assets/site-images/01_MAIN_IMAGES/ages-13-15-discovery-page.webp",
+      "sha": "47deae9d97f706eaf54345b2af021d5485fa386d",
+      "size": 98812
+    },
+    {
+      "path": "assets/site-images/01_MAIN_IMAGES/ages-16-18-career-path-page.png",
+      "sha": "692c844beed44c8e771dad27977ffa8110052cd6",
+      "size": 195826
+    },
+    {
+      "path": "assets/site-images/01_MAIN_IMAGES/ages-16-18-career-path-page.webp",
+      "sha": "dd310296473135f2ea7bdf2c426de4c5a2435a4f",
+      "size": 115336
+    },
+    {
+      "path": "assets/site-images/01_MAIN_IMAGES/home-hero-main.png",
+      "sha": "2927639cc4afbb675109251a51c36689646e3357",
+      "size": 98828
+    },
+    {
+      "path": "assets/site-images/01_MAIN_IMAGES/home-hero-main.webp",
+      "sha": "b473002cc44151a843413389a6bda4a25c2991b9",
+      "size": 47608
+    },
+    {
+      "path": "assets/site-images/01_MAIN_IMAGES/home-self-discovery-introduction.png",
+      "sha": "733583343652733f696931ee5b5e927058c91263",
+      "size": 108891
+    },
+    {
+      "path": "assets/site-images/01_MAIN_IMAGES/home-self-discovery-introduction.webp",
+      "sha": "fbc23bb57c6403330ab401b2b70b80297785e201",
+      "size": 68218
+    },
+    {
+      "path": "assets/site-images/01_MAIN_IMAGES/magazine-learning-resources.png",
+      "sha": "3287a7da7f490be1181d9b7a082264773fb859d6",
+      "size": 179445
+    },
+    {
+      "path": "assets/site-images/01_MAIN_IMAGES/magazine-learning-resources.webp",
+      "sha": "b9ea0f2b84e4547ede11580f486c4f1b1cdd4860",
+      "size": 112024
+    },
+    {
+      "path": "assets/site-images/01_MAIN_IMAGES/parents-guidance-page.png",
+      "sha": "81d1b1347cadd59968685614afb8883dbea6c7dd",
+      "size": 185692
+    },
+    {
+      "path": "assets/site-images/01_MAIN_IMAGES/parents-guidance-page.webp",
+      "sha": "b0763783362e80e6ef828f7a8e5e2ae083e5cb32",
+      "size": 85550
+    },
+    {
+      "path": "assets/site-images/01_MAIN_IMAGES/start-contact-first-step.png",
+      "sha": "004f2fd3318fed6a0dd0fbb673ec7ecea9d4ce41",
+      "size": 92245
+    },
+    {
+      "path": "assets/site-images/01_MAIN_IMAGES/start-contact-first-step.webp",
+      "sha": "520532f1d77531ec6f53d36fd1d37b41eec87ad9",
+      "size": 65730
+    },
+    {
+      "path": "assets/site-images/02_SECTION_LINE_ART_DETAILS/about-bahar-illustration-mini.png",
+      "sha": "0f742e43b51a0d56bd2bda450109c853098d4f95",
+      "size": 12417
+    },
+    {
+      "path": "assets/site-images/02_SECTION_LINE_ART_DETAILS/about-bahar-illustration-mini.webp",
+      "sha": "abca74f5909a3514b983c9fcf50b5027c0281ca3",
+      "size": 11830
+    },
+    {
+      "path": "assets/site-images/02_SECTION_LINE_ART_DETAILS/ages-13-15-card-thumbnail.png",
+      "sha": "67d3f75377eba0bcf152fc2ecfc002ed858eaad3",
+      "size": 9162
+    },
+    {
+      "path": "assets/site-images/02_SECTION_LINE_ART_DETAILS/ages-13-15-card-thumbnail.webp",
+      "sha": "baffa08102fc07d91186d7d0f2dbf1b0f7532bea",
+      "size": 10036
+    },
+    {
+      "path": "assets/site-images/02_SECTION_LINE_ART_DETAILS/ages-16-18-card-thumbnail.png",
+      "sha": "ae8398ee19f5ce33e53e07880b60f65de5da5fc1",
+      "size": 10690
+    },
+    {
+      "path": "assets/site-images/02_SECTION_LINE_ART_DETAILS/ages-16-18-card-thumbnail.webp",
+      "sha": "9842a6e9185f78d14ebad856606e4adc019d79db",
+      "size": 11652
+    },
+    {
+      "path": "assets/site-images/02_SECTION_LINE_ART_DETAILS/coaching-process-roadmap.png",
+      "sha": "5756b9c237ab0c5e81ff33c8958f4894f6993d01",
+      "size": 4970
+    },
+    {
+      "path": "assets/site-images/02_SECTION_LINE_ART_DETAILS/coaching-process-roadmap.webp",
+      "sha": "3e49a3e452ba2b3ca55adb2aace78a7b4a43366e",
+      "size": 5468
+    },
+    {
+      "path": "assets/site-images/02_SECTION_LINE_ART_DETAILS/coaching-process-steps-mini.png",
+      "sha": "95585af5bbef911e6f0c38d5be0a86ce9145520a",
+      "size": 6004
+    },
+    {
+      "path": "assets/site-images/02_SECTION_LINE_ART_DETAILS/coaching-process-steps-mini.webp",
+      "sha": "ee7214bddbdaa76630b575a9ce37ebdfe7787fce",
+      "size": 5304
+    },
+    {
+      "path": "assets/site-images/02_SECTION_LINE_ART_DETAILS/contact-cta-envelope-and-plane.png",
+      "sha": "5141642fa326db46367e8a0b090d96cd89778e7f",
+      "size": 5023
+    },
+    {
+      "path": "assets/site-images/02_SECTION_LINE_ART_DETAILS/contact-cta-envelope-and-plane.webp",
+      "sha": "4634e40e970e33aabeb6d87584b9842b638afb22",
+      "size": 5408
+    },
+    {
+      "path": "assets/site-images/02_SECTION_LINE_ART_DETAILS/home-hero-mini-card.png",
+      "sha": "5f5a5aa21434bcf59ed3cd1ea727b8e3dbb9f4e5",
+      "size": 10474
+    },
+    {
+      "path": "assets/site-images/02_SECTION_LINE_ART_DETAILS/home-hero-mini-card.webp",
+      "sha": "ccc7910c5ae76e5a4366ee1e9e1c8c0303be7a30",
+      "size": 12392
+    },
+    {
+      "path": "assets/site-images/02_SECTION_LINE_ART_DETAILS/home-interests-strengths-values-opportunities.png",
+      "sha": "e0a992a9ca9dfb5fed3584b27e41564b70b1cf11",
+      "size": 11429
+    },
+    {
+      "path": "assets/site-images/02_SECTION_LINE_ART_DETAILS/home-interests-strengths-values-opportunities.webp",
+      "sha": "6c128d0f5c9d76d4a30c0c103a0bf466334657d0",
+      "size": 12286
+    },
+    {
+      "path": "assets/site-images/02_SECTION_LINE_ART_DETAILS/home-self-discovery-mini-card.png",
+      "sha": "d451e55a872f44728b58a4abd5872a4611cc494e",
+      "size": 11882
+    },
+    {
+      "path": "assets/site-images/02_SECTION_LINE_ART_DETAILS/home-self-discovery-mini-card.webp",
+      "sha": "aa50c3af3d503962c80571ee27ed1f6b88bbf972",
+      "size": 12898
+    },
+    {
+      "path": "assets/site-images/02_SECTION_LINE_ART_DETAILS/magazine-home-card-thumbnail.png",
+      "sha": "3159a5872db5cff37e0a275c1ddffd2eb5051f71",
+      "size": 9014
+    },
+    {
+      "path": "assets/site-images/02_SECTION_LINE_ART_DETAILS/magazine-home-card-thumbnail.webp",
+      "sha": "4287acea45aca6cdc4d2f9ca276b48d1f3c8b777",
+      "size": 9292
+    },
+    {
+      "path": "assets/site-images/02_SECTION_LINE_ART_DETAILS/parents-home-card-thumbnail.png",
+      "sha": "8b6081e66af1e8da8324f861cc115b6c17a1dfa6",
+      "size": 11095
+    },
+    {
+      "path": "assets/site-images/02_SECTION_LINE_ART_DETAILS/parents-home-card-thumbnail.webp",
+      "sha": "776893a50e56d0cdff5c7bf7ad285da0069c1da5",
+      "size": 13176
+    },
+    {
+      "path": "assets/site-images/02_SECTION_LINE_ART_DETAILS/self-discovery-interactive-exercise.png",
+      "sha": "5aa5de8e579ef9273726f1653366d9b5b6aceedb",
+      "size": 7111
+    },
+    {
+      "path": "assets/site-images/02_SECTION_LINE_ART_DETAILS/self-discovery-interactive-exercise.webp",
+      "sha": "d920f986227bb4f5063cc937757fdb6344718e5c",
+      "size": 7646
+    },
+    {
+      "path": "assets/site-images/03_SMALL_ICONS/career-world-icon.png",
+      "sha": "2836d6b4f51a1afb04b2444d3b91b854575b3a40",
+      "size": 2161
+    },
+    {
+      "path": "assets/site-images/03_SMALL_ICONS/career-world-icon.webp",
+      "sha": "9a06767776519c23f3a4a82040aaf62210207035",
+      "size": 1454
+    },
+    {
+      "path": "assets/site-images/03_SMALL_ICONS/decision-making-icon.png",
+      "sha": "c6c82e40f87ae19783281de46911b66e434a83ed",
+      "size": 2939
+    },
+    {
+      "path": "assets/site-images/03_SMALL_ICONS/decision-making-icon.webp",
+      "sha": "26f4dcdfaaa3f5ff7077cd3c116c4d4f671bd990",
+      "size": 2652
+    },
+    {
+      "path": "assets/site-images/03_SMALL_ICONS/exercises-tools-icon.png",
+      "sha": "3710db38a5f9050ae4b2e5bf74b42de9ded33dd1",
+      "size": 2367
+    },
+    {
+      "path": "assets/site-images/03_SMALL_ICONS/exercises-tools-icon.webp",
+      "sha": "492a749a046c7f049d9b78cf8782f94226505a50",
+      "size": 1738
+    },
+    {
+      "path": "assets/site-images/03_SMALL_ICONS/interests-icon.png",
+      "sha": "5e800bf9940f74e56d2768d2d2b5de50eb671263",
+      "size": 2666
+    },
+    {
+      "path": "assets/site-images/03_SMALL_ICONS/interests-icon.webp",
+      "sha": "78d9a4289b81337b6778dd90adaff47106146eb5",
+      "size": 2030
+    },
+    {
+      "path": "assets/site-images/03_SMALL_ICONS/parents-icon.png",
+      "sha": "af8f7b8be48a56c1eaaad0ba5ddf84a89623f689",
+      "size": 3030
+    },
+    {
+      "path": "assets/site-images/03_SMALL_ICONS/parents-icon.webp",
+      "sha": "8390b5dd81bec5607111f37c1e2ee7b860d44d7a",
+      "size": 2690
+    },
+    {
+      "path": "assets/site-images/03_SMALL_ICONS/personal-growth-icon.png",
+      "sha": "a3ebdaaac1588052ea7c23231cd12322397b6b8c",
+      "size": 2519
+    },
+    {
+      "path": "assets/site-images/03_SMALL_ICONS/personal-growth-icon.webp",
+      "sha": "2cbafb381cefd61e851c24bf852dd0d6d0c410d4",
+      "size": 1966
+    },
+    {
+      "path": "assets/site-images/03_SMALL_ICONS/strengths-icon.png",
+      "sha": "7dfc99cea591f08772cfc38940b6d6e195f18440",
+      "size": 2155
+    },
+    {
+      "path": "assets/site-images/03_SMALL_ICONS/strengths-icon.webp",
+      "sha": "552efaac4f46e9c1470a710db1b0171300288c1f",
+      "size": 1634
+    },
+    {
+      "path": "assets/site-images/03_SMALL_ICONS/values-icon.png",
+      "sha": "e31524f77d54fa265848c84bb59bd5df76ee24c6",
+      "size": 3038
+    },
+    {
+      "path": "assets/site-images/03_SMALL_ICONS/values-icon.webp",
+      "sha": "a83c46f5310e8b3a0c2c29fdf9ac16aa58acf435",
+      "size": 2734
+    },
+    {
+      "path": "assets/site-images/04_BRAND/about-bahar-real-photo-transparent.png",
+      "sha": "0005a257b1a70990f232b22a51dfbacdb1b7aaa4",
+      "size": 1375946
+    },
+    {
+      "path": "assets/site-images/04_BRAND/design-reference-unified-line-art-sheet-transparent.png",
+      "sha": "dd69276571728357c0df573c4451c27c1fa51ba1",
+      "size": 171623
+    },
+    {
+      "path": "assets/site-images/04_BRAND/home-about-bahar-real-photo-brand-background.webp",
+      "sha": "59eeb186233f2395cd95549e1179e6bb22620c3d",
+      "size": 62196
+    },
+    {
+      "path": "assets/site-images/04_BRAND/official-logo-transparent.png",
+      "sha": "f9c50786dbfa1e89da884eef83e7e61d703a62a3",
+      "size": 937293
+    },
+    {
+      "path": "assets/site-images/04_BRAND/site-header-and-footer-official-logo.png",
+      "sha": "0fd3e56abe26416c0e8e0fed9a804aecbb38bdbd",
+      "size": 461947
+    },
+    {
+      "path": "assets/site-images/image-placement.csv",
+      "sha": "b28f4d078d4f3cec0f88db32c04b129e43933fac",
+      "size": 8211
+    },
+    {
+      "path": "assets/site-images/image-placement.json",
+      "sha": "de14a3b0253729fc4350ae057269066a5c284eed",
+      "size": 12889
+    },
+    {
+      "path": "coaching.html",
+      "sha": "41cc90867d16122621c439d47dc68f7ae54ae89f",
+      "size": 9757
+    },
+    {
+      "path": "coaching/index.html",
+      "sha": "40870f1e96fafd46d22af910a32e009da0d2adaa",
+      "size": 561
+    },
+    {
+      "path": "contact.html",
+      "sha": "4166b983ab33b59262954a9c9d14c4236453e3f8",
+      "size": 6834
+    },
+    {
+      "path": "contact/index.html",
+      "sha": "dff7ec4d061426cd9a724d3395e5ecf580c6a5f7",
+      "size": 558
+    },
+    {
+      "path": "docs/ASSET_PLACEMENT.md",
+      "sha": "981764d5d0cc438fb1ba995ff00505c4781a2f76",
+      "size": 6280
+    },
+    {
+      "path": "docs/ASSET_PLACEMENT_ORIGINAL.md",
+      "sha": "d4f2ee218665c696181bf9ef5a936f969bf6b77b",
+      "size": 5810
+    },
+    {
+      "path": "docs/IMAGE_SOURCE_MANIFEST_v3.json",
+      "sha": "83d8c75776e1aec824b87f055e99819e233ebba1",
+      "size": 9780
+    },
+    {
+      "path": "docs/IMPLEMENTATION_REPORT_v5.md",
+      "sha": "4f1ef9e9aee5d42e401a8656d7c90bc631721dc2",
+      "size": 1930
+    },
+    {
+      "path": "docs/MASTER_SITE_PROMPT_v3.md",
+      "sha": "408f8bd9071b8c09bfe9919bed451bdd1cce073d",
+      "size": 78900
+    },
+    {
+      "path": "docs/MASTER_SITE_PROMPT_v5.md",
+      "sha": "5867c482d787c6a45e45debd73b15b30431e48d0",
+      "size": 8720
+    },
+    {
+      "path": "docs/README_FA.md",
+      "sha": "5cf75b5ab4a084984ca21d9bf4e4cc48747f716e",
+      "size": 2128
+    },
+    {
+      "path": "docs/RESUME_WEBSITE_COPY.md",
+      "sha": "7a21de132be60a4a4bfaf21b339a4e22d5f8ddaa",
+      "size": 8311
+    },
+    {
+      "path": "docs/SITE_COPY_FA_v5.md",
+      "sha": "a14d17f9878988074ec83ce414e243bf1d86a12f",
+      "size": 30482
+    },
+    {
+      "path": "docs/SITE_INTEGRATION_MANIFEST.json",
+      "sha": "e104bab78f0a8c53792a9328ee9be51e6efdaf66",
+      "size": 1203
+    },
+    {
+      "path": "faq.html",
+      "sha": "c2f8b51784811e352aeb0fbd7102c8c508f72b53",
+      "size": 7292
+    },
+    {
+      "path": "faq/index.html",
+      "sha": "f3a4db062cc0a77bff6b99b1088a67107ce6cebc",
+      "size": 546
+    },
+    {
+      "path": "images/bahar.png",
+      "sha": "11d8983898a31719e5e8d69ab585b25ae96d1499",
+      "size": 510335
+    },
+    {
+      "path": "index.html",
+      "sha": "bf3f16f52ec8c000bd7008f6a7fccdf04d87bd2f",
+      "size": 20074
+    },
+    {
+      "path": "journal.html",
+      "sha": "c1e4d348b7ee14501a0c8cf1991a157720225167",
+      "size": 5677
+    },
+    {
+      "path": "journal/index.html",
+      "sha": "e8761f7af9c4522e809edce892f2e74227a8d1e1",
+      "size": 558
+    },
+    {
+      "path": "parents.html",
+      "sha": "ad5ed72a7b3b40b788dfe0783c2c30d16b5a7c53",
+      "size": 9883
+    },
+    {
+      "path": "parents/index.html",
+      "sha": "7ad48aa8bd82f3341ff6db2f7efcc61b857cb503",
+      "size": 558
+    },
+    {
+      "path": "paths/13-15/index.html",
+      "sha": "aeaa7ccf2404b2f5ea756b6ccaff4d7534fd3c17",
+      "size": 573
+    },
+    {
+      "path": "paths/16-18/index.html",
+      "sha": "2aa064b06aa8c8871b25b2d89db040b8f4d35670",
+      "size": 573
+    },
+    {
+      "path": "personal-growth.html",
+      "sha": "c45c8c206d993aa866c1989d542b27dff4ff047e",
+      "size": 8255
+    },
+    {
+      "path": "privacy.html",
+      "sha": "71962b377a59551eb3ef593ada85f85923685aeb",
+      "size": 7216
+    },
+    {
+      "path": "privacy/index.html",
+      "sha": "866355026652129b8ddfc03dd210da837d47fc27",
+      "size": 558
+    },
+    {
+      "path": "robots.txt",
+      "sha": "27d4a2185fb45e5a3a5d79d05d556078413afc19",
+      "size": 67
+    },
+    {
+      "path": "self-discovery.html",
+      "sha": "efe37790a3699d5472985d32e8184487bc27f111",
+      "size": 8526
+    },
+    {
+      "path": "sitemap.xml",
+      "sha": "a41034a82a756c24a1eb7fb9431a60082881916a",
+      "size": 892
+    },
+    {
+      "path": "start/index.html",
+      "sha": "d30d52b7b0d35a06abb7bcf1de72b6c346fafc9a",
+      "size": 579
+    },
+    {
+      "path": "styles.css",
+      "sha": "e27af9f637c643e33b185f74f10c37b274b1d01a",
+      "size": 20200
+    },
+    {
+      "path": "teen-13-15.html",
+      "sha": "7c978c24371749465d323eba3997572d3638668f",
+      "size": 8659
+    },
+    {
+      "path": "teen-16-18.html",
+      "sha": "4443f8d188210e4f3b6a6817cd336ff6afc269b5",
+      "size": 8885
+    },
+    {
+      "path": "terms.html",
+      "sha": "8343ea85ea8924dfc5632464756910eb14ca05aa",
+      "size": 6088
+    },
+    {
+      "path": "terms/index.html",
+      "sha": "77b1268b7a1aa008e59d439e960c11c57f63b4f6",
+      "size": 552
+    }
+  ]
+}

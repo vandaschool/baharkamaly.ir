@@ -10,7 +10,7 @@
     document.addEventListener('click',e=>{if(!menu.contains(e.target)&&!menuButton.contains(e.target))closeMenu();});
   }
   const listing=document.getElementById('journal-list');
-  if(listing){
+  if(listing && document.getElementById('journal-search')){
     const search=document.getElementById('journal-search');
     const filters=[...document.querySelectorAll('[data-filter]')];
     const items=[...listing.querySelectorAll('[data-article]')];
@@ -38,22 +38,14 @@
   const next=app.querySelector('[data-next]');
   const skip=app.querySelector('[data-skip]');
   const answerList=app.querySelector('[data-answer-list]');
-  const questionSets={
-    '13-15':[
-      'وقتی وقت آزاد داری، دوست داری چه کارهایی انجام بدهی؟',
-      'این روزها درباره چه چیزهایی بیشتر کنجکاوی؟',
-      'دوست داری چه مهارت تازه‌ای یاد بگیری؟',
-      'چه چیزهایی در دوستی‌ها، مدرسه و زندگی برایت مهم است؟',
-      'اگر می‌توانستی یک تجربه تازه داشته باشی، چه چیزی را امتحان می‌کردی؟'
-    ],
-    '16-18':[
-      'از انجام چه فعالیت‌هایی بیشتر انرژی می‌گیری؟',
-      'چه مسئله‌ها یا موضوعاتی واقعاً کنجکاوت می‌کنند؟',
-      'دوست داری طی یک سال آینده چه مهارتی را یاد بگیری یا بهتر کنی؟',
-      'در انتخاب مسیر تحصیلی و زندگی، چه ارزش‌هایی برایت مهم‌اند؟',
-      'برای شناخت گزینه‌های آینده، دوست داری چه تجربه‌ای را واقعاً امتحان کنی؟'
-    ]
-  };
+  const sharedQuestions=[
+    'کدام کارها آن‌قدر برایت جذاب‌اند که گذشت زمان را کمتر متوجه می‌شوی؟',
+    'چه موضوعی هست که دوست داری بیشتر درباره‌اش یاد بگیری؟',
+    'آخرین باری که از انجام کاری احساس رضایت کردی، چه اتفاقی افتاده بود؟',
+    'دوست داری اطرافیانت تو را با چه ویژگی‌هایی بشناسند؟',
+    'اگر قرار باشد یک تجربه تازه امتحان کنی، چه چیزی انتخاب می‌کنی؟'
+  ];
+  const questionSets={'13-15':sharedQuestions,'16-18':sharedQuestions};
   let age=null,index=0;let responses=Array(5).fill('');
   const show=(part)=>{intro.hidden=part!=='intro';form.hidden=part!=='form';result.hidden=part!=='result';};
   const paint=()=>{
@@ -62,7 +54,7 @@
     progress.style.width=`${((index+1)/5)*100}%`;
     progressLabel.textContent=`پرسش ${index+1} از ۵`;
     back.disabled=index===0;
-    next.textContent=index===4?'دیدن یادداشت‌های من':'بعدی';
+    next.textContent=index===4?'ببینم چه چیزهایی درباره خودم نوشتم':'بعدی';
     answer.focus();
   };
   const escapeHtml=(s)=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[c]));
@@ -71,6 +63,8 @@
     // Reflective follow-ups, no scoring, no server transmission.
     let followUp=result.querySelector('[data-reflection]');
     if(!followUp){followUp=document.createElement('div');followUp.dataset.reflection='';followUp.className='notice';followUp.innerHTML='<strong>برای فکرکردن بیشتر</strong><ul class="numberless"><li>در پاسخ‌هایت چه موضوعی بیشتر تکرار شده است؟</li><li>کدام علاقه یا مهارت را می‌توانی همین هفته با یک تجربه کوچک بررسی کنی؟</li><li>اگر بعداً نظرت تغییر کرد، چه چیز تازه‌ای یاد گرفته‌ای؟</li></ul>';answerList.insertAdjacentElement('afterend',followUp);}
+    const pathLink=app.querySelector('[data-related-path]');
+    if(pathLink)pathLink.href=age==='16-18'?'teen-16-18.html':'teen-13-15.html';
     show('result');result.querySelector('h2').focus();
   };
   app.querySelectorAll('[data-age]').forEach(btn=>btn.addEventListener('click',()=>{age=btn.dataset.age;index=0;responses=Array(5).fill('');show('form');paint();}));

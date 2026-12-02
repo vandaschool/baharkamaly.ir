@@ -1,0 +1,51 @@
+{
+  "brand": "بهار کمالی",
+  "site_language": "fa-IR",
+  "layout_direction": "rtl",
+  "assets_root": "assets/site-images/",
+  "logo": "assets/site-images/04_BRAND/official-logo-transparent.png",
+  "portrait": "assets/site-images/04_BRAND/about-bahar-real-photo-transparent.png",
+  "pages": [
+    {
+      "route": "/",
+      "content_source": "SITE_COPY_FA_v5.md"
+    },
+    {
+      "route": "/paths/13-15",
+      "content_source": "SITE_COPY_FA_v5.md"
+    },
+    {
+      "route": "/paths/16-18",
+      "content_source": "SITE_COPY_FA_v5.md"
+    },
+    {
+      "route": "/coaching",
+      "content_source": "SITE_COPY_FA_v5.md"
+    },
+    {
+      "route": "/about",
+      "content_source": "SITE_COPY_FA_v5.md"
+    },
+    {
+      "route": "/parents",
+      "content_source": "SITE_COPY_FA_v5.md"
+    },
+    {
+      "route": "/start",
+      "content_source": "SITE_COPY_FA_v5.md"
+    },
+    {
+      "route": "/journal",
+      "content_source": "SITE_COPY_FA_v5.md"
+    },
+    {
+      "route": "/contact",
+      "content_source": "SITE_COPY_FA_v5.md"
+    },
+    {
+      "route": "/faq",
+      "content_source": "SITE_COPY_FA_v5.md"
+    }
+  ],
+  "requires_owner_approval_before_publication": true
+}

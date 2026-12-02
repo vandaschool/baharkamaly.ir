@@ -38,3 +38,23 @@
 .v3-milestone .v3-place{font-weight:800;color:var(--ink);margin-bottom:8px}.v3-when{font-size:.77rem;color:var(--purple-dark);font-weight:900}
 @media (max-width:940px){.v3-page-hero{gap:20px;grid-template-columns:1fr .75fr}.v3-timeline{grid-template-columns:1fr}}
 @media (max-width:730px){.v3-page-hero{display:flex;flex-direction:column;align-items:stretch;gap:14px}.v3-page-art{width:100%;align-self:center;max-width:440px;margin-top:8px}.v3-page-art img{max-height:285px}.v3-timeline{grid-template-columns:1fr}.v3-milestone{grid-template-columns:1fr;gap:4px;padding:20px}.v3-portrait-frame{max-width:450px;margin-inline:auto}.v3-age-art{height:128px}.v3-card-banner{height:95px}.v3-corner-art{float:none;margin:0 auto 15px}}
+
+/* v5 transparent editorial illustrations / mobile-first overrides */
+.v3-art,.v3-page-art img,.hero-illustration,.v5-art,.v5-inline-figure img,.v5-bottom-art img,.v5-detail img,.v3-topic-icon,.v3-age-art,.v3-card-banner{object-fit:contain !important;max-width:100%;height:auto;}
+.v3-portrait-frame{background:linear-gradient(145deg,var(--yellow-soft),var(--purple-soft));border-radius:34px;overflow:hidden;padding:0;}
+.v3-portrait-frame img{display:block;width:100%;height:auto;object-fit:contain !important;}
+.v5-inline-figure{max-width:720px;margin:0 auto 30px;display:grid;place-items:center;}
+.v5-inline-figure img{max-height:300px;width:100%;}
+.v5-detail{max-width:320px;margin:0 auto 32px;}
+.v5-bottom-art{max-width:340px;margin:26px auto 0;}
+.v5-bottom-art img{width:100%;filter:none;}
+.v5-page-art{width:min(600px,100%);margin:28px auto 0;}
+.v5-page-art img{width:100%;height:auto;object-fit:contain;}
+.v5-help{padding-top:10px;font-weight:650;}
+.v5-coming-soon{max-width:650px;grid-column:1/-1;}
+.v5-audience{margin-top:20px;}
+.v5-coaching-boundaries{margin-top:30px;}
+.v5-coaching-boundaries h2,.notice h2{font-size:clamp(1.3rem,2.4vw,2rem);}
+.v5-audience .btn{min-width:185px;}
+img[src$="official-logo-transparent.png"]{object-fit:contain;}
+@media (max-width:680px){.v5-inline-figure{max-width:100%;}.v5-inline-figure img{max-height:240px;}.v5-bottom-art{max-width:230px}.v5-audience .btn{width:100%;}}
