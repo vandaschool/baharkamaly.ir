@@ -1,0 +1,41 @@
+{
+  "scope": "home",
+  "assets": [
+    {
+      "file": "assets/site-images/05_HOME_UPDATES/home-about-portrait.png",
+      "transparent": true
+    },
+    {
+      "file": "assets/site-images/05_HOME_UPDATES/home-final-cta-dark.png",
+      "transparent": true
+    },
+    {
+      "file": "assets/site-images/05_HOME_UPDATES/home-hero-transparent.png",
+      "transparent": true
+    },
+    {
+      "file": "assets/site-images/05_HOME_UPDATES/home-parents-conversation.png",
+      "transparent": true
+    },
+    {
+      "file": "assets/site-images/05_HOME_UPDATES/home-step-01-listen-map.png",
+      "transparent": true
+    },
+    {
+      "file": "assets/site-images/05_HOME_UPDATES/home-step-02-interests-experience.png",
+      "transparent": true
+    },
+    {
+      "file": "assets/site-images/05_HOME_UPDATES/home-step-03-values-strengths.png",
+      "transparent": true
+    },
+    {
+      "file": "assets/site-images/05_HOME_UPDATES/home-step-04-explore-paths.png",
+      "transparent": true
+    },
+    {
+      "file": "assets/site-images/05_HOME_UPDATES/home-step-05-decision-criteria.png",
+      "transparent": true
+    }
+  ]
+}
