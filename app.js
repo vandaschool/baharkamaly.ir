@@ -68,6 +68,9 @@
   const escapeHtml=(s)=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[c]));
   const finish=()=>{
     answerList.innerHTML=questionSets[age].map((q,i)=>`<li><strong>${i+1}. ${escapeHtml(q)}</strong><span>${escapeHtml(responses[i].trim()||'فعلاً پاسخی نوشته نشده است.')}</span></li>`).join('');
+    // Reflective follow-ups, no scoring, no server transmission.
+    let followUp=result.querySelector('[data-reflection]');
+    if(!followUp){followUp=document.createElement('div');followUp.dataset.reflection='';followUp.className='notice';followUp.innerHTML='<strong>برای فکرکردن بیشتر</strong><ul class="numberless"><li>در پاسخ‌هایت چه موضوعی بیشتر تکرار شده است؟</li><li>کدام علاقه یا مهارت را می‌توانی همین هفته با یک تجربه کوچک بررسی کنی؟</li><li>اگر بعداً نظرت تغییر کرد، چه چیز تازه‌ای یاد گرفته‌ای؟</li></ul>';answerList.insertAdjacentElement('afterend',followUp);}
     show('result');result.querySelector('h2').focus();
   };
   app.querySelectorAll('[data-age]').forEach(btn=>btn.addEventListener('click',()=>{age=btn.dataset.age;index=0;responses=Array(5).fill('');show('form');paint();}));

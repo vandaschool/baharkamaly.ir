@@ -8,3 +8,33 @@
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}.btn:hover{transform:none}}
 
 [hidden]{display:none!important}
+
+
+/* Bahar Kamali v3 — user-supplied editorial line art, proposed in review branch */
+.hero-visual--art{padding:0;align-items:center;justify-content:center;min-height:320px}
+.hero-illustration{width:100%;height:auto;max-height:520px;object-fit:contain;display:block;border-radius:26px;box-shadow:0 12px 42px rgba(20,20,18,.08)}
+.v3-page-hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(270px,.85fr);gap:38px;align-items:center}
+.v3-page-hero>.eyebrow,.v3-page-hero>h1,.v3-page-hero>p.lead,.v3-page-hero>.meta-chips{grid-column:1;min-width:0}
+.v3-page-art{grid-column:2;grid-row:1/5;align-self:center;justify-self:center;width:100%;margin:0}
+.v3-page-art img{width:100%;display:block;max-height:390px;object-fit:contain;border-radius:22px}
+.v3-media{margin:0}.v3-portrait-frame{margin:0;width:100%;background:#fbf6ee;border-radius:26px;overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow)}
+.v3-portrait-frame img{display:block;width:100%;max-height:560px;object-fit:contain;object-position:center bottom}
+.v3-topic-icon{height:60px;width:100px;max-width:100%;display:block;object-fit:contain;object-position:right;margin-bottom:8px}
+.v3-age-art{display:block;width:100%;height:145px;object-fit:contain;object-position:right center;margin-bottom:15px;mix-blend-mode:multiply}
+.age-card--yellow .v3-age-art{mix-blend-mode:multiply}
+.age-card.card--purple .v3-age-art{mix-blend-mode:normal;border-radius:12px}
+.v3-card-banner{width:100%;height:105px;object-fit:contain;display:block;margin-bottom:18px;border-radius:16px}
+.v3-mini-journey{margin:8px 0 25px;display:flex;justify-content:center}
+.v3-mini-journey img{width:160px;height:110px;object-fit:contain}
+.v3-corner-art{width:120px;height:88px;object-fit:contain;float:left;margin:0 22px 10px 0}
+.v3-parent-section{position:relative}.v3-parent-mini{grid-column:1/-1;margin:0;max-width:190px;justify-self:center}
+.v3-parent-mini img{max-height:95px;object-fit:contain}
+.v3-about-art{padding:16px;border:1px solid var(--line);border-radius:26px;background:#fff}
+.v3-about-art img{width:100%;display:block;object-fit:contain;border-radius:18px}
+.v3-about-art p{margin:8px 0 0;text-align:center}
+.v3-timeline{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.v3-milestone{display:grid;grid-template-columns:138px 1fr;gap:14px;align-items:start;padding:25px;border:1px solid var(--line);border-right:4px solid var(--purple);border-radius:18px;background:var(--paper)}
+.v3-milestone h3{margin:0 0 3px;font-size:1.04rem;line-height:1.7}.v3-milestone p{margin:0;font-size:.92rem;color:var(--muted)}
+.v3-milestone .v3-place{font-weight:800;color:var(--ink);margin-bottom:8px}.v3-when{font-size:.77rem;color:var(--purple-dark);font-weight:900}
+@media (max-width:940px){.v3-page-hero{gap:20px;grid-template-columns:1fr .75fr}.v3-timeline{grid-template-columns:1fr}}
+@media (max-width:730px){.v3-page-hero{display:flex;flex-direction:column;align-items:stretch;gap:14px}.v3-page-art{width:100%;align-self:center;max-width:440px;margin-top:8px}.v3-page-art img{max-height:285px}.v3-timeline{grid-template-columns:1fr}.v3-milestone{grid-template-columns:1fr;gap:4px;padding:20px}.v3-portrait-frame{max-width:450px;margin-inline:auto}.v3-age-art{height:128px}.v3-card-banner{height:95px}.v3-corner-art{float:none;margin:0 auto 15px}}

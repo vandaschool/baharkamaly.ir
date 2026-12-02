@@ -1,0 +1,219 @@
+[
+  {
+    "filename": "01_MAIN_IMAGES/home-hero-main.png",
+    "section": "خانه / بخش اول (Hero)",
+    "usage": "بنر اصلی صفحه نخست، سمت تصویر در دسکتاپ",
+    "resolution": "1672×941",
+    "type": "تصویر اصلی"
+  },
+  {
+    "filename": "01_MAIN_IMAGES/home-self-discovery-introduction.png",
+    "section": "خانه / خودشناسی شغلی چیست؟",
+    "usage": "تصویر معرفی مفاهیم خودشناسی",
+    "resolution": "1448×1086",
+    "type": "تصویر اصلی"
+  },
+  {
+    "filename": "01_MAIN_IMAGES/ages-13-15-discovery-page.png",
+    "section": "مسیر نوجوانان ۱۳–۱۵ سال",
+    "usage": "بالای صفحه اختصاصی این گروه و کارت معرفی در خانه",
+    "resolution": "1448×1086",
+    "type": "تصویر اصلی"
+  },
+  {
+    "filename": "01_MAIN_IMAGES/ages-16-18-career-path-page.png",
+    "section": "مسیر نوجوانان ۱۶–۱۸ سال",
+    "usage": "بالای صفحه اختصاصی این گروه و کارت معرفی در خانه",
+    "resolution": "1448×1086",
+    "type": "تصویر اصلی"
+  },
+  {
+    "filename": "01_MAIN_IMAGES/parents-guidance-page.png",
+    "section": "ویژه والدین",
+    "usage": "صفحه والدین و باکس معرفی در خانه",
+    "resolution": "1448×1086",
+    "type": "تصویر اصلی"
+  },
+  {
+    "filename": "01_MAIN_IMAGES/about-coaching-illustration.png",
+    "section": "درباره من / روایت حرفه‌ای",
+    "usage": "صرفاً تصویرسازی مفهومی؛ این کاراکتر عکس یا چهره واقعی بهار نیست",
+    "resolution": "1448×1086",
+    "type": "تصویر اصلی"
+  },
+  {
+    "filename": "01_MAIN_IMAGES/magazine-learning-resources.png",
+    "section": "مجله خودشناسی / منابع",
+    "usage": "سرصفحه مجله و معرفی محتوا",
+    "resolution": "1448×1086",
+    "type": "تصویر اصلی"
+  },
+  {
+    "filename": "01_MAIN_IMAGES/start-contact-first-step.png",
+    "section": "شروع خودشناسی / ارتباط",
+    "usage": "بنر دعوت به شروع و بخش تماس",
+    "resolution": "1448×1086",
+    "type": "تصویر اصلی"
+  },
+  {
+    "filename": "04_BRAND/home-about-bahar-real-photo-brand-background.png",
+    "section": "خانه / معرفی بهار + درباره من",
+    "usage": "عکس واقعی ویرایش‌شده با پس‌زمینه مینیمال زرد و بنفش؛ برای معرفی شخص بهار، اولویت با این عکس است",
+    "resolution": "1086×1448",
+    "type": "پرتره واقعی"
+  },
+  {
+    "filename": "04_BRAND/site-header-and-footer-official-logo.png",
+    "section": "هدر و فوتر",
+    "usage": "لوگوی رسمی؛ بدون ویرایش عناصر نوشتاری یا رنگ",
+    "resolution": "1536×1536",
+    "type": "لوگوی رسمی"
+  },
+  {
+    "filename": "02_SECTION_LINE_ART_DETAILS/home-hero-mini-card.png",
+    "section": "خانه / کارت معرفی مسیر",
+    "usage": "نسخه کوچک مکمل",
+    "resolution": "371×247",
+    "type": "تصویرک جداشده از شیت؛ برای کارت کوچک مناسب، نه بنر بزرگ"
+  },
+  {
+    "filename": "02_SECTION_LINE_ART_DETAILS/home-self-discovery-mini-card.png",
+    "section": "خانه / خودشناسی چیست؟",
+    "usage": "کارت معرفی خودشناسی",
+    "resolution": "368×248",
+    "type": "تصویرک جداشده از شیت؛ برای کارت کوچک مناسب، نه بنر بزرگ"
+  },
+  {
+    "filename": "02_SECTION_LINE_ART_DETAILS/home-interests-strengths-values-opportunities.png",
+    "section": "خانه / چهار محور خودشناسی",
+    "usage": "آیکون‌های چهارگانه در یک قاب",
+    "resolution": "371×249",
+    "type": "تصویرک جداشده از شیت؛ برای کارت کوچک مناسب، نه بنر بزرگ"
+  },
+  {
+    "filename": "02_SECTION_LINE_ART_DETAILS/coaching-process-roadmap.png",
+    "section": "فرایند کوچینگ",
+    "usage": "مسیر مرحله‌به‌مرحله",
+    "resolution": "348×246",
+    "type": "تصویرک جداشده از شیت؛ برای کارت کوچک مناسب، نه بنر بزرگ"
+  },
+  {
+    "filename": "02_SECTION_LINE_ART_DETAILS/ages-13-15-card-thumbnail.png",
+    "section": "خانه / کارت مسیر ۱۳–۱۵",
+    "usage": "کارت کوچکتر برای مسیر سنی",
+    "resolution": "369×222",
+    "type": "تصویرک جداشده از شیت؛ برای کارت کوچک مناسب، نه بنر بزرگ"
+  },
+  {
+    "filename": "02_SECTION_LINE_ART_DETAILS/ages-16-18-card-thumbnail.png",
+    "section": "خانه / کارت مسیر ۱۶–۱۸",
+    "usage": "کارت کوچکتر برای مسیر سنی",
+    "resolution": "369×222",
+    "type": "تصویرک جداشده از شیت؛ برای کارت کوچک مناسب، نه بنر بزرگ"
+  },
+  {
+    "filename": "02_SECTION_LINE_ART_DETAILS/parents-home-card-thumbnail.png",
+    "section": "خانه / ویژه والدین",
+    "usage": "کارت معرفی همراهی آگاهانه",
+    "resolution": "365×222",
+    "type": "تصویرک جداشده از شیت؛ برای کارت کوچک مناسب، نه بنر بزرگ"
+  },
+  {
+    "filename": "02_SECTION_LINE_ART_DETAILS/magazine-home-card-thumbnail.png",
+    "section": "خانه / مجله",
+    "usage": "کارت معرفی مقاله‌ها",
+    "resolution": "351×222",
+    "type": "تصویرک جداشده از شیت؛ برای کارت کوچک مناسب، نه بنر بزرگ"
+  },
+  {
+    "filename": "02_SECTION_LINE_ART_DETAILS/about-bahar-illustration-mini.png",
+    "section": "درباره من / کارت معرفی",
+    "usage": "فقط تصویرسازی؛ نه جایگزین عکس واقعی بهار",
+    "resolution": "370×195",
+    "type": "تصویرک جداشده از شیت؛ برای کارت کوچک مناسب، نه بنر بزرگ"
+  },
+  {
+    "filename": "02_SECTION_LINE_ART_DETAILS/coaching-process-steps-mini.png",
+    "section": "فرایند کوچینگ / قدم‌ها",
+    "usage": "تصویر کوچک مراحل همراهی",
+    "resolution": "368×195",
+    "type": "تصویرک جداشده از شیت؛ برای کارت کوچک مناسب، نه بنر بزرگ"
+  },
+  {
+    "filename": "02_SECTION_LINE_ART_DETAILS/self-discovery-interactive-exercise.png",
+    "section": "اولین تمرین خودشناسی",
+    "usage": "کارت دعوت به تمرین",
+    "resolution": "366×195",
+    "type": "تصویرک جداشده از شیت؛ برای کارت کوچک مناسب، نه بنر بزرگ"
+  },
+  {
+    "filename": "02_SECTION_LINE_ART_DETAILS/contact-cta-envelope-and-plane.png",
+    "section": "ارتباط با من / CTA",
+    "usage": "کارت تماس و ارسال پیام",
+    "resolution": "350×195",
+    "type": "تصویرک جداشده از شیت؛ برای کارت کوچک مناسب، نه بنر بزرگ"
+  },
+  {
+    "filename": "03_SMALL_ICONS/personal-growth-icon.png",
+    "section": "رشد فردی",
+    "usage": "فقط آیکون کوچک در دسته‌بندی یا کارت؛ منبع تصویر شیت است",
+    "resolution": "166×92",
+    "type": "آیکون کوچک"
+  },
+  {
+    "filename": "03_SMALL_ICONS/decision-making-icon.png",
+    "section": "مهارت تصمیم‌گیری",
+    "usage": "فقط آیکون کوچک در دسته‌بندی یا کارت؛ منبع تصویر شیت است",
+    "resolution": "166×92",
+    "type": "آیکون کوچک"
+  },
+  {
+    "filename": "03_SMALL_ICONS/interests-icon.png",
+    "section": "علایق",
+    "usage": "فقط آیکون کوچک در دسته‌بندی یا کارت؛ منبع تصویر شیت است",
+    "resolution": "166×92",
+    "type": "آیکون کوچک"
+  },
+  {
+    "filename": "03_SMALL_ICONS/strengths-icon.png",
+    "section": "توانمندی‌ها",
+    "usage": "فقط آیکون کوچک در دسته‌بندی یا کارت؛ منبع تصویر شیت است",
+    "resolution": "166×92",
+    "type": "آیکون کوچک"
+  },
+  {
+    "filename": "03_SMALL_ICONS/values-icon.png",
+    "section": "ارزش‌ها",
+    "usage": "فقط آیکون کوچک در دسته‌بندی یا کارت؛ منبع تصویر شیت است",
+    "resolution": "166×92",
+    "type": "آیکون کوچک"
+  },
+  {
+    "filename": "03_SMALL_ICONS/career-world-icon.png",
+    "section": "دنیای مشاغل",
+    "usage": "فقط آیکون کوچک در دسته‌بندی یا کارت؛ منبع تصویر شیت است",
+    "resolution": "166×92",
+    "type": "آیکون کوچک"
+  },
+  {
+    "filename": "03_SMALL_ICONS/parents-icon.png",
+    "section": "ویژه والدین",
+    "usage": "فقط آیکون کوچک در دسته‌بندی یا کارت؛ منبع تصویر شیت است",
+    "resolution": "166×92",
+    "type": "آیکون کوچک"
+  },
+  {
+    "filename": "03_SMALL_ICONS/exercises-tools-icon.png",
+    "section": "تمرین‌ها و ابزارها",
+    "usage": "فقط آیکون کوچک در دسته‌بندی یا کارت؛ منبع تصویر شیت است",
+    "resolution": "166×92",
+    "type": "آیکون کوچک"
+  },
+  {
+    "filename": "04_BRAND/design-reference-unified-line-art-sheet.png",
+    "section": "مرجع سبک کل وب‌سایت",
+    "usage": "مرجع ثابت سبک؛ خود این تصویر را به‌عنوان بنر وب‌سایت استفاده نکنید",
+    "resolution": "1536×1024",
+    "type": "شیت مرجع"
+  }
+]
