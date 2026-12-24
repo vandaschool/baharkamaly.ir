@@ -17,7 +17,22 @@
     box.remove();
     return ok;
   };
-  const say = (el, text) => { if (el) { el.textContent = ''; setTimeout(() => { el.textContent = text; }, 60); } };
+  const say = (el, text) => { if (el) { el.textContent = ''; clearTimeout(el.later); el.later = setTimeout(() => { el.textContent = text; }, 60); } };
+
+  /* اگر نوشته‌ای مانده باشد مرورگر پیش از بستن صفحه می‌پرسد؛ ولی هیچ‌وقت جلوی تماس فوری را نمی‌گیرد.
+     لینک‌های دیگر در برگه تازه باز می‌شوند تا نوشته‌ها همین‌جا بمانند. */
+  const guard = (unsaved, written = unsaved) => {
+    let leaving = false;
+    document.addEventListener('click', e => {
+      const a = e.target.closest('a[href]');
+      if (!a) return;
+      if (a.dataset.tab) { a.removeAttribute('target'); delete a.dataset.tab; }
+      if (a.target || !written()) return;
+      if (/^(tel|mailto):/.test(a.href)) { leaving = true; setTimeout(() => { leaving = false; }, 2000); }
+      else if (new URL(a.href).pathname !== location.pathname) { a.target = '_blank'; a.rel = 'noopener'; a.dataset.tab = ''; }
+    }, true);
+    addEventListener('beforeunload', e => { if (!leaving && unsaved()) { e.preventDefault(); e.returnValue = ''; } });
+  };
 
   /* فهرست موبایل */
   const toggle = $('.menu-toggle'), nav = $('#site-nav');
@@ -39,8 +54,26 @@
     const url = b.dataset.share ? new URL(b.dataset.share, location.href).href : location.href.split(/[?#]/)[0];
     const status = $(b.dataset.status);
     if (navigator.share) { try { await navigator.share({ title: document.title, url }); return; } catch (err) { if (err.name === 'AbortError') return; } }
-    say(status, await copyText(url) ? 'لینک کپی شد؛ حالا هر جا خواستی بفرستش.' : `لینک: ${url}`);
+    say(status, await copyText(url) ? 'لینک کپی شد و آماده فرستادن است.' : `لینک: ${url}`);
   }));
+
+  /* مجله: پیداکردن سؤال؛ چیزی جایی فرستاده نمی‌شود */
+  const finder = $('[data-finder]');
+  if (finder) {
+    const plain = t => t.toLowerCase().replace(/ي/g, 'ی').replace(/ك/g, 'ک').replace(/[آأإ]/g, 'ا').replace(/\u200c/g, ' ').replace(/[؟?،.«»؛:]/g, ' ');
+    const input = $('input', finder), status = $('[data-finder-status]', finder), topics = $$('.topic');
+    const rows = $$('.qlist a').map(a => ({ li: a.parentElement, text: plain(`${a.textContent} ${a.dataset.k || ''}`) }));
+    const wasOpen = topics.map(t => t.open);
+    finder.hidden = false;
+    finder.addEventListener('submit', e => e.preventDefault());
+    input.addEventListener('input', () => {
+      const words = plain(input.value).split(/\s+/).filter(Boolean);
+      let n = 0;
+      rows.forEach(r => { const hit = words.every(w => r.text.includes(w)); r.li.hidden = !hit; n += hit; });
+      topics.forEach((t, k) => { const any = $$('.qlist li', t).some(li => !li.hidden); t.hidden = !any; t.open = words.length ? any : wasOpen[k]; });
+      status.textContent = !words.length ? '' : n ? `${fa(n)} سؤال پیدا شد.` : 'سؤالی با این کلمه‌ها نداریم. کلمه دیگری امتحان کن یا از بهار بپرس.';
+    });
+  }
 
   /* ۱۳ تا ۱۵: تجربه‌های این هفته */
   const tries = $('[data-tries]');
@@ -66,8 +99,8 @@
     const label = i => opts[i].value.trim() || `گزینه ${i ? 'دوم' : 'اول'}`;
     const rename = () => names.forEach(n => { n.textContent = label(Number(n.dataset.optionName)); });
     opts.forEach(o => o.addEventListener('input', rename));
-    const out = $('[data-outcome]', sheet), status = $('[data-sheet-status]', sheet), copy = $('[data-sheet-copy]', sheet);
-    let text = '';
+    const out = $('[data-outcome]', sheet), status = $('[data-sheet-status]', sheet), copy = $('[data-sheet-copy]', sheet), more = $('[data-sheet-next]', sheet);
+    let text = '', copied = false;
     const line = (tag, content, cls) => { const el = document.createElement(tag); el.textContent = content; if (cls) el.className = cls; return el; };
     sheet.addEventListener('submit', e => {
       e.preventDefault();
@@ -82,7 +115,7 @@
         out.append(line('p', 'مثلاً: «چیزی که هر روز انجامش می‌دهم برایم جذاب باشد.» یکی هم برای شروع کافی است.'));
         text = ''; copy.hidden = true;
       } else {
-        title.textContent = 'این‌ها را هنوز باید بپرسی';
+        title.textContent = rows.some(row => row.state.some(s => s !== 'know')) ? 'این‌ها را هنوز باید بفهمی' : 'برای هر دو گزینه چیزی می‌دانی.';
         text = `معیارهای من: ${rows.map(r => r.name).join('، ')}\n\n`;
         const list = document.createElement('ul'); list.className = 'ticks mt-3';
         [0, 1].forEach(i => {
@@ -90,13 +123,18 @@
           const msg = ask.length ? `${label(i)}: ${ask.join('، ')}` : `${label(i)}: برای همه معیارهایت چیزی می‌دانی. حالا ببین چقدر به معیار اولت نزدیک است.`;
           list.append(line('li', msg)); text += `${msg}\n`;
         });
-        out.append(list, line('p', 'از کجا بپرسی؟ از کسی که همان رشته را خوانده یا در همان کار است، از مشاور مدرسه و از منابع رسمی.', 'mt-3'));
+        out.append(list, line('p', 'این هفته فقط یکی از این‌ها را از یک نفر بپرس: کسی که همان رشته را خوانده یا در همان کار است، یا مشاور مدرسه.', 'mt-3'));
         text += '\nاین کاغذ نمره نمی‌دهد و به‌جای من انتخاب نمی‌کند.\n';
         copy.hidden = false;
       }
+      copied = false; more.hidden = !text; status.textContent = '';
       title.focus();
     });
-    copy.addEventListener('click', async () => say(status, await copyText(text) ? 'فهرستت کپی شد.' : 'کپی نشد؛ متن را با انگشت نگه دار و انتخاب کن.'));
+    /* فهرست کهنه نباید کپی شود */
+    const stale = () => { if (!text) return; text = ''; copy.hidden = more.hidden = true; say(status, 'چیزی را عوض کردی؛ فهرست را دوباره بساز.'); };
+    sheet.addEventListener('input', stale); sheet.addEventListener('change', stale);
+    copy.addEventListener('click', async () => { copied = await copyText(text); say(status, copied ? 'فهرستت کپی شد؛ جایی بگذارش که خودت راحتی.' : 'کپی نشد؛ متن را با انگشت نگه دار و انتخاب کن.'); });
+    guard(() => !copied && $$('input[type=text]', sheet).some(i => i.value.trim()));
   }
 
   /* تمرین پنج‌سؤالی */
@@ -112,6 +150,7 @@
         ['در دوستی یا کار گروهی، چه چیزی برایت مهم است؟', ['صداقت', 'خنده و شوخی', 'اینکه حرفم شنیده شود', 'نظم', 'انصاف']],
         ['یک کار کوچک که همین هفته می‌شود امتحانش کرد چیست؟', ['نیم ساعت تمرین', 'پرسیدن از یک نفر', 'ساختن یک نمونه', 'دیدن یک آموزش']]
       ],
+      empty: 'یکی از نُه تجربه کوچک را که کنجکاوت می‌کند، نیم ساعت امتحان کن. لازم نیست از قبل بدانی دوستش داری.',
       next: ['یک قدم برای این هفته', 'یکی از چیزهایی را که نوشتی، نیم ساعت امتحان کن. بعد فقط همین را بنویس: چه چیزش را دوست داشتی؟', 'نُه تجربه کوچک را ببینم', 'teen-13-15.html#tries']
     },
     '16-18': {
@@ -120,9 +159,10 @@
         ['کدام درس، کار یا موضوع هست که حتی بدون نمره هم سراغش می‌روی؟', ['زیست', 'ادبیات', 'کامپیوتر', 'طراحی', 'کارهای فنی', 'آدم‌ها و گفت‌وگو']],
         ['در چه کاری حس می‌کنی از پارسال بهتر شده‌ای؟', ['حل مسئله', 'نوشتن', 'کار گروهی', 'برنامه‌ریزی', 'حرف‌زدن جلوی جمع']],
         ['در زندگی و کار آینده، چه چیزی برایت مهم است که کنار گذاشته نشود؟', ['استقلال', 'درآمد مطمئن', 'کمک به آدم‌ها', 'وقت آزاد', 'یادگرفتن', 'نزدیک‌بودن به خانواده']],
-        ['بین گزینه‌هایی که به آن‌ها فکر می‌کنی، درباره کدام کمتر می‌دانی؟', ['درس‌هایش', 'بازار کارش', 'هزینه‌اش', 'روز کاری واقعی‌اش']],
-        ['برای شناختن همان گزینه، با چه کسی می‌توانی حرف بزنی یا چه چیزی را از نزدیک ببینی؟', ['دانشجوی همان رشته', 'مشاور مدرسه', 'یک آدم شاغل', 'یک روز کنار کار']]
+        ['درباره رشته‌ها یا کارهایی که به ذهنت می‌آید، چه چیزی را هنوز نمی‌دانی؟', ['درس‌هایش', 'بازار کارش', 'هزینه‌اش', 'یک روز کاری‌اش', 'هنوز گزینه‌ای ندارم']],
+        ['برای اینکه کمی بیشتر بدانی، از چه کسی می‌توانی بپرسی یا چه چیزی را از نزدیک ببینی؟', ['یک دانشجو', 'مشاور مدرسه', 'یک آدم شاغل', 'یک روز کنار کار']]
       ],
+      empty: 'یک چیز را که در کار و زندگی آینده برایت مهم است بنویس؛ همان می‌شود معیار اولت. لازم نیست امروز انتخاب کنی.',
       next: ['یک قدم برای این هفته', 'دو گزینه‌ای را که بینشان مانده‌ای بنویس و سه چیزی را که برایت مهم است کنارشان بگذار. لازم نیست امروز انتخاب کنی.', 'کاغذ سه معیار را باز کنم', 'teen-16-18.html#criteria']
     }
   };
@@ -130,14 +170,24 @@
   const question = $('#exercise-question'), answer = $('#exercise-answer'), label = $('[data-progress-label]', app), bars = $$('.progress i', app);
   const words = $('[data-words]', app), back = $('[data-back]', app), next = $('[data-next]', app), skip = $('[data-skip]', app);
   const list = $('[data-answers]', app), status = $('[data-exercise-status]', app), dialog = $('[data-restart-dialog]', app);
-  let age = null, index = 0, answers = ['', '', '', '', ''], kept = true, editing = false;
+  /* پاسخ هر گروه سنی جدا و فقط در حافظه همین صفحه می‌ماند */
+  const blank = () => ['', '', '', '', ''];
+  const store = { '13-15': blank(), '16-18': blank() }, unsaved = new Set();
+  let age = null, index = 0, answers = store['13-15'], editing = false;
+  const pick = which => { age = which; answers = store[which]; };
+  const hush = () => { clearTimeout(status.later); status.textContent = ''; };
 
-  const filled = () => answers.some(a => a.trim());
+  const filled = (notes = answers) => notes.some(a => a.trim());
   const show = name => Object.entries(part).forEach(([k, el]) => { el.hidden = k !== name; });
-  const keep = () => { if (!part.form.hidden) { const v = answer.value.slice(0, 1200); if (v !== answers[index]) kept = false; answers[index] = v; } };
+  const keep = () => { if (!part.form.hidden) { const v = answer.value.slice(0, 1200); if (v !== answers[index]) unsaved.add(age); answers[index] = v; } };
   const go = (el, focus) => { if (focus) { el.focus({ preventScroll: true }); app.scrollIntoView({ block: 'start' }); } };
 
+  /* کلمه‌های کمکی روشن و خاموش می‌شوند و همیشه با متن کادر یکی‌اند */
+  const parts = () => answer.value.split('،').map(s => s.trim()).filter(Boolean);
+  const mark = () => $$('.word', words).forEach(b => b.setAttribute('aria-pressed', String(parts().includes(b.textContent))));
+
   const paintQuestion = (focus = true) => {
+    hush();
     const [q, hints] = SETS[age].questions[index];
     show('form');
     question.textContent = q; answer.value = answers[index];
@@ -149,14 +199,21 @@
     words.replaceChildren(...hints.map(h => {
       const b = document.createElement('button');
       b.type = 'button'; b.className = 'word'; b.textContent = h;
-      b.addEventListener('click', () => { const v = answer.value.trimEnd(); answer.value = v ? `${v}، ${h}` : h; keep(); say(status, `«${h}» اضافه شد.`); });
+      b.addEventListener('click', () => {
+        const had = parts().includes(h), v = answer.value.trimEnd();
+        if (!had && v.length + h.length + 2 > 1200) { say(status, 'جا برای کلمه تازه نمانده؛ کمی از متن را کوتاه کن.'); return; }
+        answer.value = had ? parts().filter(x => x !== h).join('، ') : v ? `${v}، ${h}` : h;
+        keep(); mark(); say(status, had ? `«${h}» برداشته شد.` : `«${h}» اضافه شد.`);
+      });
       return b;
     }));
+    mark();
     part.form.classList.remove('step-in'); void part.form.offsetWidth; part.form.classList.add('step-in');
     go(question, focus);
   };
 
   const paintResult = (focus = true) => {
+    hush();
     const set = SETS[age], has = filled();
     show('result');
     $('[data-result-title]', app).textContent = has ? 'این‌ها را خودت درباره خودت نوشتی.' : 'هنوز چیزی ننوشته‌ای و این هیچ اشکالی ندارد.';
@@ -172,8 +229,9 @@
       li.append(strong, p, b); return [li];
     }));
     $$('[data-has]', app).forEach(el => { el.hidden = !has; });
+    $$('[data-empty]', app).forEach(el => { el.hidden = has; });
     const [t, d, l, href] = set.next;
-    $('[data-next-title]', app).textContent = t; $('[data-next-text]', app).textContent = d;
+    $('[data-next-title]', app).textContent = t; $('[data-next-text]', app).textContent = has ? d : set.empty;
     const a = $('[data-next-link]', app); a.textContent = l; a.href = href;
     go($('[data-result-title]', app), focus);
   };
@@ -183,14 +241,14 @@
   const restore = s => {
     keep();
     if (!s || !s.view || !s.age) { editing = false; show('intro'); return; }
-    age = s.age; index = s.index; editing = s.editing;
+    pick(s.age); index = s.index; editing = s.editing;
     if (s.view === 'r') paintResult(); else paintQuestion();
   };
-  addEventListener('popstate', e => restore(e.state));
-  addEventListener('beforeunload', e => { keep(); if (!kept && filled()) { e.preventDefault(); e.returnValue = ''; } });
+  addEventListener('popstate', e => { if (!e.state && location.hash) return; restore(e.state); });
+  guard(() => { keep(); return [...unsaved].some(k => filled(store[k])); }, () => { keep(); return Object.values(store).some(filled); });
 
-  const start = (which, focus = true) => { age = which; index = 0; editing = false; push(); paintQuestion(focus); };
-  $$('[data-age]', app).forEach(b => b.addEventListener('click', () => { if (age !== b.dataset.age) answers = ['', '', '', '', '']; start(b.dataset.age); }));
+  const start = (which, focus = true) => { pick(which); index = 0; editing = false; push(); paintQuestion(focus); };
+  $$('[data-age]', app).forEach(b => b.addEventListener('click', () => start(b.dataset.age)));
   const forward = () => {
     keep();
     if (editing || index === 4) { editing = false; push('r'); paintResult(); } else { index += 1; push(); paintQuestion(); }
@@ -201,24 +259,28 @@
     keep();
     if (editing) { editing = false; push('r'); paintResult(); } else if (index === 0) { history.pushState(null, ''); show('intro'); go($('h2', part.intro), true); } else { index -= 1; push(); paintQuestion(); }
   });
-  answer.addEventListener('input', keep);
+  answer.addEventListener('input', () => {
+    keep(); mark();
+    const left = 1200 - answer.value.length;
+    if (left <= 200 && left % 50 === 0) say(status, `تا سقف متن ${fa(left)} نویسه مانده.`);
+  });
 
   const asText = () => `یادداشت‌های من (${SETS[age].label})\n\n` + SETS[age].questions.flatMap(([q], i) => answers[i].trim() ? [`${q}\n${answers[i].trim()}\n`] : []).join('\n') +
-    `\n${SETS[age].next[0]}: ${SETS[age].next[1]}\n\nاین یادداشت آزمون یا تشخیص نیست. baharkamaly.ir\n`;
+    `\n${SETS[age].next[0]}: ${filled() ? SETS[age].next[1] : SETS[age].empty}\n\nاین یادداشت آزمون یا تشخیص نیست. baharkamaly.ir\n`;
   $('[data-copy-notes]', app).addEventListener('click', async () => {
-    if (await copyText(asText())) { kept = true; say(status, 'کپی شد؛ حالا آن را در یادداشت‌های گوشی‌ات بگذار.'); }
+    if (await copyText(asText())) { unsaved.delete(age); say(status, 'کپی شد؛ جایی بگذارش که خودت راحتی.'); }
     else say(status, 'کپی نشد؛ دکمه «ذخیره فایل» را امتحان کن یا متن را دستی انتخاب کن.');
   });
   $('[data-download]', app).addEventListener('click', () => {
     const href = URL.createObjectURL(new Blob(['\ufeff', asText()], { type: 'text/plain;charset=utf-8' }));
     const a = document.createElement('a'); a.href = href; a.download = 'yaddasht-man.txt'; document.body.append(a); a.click(); a.remove();
     setTimeout(() => URL.revokeObjectURL(href), 4000);
-    kept = true; say(status, 'فایل یادداشت ساخته شد. اگر پیدایش نکردی، «کپی متن» را بزن.');
+    unsaved.delete(age); say(status, 'فایل یادداشت ساخته شد. اگر پیدایش نکردی، «کپی متن» را بزن.');
   });
-  const restart = () => { answers = ['', '', '', '', '']; kept = true; index = 0; editing = false; age = null; history.pushState(null, ''); show('intro'); go($('h2', part.intro), true); };
+  const restart = () => { Object.values(store).forEach(notes => notes.fill('')); unsaved.clear(); answer.value = ''; index = 0; editing = false; age = null; history.pushState(null, ''); show('intro'); go($('h2', part.intro), true); };
   $('[data-restart]', app).addEventListener('click', () => { if (!filled() || !dialog.showModal) restart(); else dialog.showModal(); });
   dialog.addEventListener('close', () => { if (dialog.returnValue === 'restart') restart(); dialog.returnValue = ''; });
 
   const wanted = new URLSearchParams(location.search).get('age');
-  if (SETS[wanted]) { age = wanted; history.replaceState({ view: 'q', index: 0, age, editing: false }, ''); paintQuestion(false); }
+  if (SETS[wanted]) { pick(wanted); history.replaceState({ view: 'q', index: 0, age, editing: false }, ''); paintQuestion(false); if (!location.hash) app.scrollIntoView({ block: 'start', behavior: 'instant' }); }
 })();
