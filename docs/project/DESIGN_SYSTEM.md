@@ -22,7 +22,11 @@
 - **خط نقطه‌چین بنفش**: مسیر بین مرحله‌ها.
 
 ## اجزا
-`btn` (`--primary` زرد، فقط یکی در هر بخش؛ `--dark`، `--light`، `--ghost`، `--sm`) · `link` · `card` · `notice` · `ask` (پرسش بازشو) · `who` (معرفی کوتاه بهار) · `chip` · `tries` · `sheet` · `swap` · `steps` · `journey` · `bounds` (جدول، روی موبایل کارت) · `door` · `post` · `exercise`.
+`btn` (`--primary` زرد، فقط یکی در هر بخش؛ `--dark`، `--light`، `--ghost`، `--sm`) · `link` · `card` · `notice` · `ask` (پرسش بازشو) · `who` (معرفی کوتاه بهار) · `chip` · `tries` · `sheet` · `swap` · `steps` · `journey` · `bounds` (جدول، روی موبایل کارت) · `door` · `post` · `exercise` · `answer` (جواب کوتاه بالای مقاله) · `asks` (سؤال‌های خروجی «سه معیار») · `qlist` (فهرست سؤال‌های مجله) · `linklist`.
+
+گونه‌های `who`: پایه، `--sm` (نوار باریک)، `--cta` (دعوت پایانی با عکس). پرسش بازشو: بسته «؟»، باز «−». حالت اشاره‌گر فقط داخل `@media (hover:hover)` نوشته می‌شود تا روی گوشی گیر نکند.
+
+نقاشی‌های پیکسلی فقط با زرد `#F0CF16` و بنفش `#834D9F` رسمی. در کارت‌های اشتراک‌گذاری، صورت و نوار نام باید در برش مربعی وسط هم کامل بماند.
 
 ## حرکت
 | حرکت | معنا | مدت |
@@ -39,3 +43,7 @@
 1. متن هر صفحه داخل `<main>` همان فایل HTML است.
 2. منو، فوتر، عنوان و توضیح: `tools/site.json` و `tools/sync.py`، بعد `python3 tools/sync.py`.
 3. پیش از انتشار: `python3 tools/check.py`.
+4. مقالهٔ تازه: یک فایل در `content/journal/نام.md` (راهنما: `ARTICLE_GUIDE.md`)، افزودن نامش در `tools/journal.json`، بعد `python3 tools/lint_journal.py نام`، `python3 tools/sync.py` و برای تصویر اشتراک‌گذاری `node tools/og.js`.
+5. فهرست کلمه‌های کلیدی: `python3 tools/keywords.py`.
+
+بعد از تغییر `styles.css` یا `app.js` هم `sync.py` را اجرا کنید تا شمارهٔ نسخه در همهٔ صفحه‌ها عوض شود و کسی ظاهر کهنه نبیند.
