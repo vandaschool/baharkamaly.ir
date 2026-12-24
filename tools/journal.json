@@ -1,0 +1,196 @@
+{
+ "published": "2026-12-25",
+ "updatedFa": "دی ۱۴۰۵",
+ "topics": [
+  {
+   "id": "nohom",
+   "name": "انتخاب رشته نهم",
+   "og": "13-15",
+   "intro": "برای کسی که پایان نهم باید برای دهم تصمیم بگیرد.",
+   "items": [
+    "entekhab-reshte-nohom",
+    "tajrobi-riazi-ya-ensani",
+    "honarestan-ya-nazari",
+    "fani-herfei-ya-kardanesh",
+    "reshte-ensani",
+    "reshte-riazi",
+    "tajrobi-bedoon-pezeshki",
+    "reshte-honar",
+    "nomre-kam-baraye-reshte",
+    "be-hich-reshte-alaghe-nadaram",
+    "doostam-reshte-digar",
+    "form-hedayat-tahsili"
+   ],
+   "pages": [
+    [
+     "article-fifteen.html",
+     "آیا در ۱۵ سالگی باید شغل آینده‌ام را بدانم؟"
+    ]
+   ]
+  },
+  {
+   "id": "taghir",
+   "name": "تغییر مسیر و پشیمانی",
+   "og": "16-18",
+   "intro": "برای وقتی که انتخاب کرده‌ای و حالا شک داری.",
+   "items": [
+    "pashiman-az-reshte",
+    "sharayet-taghir-reshte",
+    "az-tajrobi-be-ensani",
+    "konkur-ba-diplom-digar",
+    "reshte-daneshgahi-ra-doost-nadaram",
+    "posht-konkur-bemanam",
+    "enseraf-az-daneshgah",
+    "reshte-eshtebah"
+   ]
+  },
+  {
+   "id": "daneshgah",
+   "name": "انتخاب رشته دانشگاه",
+   "og": "16-18",
+   "intro": "از فهرست بلند رشته‌ها تا چند گزینه‌ای که دلیلش را می‌دانی.",
+   "items": [
+    "entekhab-reshte-daneshgah",
+    "alaghe-ya-bazar-kar",
+    "reshte-ya-daneshgah",
+    "daneshgah-shahr-digar",
+    "daneshgah-lazem-ast",
+    "reshte-por-daramad",
+    "tahghigh-bazar-kar",
+    "beyn-do-reshte-mandeam",
+    "soal-az-daneshju",
+    "natije-konkur",
+    "pezeshki-vaghean",
+    "moallem-shodan",
+    "reshte-computer"
+   ]
+  },
+  {
+   "id": "shenakht",
+   "name": "شناخت علاقه و توانمندی",
+   "og": "exercise",
+   "intro": "علاقه، توانمندی، ارزش‌ها و تست‌هایی که اسمشان را زیاد می‌شنوی.",
+   "items": [
+    "alaghe-avaz-mishavad",
+    "estedadam-chist",
+    "alaghe-ya-estedad",
+    "chand-alaghe",
+    "test-holland",
+    "test-mbti",
+    "test-estedadyabi",
+    "noghat-ghovvat",
+    "arzesh-shoghli",
+    "shoghl-baraye-daroongera",
+    "sargarmi-ra-shoghl-konam",
+    "ikigai",
+    "donbal-alaghe-boro"
+   ],
+   "pages": [
+    [
+     "article-interests.html",
+     "چطور علایق خودم را بهتر بشناسم؟"
+    ]
+   ]
+  },
+  {
+   "id": "shoghl",
+   "name": "شناخت شغل‌ها و آینده کار",
+   "og": "16-18",
+   "intro": "شغل‌ها از نزدیک چه شکلی‌اند و چه چیزی دارد عوض می‌شود.",
+   "items": [
+    "shoghl-ayande",
+    "hoosh-masnooi-va-shoghl",
+    "maharat-ayande",
+    "maharat-narm",
+    "yek-shoghl-vaghean",
+    "goftogoo-ba-shaghel",
+    "saye-kari",
+    "barname-nevisi",
+    "blogger-ya-youtuber",
+    "bazi-va-shoghl",
+    "daramad-az-honar",
+    "varzesh-shoghl",
+    "masir-shoghli-chist"
+   ]
+  },
+  {
+   "id": "tajrobe",
+   "name": "اولین تجربه کاری",
+   "og": "home",
+   "intro": "کار تابستانی، رزومه، نمونه‌کار و شروع‌های کوچک.",
+   "items": [
+    "sen-kar-noojavan",
+    "kar-tabestani",
+    "daramad-interneti",
+    "kar-va-dars",
+    "rezume-bedoon-sabeghe",
+    "avvalin-mosahebe",
+    "nemoone-kar",
+    "karafarini-noojavan",
+    "emtehan-ide",
+    "karafarin-ya-karmand",
+    "kar-davtalabane",
+    "karamoozi",
+    "freelance"
+   ]
+  },
+  {
+   "id": "tasmim",
+   "name": "تصمیم، نگرانی و انگیزه",
+   "og": "growth",
+   "intro": "برای روزهایی که فکر آینده سنگین می‌شود.",
+   "items": [
+    "tars-az-ayande",
+    "raveshe-tasmim",
+    "chera-tasmim-nemigiram",
+    "hame-az-man-jolotarand",
+    "nomre-bad",
+    "angize-dars",
+    "hadaf-gozari",
+    "barname-rizi",
+    "ahmalkari",
+    "esteres-konkur",
+    "raveshe-motalee",
+    "etemad-be-entekhab",
+    "harf-mardom"
+   ]
+  },
+  {
+   "id": "khanevade",
+   "name": "خانواده و آینده نوجوان",
+   "og": "parents",
+   "intro": "برای نوجوانی که می‌خواهد حرفش را بزند و پدر و مادری که می‌خواهد کمک کند.",
+   "items": [
+    "khanevade-mokhalef",
+    "farzandam-nemidanad",
+    "ba-reshte-farzandam-mokhalefam",
+    "farzand-bi-angize",
+    "feshar-valedein",
+    "valedein-sal-konkur",
+    "farzandam-kar-konad",
+    "farzand-va-goshi",
+    "goftogoo-ba-noojavan"
+   ],
+   "pages": [
+    [
+     "article-parents.html",
+     "چطور بدون تحمیل نظر، کنار نوجوانتان باشید؟"
+    ]
+   ]
+  },
+  {
+   "id": "komak",
+   "name": "مشاور، کوچ و مدرسه",
+   "og": "coaching",
+   "intro": "کی، از چه کسی و با چه سؤالی کمک بگیریم.",
+   "items": [
+    "coach-ya-moshaver",
+    "entekhab-coach",
+    "soal-az-moshaver-madrese",
+    "kei-komak-begiram",
+    "shoghl-dar-kelas",
+    "rooz-shoghl-madrese"
+   ]
+  }
+ ]
+}

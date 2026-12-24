@@ -2,25 +2,29 @@
 """بخش‌های مشترک صفحه‌ها (head، سربرگ، فوتر)، ریدایرکت‌ها و نقشه سایت را از tools/site.json می‌سازد.
 
 متن هر صفحه داخل <main> همان فایل HTML است و مستقیم ویرایش می‌شود.
-پس از تغییر عنوان، منو یا فوتر:  python3 tools/sync.py
+پس از تغییر عنوان، منو، فوتر یا مقاله‌های مجله:  python3 tools/sync.py
 برای اینکه فقط ببینید فایل‌ها هماهنگ‌اند:  python3 tools/sync.py --check
 """
-import html, json, pathlib, re, sys
+import hashlib, html, json, pathlib, re, sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SITE = json.loads((ROOT / "tools/site.json").read_text(encoding="utf8"))
+import journal
+SITE["pages"].update(journal.pages())
 O = SITE["origin"]
 IMG = "assets/site-images/07_WEB/"
 CSP = ("default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; "
        "connect-src 'self'; base-uri 'self'; form-action 'none'")
 e = lambda s: html.escape(s, quote=True)
+# نسخه از محتوای خود فایل ساخته می‌شود تا بازدیدکننده قبلی ظاهر یا کد کهنه نبیند
+VER = {f: hashlib.sha1((ROOT / f).read_bytes()).hexdigest()[:8] for f in ("styles.css", "app.js")}
 
 MENU = [("teen-13-15.html", "۱۳ تا ۱۵ سال"), ("teen-16-18.html", "۱۶ تا ۱۸ سال"), ("parents.html", "برای والدین"),
         ("coaching.html", "کوچینگ"), ("about.html", "درباره بهار"), ("contact.html", "ارتباط")]
 FOOT = [("مسیرها", [("teen-13-15.html", "۱۳ تا ۱۵ سال"), ("teen-16-18.html", "۱۶ تا ۱۸ سال"), ("self-discovery.html", "تمرین پنج‌سؤالی"),
                     ("personal-growth.html", "توسعه فردی"), ("journal.html", "مجله خودشناسی")]),
         ("آشنایی و ارتباط", [("about.html", "درباره بهار"), ("coaching.html", "کوچینگ"), ("parents.html", "برای والدین"),
-                             ("faq.html", "پرسش‌های متداول"), ("contact.html", "ارتباط با بهار")])]
+                             ("coaching.html#schools", "برای مدرسه‌ها"), ("faq.html", "پرسش‌های متداول"), ("contact.html", "ارتباط با بهار")])]
 PERSON = {"@type": "Person", "@id": O + "/#bahar", "name": "بهار کمالی", "url": O + "/",
           "image": O + "/assets/og/about.jpg", "jobTitle": "کوچ توسعه فردی و مسیر شغلی نوجوانان",
           "email": "baharkamaly.ir@gmail.com", "telephone": "+989198091637",
@@ -49,7 +53,8 @@ def schema(page, p, body):
             {"@type": "Question", "name": clean(q), "acceptedAnswer": {"@type": "Answer", "text": clean(a)}} for q, a in qa]}]
     elif p.get("type") == "article":
         g += [{"@type": "BlogPosting", "headline": p["title"].split(" | ")[0], "description": p["desc"], "url": url(page), "inLanguage": "fa-IR",
-               "image": f"{O}/assets/og/{p['og']}.jpg", "dateModified": SITE["updated"], "author": {"@type": "Person", "@id": O + "/#bahar", "name": "بهار کمالی", "url": O + "/about.html"}}]
+               "image": f"{O}/assets/og/{p['og']}.jpg", "datePublished": p.get("published", SITE["updated"]), "dateModified": SITE["updated"], "author": {"@type": "Organization", "name": "مجله بهار کمالی", "url": O + "/journal.html"},
+               "publisher": {"@type": "Person", "@id": O + "/#bahar", "name": "بهار کمالی", "url": O + "/about.html"}}]
     if page not in ("index.html", "404.html"):
         trail = ["index.html"] + ([p["parent"]] if p.get("parent") else []) + [page]
         g.append({"@type": "BreadcrumbList", "itemListElement": [
@@ -70,7 +75,7 @@ def social(p, page):
 <meta property="og:image" content="{img}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="{e(p['ogTitle'])}؛ {e(p['ogDesc'])}">
+<meta property="og:image:alt" content="{e(p.get('ogAlt') or SITE['ogAlt'].get(p['og']) or p['ogTitle'])}">
 <meta name="twitter:card" content="summary_large_image">
 """
 
@@ -88,8 +93,8 @@ def head(page, p, body, b):
 <link rel="icon" href="{b}{IMG}favicon-64.png" type="image/png" sizes="64x64">
 <link rel="apple-touch-icon" href="{b}{IMG}apple-touch-icon.png">
 <link rel="preload" href="{b}assets/fonts/vazirmatn-arabic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="{b}styles.css">
-<script src="{b}app.js" defer></script>
+<link rel="stylesheet" href="{b}styles.css?v={VER['styles.css']}">
+<script src="{b}app.js?v={VER['app.js']}" defer></script>
 {schema(page, p, body)}"""
 
 
@@ -147,7 +152,7 @@ def stub(folder, target):
 <title>{e(p['title'])}</title>
 <meta name="description" content="{e(p['desc'])}">
 <link rel="canonical" href="{url(target)}">
-{social(p, target)}<link rel="stylesheet" href="{up}styles.css">
+{social(p, target)}<link rel="stylesheet" href="{up}styles.css?v={VER['styles.css']}">
 </head><body><main class="wrap center-page"><div><h1>{e(p['name'])}</h1><p class="btn-row"><a class="btn btn--primary" href="{up}{target}">رفتن به صفحه</a></p></div></main></body></html>
 """
 
@@ -156,9 +161,12 @@ def outputs():
     out = {}
     for page, p in SITE["pages"].items():
         f = ROOT / page
-        t = f.read_text(encoding="utf8")
-        b = "/" if p.get("absolute") else ""
-        home = "/" if p.get("absolute") else "./"
+        slug = page[8:-5] if page.startswith("journal/") else ""
+        t = journal.article(slug) if slug else f.read_text(encoding="utf8")
+        if page == "journal.html":
+            t = put(t, "journal", journal.listing())
+        b = "/" if p.get("absolute") else "../" * page.count("/")
+        home = "/" if p.get("absolute") else b or "./"
         t = put(t, "head", head(page, p, t, b))
         t = put(t, "header", header(page, b, home))
         t = put(t, "footer", footer(page, b, home))

@@ -2,5 +2,6 @@ User-agent: *
 Allow: /
 Disallow: /docs/
 Disallow: /tools/
+Disallow: /content/
 
 Sitemap: https://baharkamaly.ir/sitemap.xml
