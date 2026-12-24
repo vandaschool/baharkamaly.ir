@@ -53,7 +53,7 @@ def schema(page, p, body):
             {"@type": "Question", "name": clean(q), "acceptedAnswer": {"@type": "Answer", "text": clean(a)}} for q, a in qa]}]
     elif p.get("type") == "article":
         g += [{"@type": "BlogPosting", "headline": p["title"].split(" | ")[0], "description": p["desc"], "url": url(page), "inLanguage": "fa-IR",
-               "image": f"{O}/assets/og/{p['og']}.jpg", "datePublished": p.get("published", SITE["updated"]), "dateModified": SITE["updated"], "author": {"@type": "Organization", "name": "مجله بهار کمالی", "url": O + "/journal.html"},
+               "image": f"{O}/assets/og/{p['og']}.jpg", "datePublished": p.get("published", SITE["updated"]), "dateModified": p.get("updated", SITE["updated"]), "author": {"@type": "Organization", "name": "مجله خودشناسی بهار کمالی", "url": O + "/journal.html"},
                "publisher": {"@type": "Person", "@id": O + "/#bahar", "name": "بهار کمالی", "url": O + "/about.html"}}]
     if page not in ("index.html", "404.html"):
         trail = ["index.html"] + ([p["parent"]] if p.get("parent") else []) + [page]
@@ -165,6 +165,8 @@ def outputs():
         t = journal.article(slug) if slug else f.read_text(encoding="utf8")
         if page == "journal.html":
             t = put(t, "journal", journal.listing())
+        for name, make in (("topics", journal.topics), ("near", journal.near), ("origin", lambda pg: journal.origin("parent" if "parents" in pg else "teen"))):
+            if f"<!-- shared:{name} -->" in t: t = put(t, name, make(page))
         b = "/" if p.get("absolute") else "../" * page.count("/")
         home = "/" if p.get("absolute") else b or "./"
         t = put(t, "head", head(page, p, t, b))
@@ -173,7 +175,7 @@ def outputs():
         out[f] = t
     for folder, target in SITE["redirects"].items():
         out[ROOT / folder / "index.html"] = stub(folder, target)
-    urls = "\n".join(f"  <url><loc>{url(pg)}</loc><lastmod>{SITE['updated']}</lastmod></url>" for pg, p in SITE["pages"].items() if not p.get("robots"))
+    urls = "\n".join(f"  <url><loc>{url(pg)}</loc><lastmod>{p.get('updated', SITE['updated'])}</lastmod></url>" for pg, p in SITE["pages"].items() if not p.get("robots"))
     out[ROOT / "sitemap.xml"] = f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}\n</urlset>\n'
     return out
 
@@ -181,8 +183,10 @@ def outputs():
 if __name__ == "__main__":
     stale = [f for f, t in outputs().items() if not f.exists() or f.read_text(encoding="utf8") != t]
     if "--check" in sys.argv:
+        if journal.MISSING: print("لینک به مقاله‌ای که ساخته نشده:", *sorted(journal.MISSING), sep="\n  ")
         print("هماهنگ" if not stale else "ناهماهنگ: " + ", ".join(str(f.relative_to(ROOT)) for f in stale))
-        sys.exit(bool(stale))
+        sys.exit(bool(stale or journal.MISSING))
     for f, t in outputs().items():
         f.write_text(t, encoding="utf8")
     print(f"{len(stale)} فایل به‌روز شد")
+    if journal.MISSING: print("لینک به مقاله‌ای که ساخته نشده:", *sorted(journal.MISSING), sep="\n  ")

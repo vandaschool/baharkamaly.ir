@@ -3,5 +3,6 @@ Allow: /
 Disallow: /docs/
 Disallow: /tools/
 Disallow: /content/
+Disallow: /*.md$
 
 Sitemap: https://baharkamaly.ir/sitemap.xml

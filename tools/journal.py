@@ -14,10 +14,14 @@ e = lambda s: html.escape(s, quote=True)
 STARTS = re.compile(r"#|- |>|\||\d+[.)] ")
 WHO = {"teen": "برای نوجوان‌ها", "parent": "برای والدین", "school": "برای مدرسه"}
 NEXT = {
-    "teen": ("پنج سؤال کوتاه درباره خودت؛ بدون نمره، بدون برچسب و بدون ثبت‌نام.", "self-discovery.html", "تمرین پنج‌سؤالی را شروع کنم", "contact.html", "از بهار سؤال بپرسم"),
-    "parent": ("شش جمله آماده برای گفت‌وگوی راحت‌تر، و پاسخ پرسش‌های شما درباره کوچینگ.", "parents.html#talk", "شش جمله را ببینید", "contact.html#parent", "سؤالم را از بهار بپرسم"),
-    "school": ("درباره کارگاه یا همکاری با مدرسه، سؤالتان را مستقیم بپرسید.", "contact.html#school", "سؤالم را از بهار بپرسم", "coaching.html#schools", "برای مدرسه‌ها"),
+    "teen": ("پنج سؤال کوتاه درباره خودت؛ بدون نمره، بدون برچسب و بدون ثبت‌نام.", "self-discovery.html", "تمرین پنج‌سؤالی را شروع کنم"),
+    "parent": ("شش جمله آماده برای گفت‌وگوی راحت‌تر، و پاسخ پرسش‌های شما درباره کوچینگ.", "parents.html#talk", "شش جمله را ببینید"),
+    "school": ("درباره کارگاه یا همکاری با مدرسه، سؤالتان را مستقیم بپرسید.", "contact.html#school", "سؤالم را از بهار بپرسم"),
 }
+ABOUT = {"teen": ("با بهار آشنا شوم", "contact.html#teen", "از بهار سؤال بپرسم"), "parent": ("با بهار آشنا شوید", "contact.html#parent", "سؤالم را از بهار بپرسم"),
+         "school": ("با بهار آشنا شوید", "coaching.html#schools", "کارگاه برای مدرسه‌ها")}
+MISSING = set()
+TAG = {"teen": "", "parent": " والدین پدر مادر", "school": " مدرسه معلم مشاور"}
 SEND = {"teen": "این نوشته را بفرست", "parent": "این نوشته را بفرستید", "school": "این نوشته را بفرستید"}
 RULE = {"teen": "قانون‌های آموزشی هر سال عوض می‌شوند. پیش از هر کاری، شرایط همان سال را از مشاور مدرسه یا سایت رسمی بپرس.",
         "parent": "قانون‌ها هر سال عوض می‌شوند. پیش از هر کاری، شرایط همان سال را از مدرسه یا سایت رسمی بپرسید.",
@@ -30,7 +34,10 @@ def inline(t):
     def link(m):
         label, u = m.group(1), m.group(2)
         if u.startswith("http"): return f'<a href="{u}" rel="noopener">{label}</a>'
-        if u.startswith("journal/"): return f'<a href="{u[8:]}">{label}</a>' if u[8:].split(".html")[0] in ARTS else label
+        if u.startswith("journal/"):
+            if u[8:].split(".html")[0] in ARTS: return f'<a href="{u[8:]}">{label}</a>'
+            MISSING.add(f"{u} ({label})")
+            return label
         return f'<a href="../{u}">{label}</a>'
     return re.sub(r"\[([^\]]+)\]\(([^)\s]+)\)", link, t)
 
@@ -87,7 +94,7 @@ ARTS = load()
 def pages():
     """سطرهای این مقاله‌ها برای site.json"""
     return {f"journal/{s}.html": {"name": a["title"], "og": f"journal/{s}" if (ROOT / f"assets/og/journal/{s}.jpg").exists() else a["topic"]["og"], "type": "article", "parent": "journal.html",
-                                  "title": f"{a['seo']} | بهار کمالی", "desc": a["desc"], "ogTitle": a["title"], "ogDesc": a["desc"], "published": a.get("published", CONF["published"])} for s, a in ARTS.items()}
+                                  "title": f"{a['seo']} | بهار کمالی", "desc": a["desc"], "ogTitle": a["title"], "ogDesc": a["desc"], "published": a.get("published", CONF["published"]), "updated": a.get("updated", CONF["published"])} for s, a in ARTS.items()}
 
 
 def card(a, up=""):
@@ -99,7 +106,8 @@ def main_html(slug):
     t = a["topic"]
     rel = [r for r in a["related"] if r in ARTS and r != slug][:3]
     rel += [s for s in t["items"] if s in ARTS and s != slug and s not in rel][: 3 - len(rel)]
-    txt, u1, l1, u2, l2 = NEXT[a["audience"]]
+    txt, u1, l1 = NEXT[a["audience"]]
+    u2, l2 = t["hub"]
     note = f'<p class="notice">{RULE[a["audience"]]}</p>\n' if a.get("rule") else ""
     src = ('<section class="sources"><h2>منابع</h2><ol>' + "".join(f"<li>{inline(s)}</li>" for s in a["sources"]) + "</ol></section>\n") if a["sources"] else ""
     near = '<section class="section"><div class="wrap"><h2>سؤال‌های نزدیک به این</h2><div class="grid grid--3">\n' + "\n".join(card(ARTS[r]) for r in rel) + "\n</div></div></section>\n" if rel else ""
@@ -107,12 +115,20 @@ def main_html(slug):
 <article>
 <header class="page-hero page-hero--text"><div class="wrap prose-wrap"><p class="crumbs"><a href="../journal.html">مجله خودشناسی</a><span aria-hidden="true">/</span><a href="../journal.html#{t['id']}">{t['name']}</a></p><h1>{e(a['title'])}</h1>
 <div class="answer"><p class="answer__t">جواب کوتاه</p><p>{inline(a['answer'])}</p></div>
-<p class="small muted">{WHO[a['audience']]}، حدود {fa(a['minutes'])} دقیقه، مجله بهار کمالی، به‌روزشده در {CONF['updatedFa']}</p></div></header>
+<p class="small muted">{WHO[a['audience']]}، حدود {fa(a['minutes'])} دقیقه، به‌روزشده در {a.get('updatedFa', CONF['updatedFa'])}. <a href="../journal.html#how">این نوشته‌ها چطور آماده می‌شوند؟</a></p></div></header>
 <div class="section section--white"><div class="wrap prose-wrap prose">
 {blocks(a['body'])}
 {note}{src}<aside class="card card--yellow stack"><h2>قدم بعدی</h2><p>{txt}</p><p class="btn-row"><a class="btn btn--dark" href="../{u1}">{l1}</a><a class="link" href="../{u2}">{l2}</a></p><p class="js-only"><button class="textbtn" type="button" data-share="" data-status="#share-status">{SEND[a['audience']]}</button></p><p class="status" id="share-status" role="status"></p></aside>
-</div></div></article>
+{origin(a["audience"], "../")}</div></div></article>
 {near}</main>"""
+
+
+def origin(who, up=""):
+    """معرفی کوتاه مجله و بهار، پایان هر نوشته"""
+    l1, u2, l2 = ABOUT[who]
+    return (f'<aside class="who who--sm"><img src="{up}assets/site-images/07_WEB/bahar-avatar-192.webp" width="192" height="192" loading="lazy" alt="بهار کمالی"><div><h2>این مجله از کجاست؟</h2>'
+            f'<p>مجله خودشناسی بخشی از سایت بهار کمالی است؛ کوچ توسعه فردی و مسیر شغلی نوجوانان و از ۱۴۰۰ مربی کارآفرینی نوجوانان در اتاق بازرگانی اصفهان. در نگارش و بازبینی نوشته‌ها از هوش مصنوعی کمک گرفته شده است.</p>'
+            f'<p class="btn-row"><a class="link" href="{up}about.html">{l1}</a><a class="link" href="{up}{u2}">{l2}</a></p></div></aside>\n')
 
 
 def article(slug):
@@ -133,12 +149,24 @@ def article(slug):
 """
 
 
+def topics(page):
+    """ردیف موضوع‌ها؛ در خود مجله به لنگر همان صفحه می‌رود"""
+    base = "" if page == "journal.html" else "journal.html"
+    return '<nav class="topics" aria-label="موضوع‌های مجله"><ul>' + "".join(f'<li><a href="{base}#{t["id"]}">{t["name"]}</a></li>' for t in CONF["topics"] if t.get("pages") or any(s in ARTS for s in t["items"])) + "</ul></nav>\n"
+
+
+def near(page):
+    """چند سؤال مرتبط برای صفحه‌های اصلی؛ فهرست در journal.json، کلید near"""
+    items = "".join(f'<li><a class="link" href="journal/{s}.html">{e(ARTS[s]["title"])}</a></li>' for s in CONF["near"][page] if s in ARTS)
+    return f'<ul class="linklist">{items}</ul>\n' if items else ""
+
+
 def listing():
-    out = ['<nav class="topics" aria-label="موضوع‌ها"><ul>' + "".join(f'<li><a href="#{t["id"]}">{t["name"]}</a></li>' for t in CONF["topics"] if t.get("pages") or any(s in ARTS for s in t["items"])) + "</ul></nav>"]
+    out = [topics("journal.html")]
     for n, t in enumerate(CONF["topics"]):
         items = [ARTS[s] for s in t["items"] if s in ARTS]
-        extra = [f'<li><a href="{u}">{e(n2)}</a></li>' for u, n2 in t.get("pages", [])]
+        extra = [f'<li><a href="{u}" data-k="{e(k)}">{e(n2)}</a></li>' for u, n2, k in t.get("pages", [])]
         if not items and not extra: continue
-        lis = "".join(f'<li><a href="journal/{a["slug"]}.html" data-k="{e(a.get("keyword", ""))} {e(a.get("keywords", ""))}">{e(a["title"])}</a></li>' for a in items) + "".join(extra)
+        lis = "".join(f'<li><a href="journal/{a["slug"]}.html" data-k="{e(a.get("keyword", ""))} {e(a.get("keywords", ""))}{TAG[a["audience"]]}">{e(a["title"])}</a></li>' for a in items) + "".join(extra)
         out.append(f'<details class="ask topic" id="{t["id"]}"{" open" if n == 0 else ""}><summary><h3>{t["name"]}</h3><span class="topic__n">{fa(len(items) + len(extra))} سؤال</span></summary><div class="ask__body"><p>{t["intro"]}</p><ul class="qlist">{lis}</ul></div></details>')
     return "\n".join(out) + "\n"

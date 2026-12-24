@@ -1,6 +1,25 @@
 {
  "published": "2026-12-25",
  "updatedFa": "دی ۱۴۰۵",
+ "near": {
+  "teen-13-15.html": [
+   "entekhab-reshte-nohom",
+   "tajrobi-riazi-ya-ensani",
+   "honarestan-ya-nazari"
+  ],
+  "teen-16-18.html": [
+   "beyn-do-reshte-mandeam",
+   "alaghe-ya-bazar-kar",
+   "natije-konkur",
+   "pashiman-az-reshte"
+  ],
+  "parents.html": [
+   "farzandam-nemidanad",
+   "ba-reshte-farzandam-mokhalefam",
+   "farzand-bi-angize",
+   "goftogoo-ba-noojavan"
+  ]
+ },
  "topics": [
   {
    "id": "nohom",
@@ -24,8 +43,13 @@
    "pages": [
     [
      "article-fifteen.html",
-     "آیا در ۱۵ سالگی باید شغل آینده‌ام را بدانم؟"
+     "آیا در ۱۵ سالگی باید شغل آینده‌ام را بدانم؟",
+     "نهم، انتخاب رشته، شغل آینده، چه‌کاره شوم، پانزده سالگی"
     ]
+   ],
+   "hub": [
+    "teen-13-15.html#ninth",
+    "پنج سؤال پیش از انتخاب رشته نهم"
    ]
   },
   {
@@ -42,6 +66,10 @@
     "posht-konkur-bemanam",
     "enseraf-az-daneshgah",
     "reshte-eshtebah"
+   ],
+   "hub": [
+    "teen-16-18.html#criteria",
+    "کاغذ سه معیار برای مقایسه دو گزینه"
    ]
   },
   {
@@ -63,6 +91,10 @@
     "pezeshki-vaghean",
     "moallem-shodan",
     "reshte-computer"
+   ],
+   "hub": [
+    "teen-16-18.html#criteria",
+    "کاغذ سه معیار برای مقایسه دو گزینه"
    ]
   },
   {
@@ -88,8 +120,13 @@
    "pages": [
     [
      "article-interests.html",
-     "چطور علایق خودم را بهتر بشناسم؟"
+     "چطور علایق خودم را بهتر بشناسم؟",
+     "علاقه، علایق، به چی علاقه دارم، علاقه ندارم، استعداد، خودشناسی"
     ]
+   ],
+   "hub": [
+    "article-interests.html",
+    "چطور علایق خودم را بهتر بشناسم؟"
    ]
   },
   {
@@ -111,6 +148,10 @@
     "daramad-az-honar",
     "varzesh-shoghl",
     "masir-shoghli-chist"
+   ],
+   "hub": [
+    "teen-16-18.html#criteria",
+    "کاغذ سه معیار برای مقایسه دو گزینه"
    ]
   },
   {
@@ -132,6 +173,10 @@
     "kar-davtalabane",
     "karamoozi",
     "freelance"
+   ],
+   "hub": [
+    "personal-growth.html",
+    "شش مهارت و برای هر کدام یک کار کوچک"
    ]
   },
   {
@@ -153,6 +198,10 @@
     "raveshe-motalee",
     "etemad-be-entekhab",
     "harf-mardom"
+   ],
+   "hub": [
+    "personal-growth.html",
+    "شش مهارت و برای هر کدام یک کار کوچک"
    ]
   },
   {
@@ -174,8 +223,13 @@
    "pages": [
     [
      "article-parents.html",
-     "چطور بدون تحمیل نظر، کنار نوجوانتان باشید؟"
+     "چطور بدون تحمیل نظر، کنار نوجوانتان باشید؟",
+     "والدین، پدر و مادر، فرزند، بچه، خانواده، مخالفت با رشته، تحمیل"
     ]
+   ],
+   "hub": [
+    "coaching.html#steps",
+    "جلسه‌های کوچینگ چطور پیش می‌رود؟"
    ]
   },
   {
@@ -190,6 +244,10 @@
     "kei-komak-begiram",
     "shoghl-dar-kelas",
     "rooz-shoghl-madrese"
+   ],
+   "hub": [
+    "coaching.html#steps",
+    "جلسه‌های کوچینگ چطور پیش می‌رود؟"
    ]
   }
  ]
