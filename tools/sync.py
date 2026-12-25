@@ -19,7 +19,7 @@ e = lambda s: html.escape(s, quote=True)
 # نسخه از محتوای خود فایل ساخته می‌شود تا بازدیدکننده قبلی ظاهر یا کد کهنه نبیند
 VER = {f: hashlib.sha1((ROOT / f).read_bytes()).hexdigest()[:8] for f in ("styles.css", "app.js")}
 
-MENU = [("teen-13-15.html", "۱۳ تا ۱۵ سال"), ("teen-16-18.html", "۱۶ تا ۱۸ سال"), ("parents.html", "برای والدین"),
+MENU = [("teen-13-15.html", "۱۳ تا ۱۵ سال"), ("teen-16-18.html", "۱۶ تا ۱۸ سال"), ("parents.html", "برای والدین"), ("journal.html", "مجله"),
         ("coaching.html", "کوچینگ"), ("about.html", "درباره بهار"), ("contact.html", "ارتباط")]
 FOOT = [("مسیرها", [("teen-13-15.html", "۱۳ تا ۱۵ سال"), ("teen-16-18.html", "۱۶ تا ۱۸ سال"), ("self-discovery.html", "تمرین پنج‌سؤالی"),
                     ("personal-growth.html", "توسعه فردی"), ("journal.html", "مجله خودشناسی")]),
@@ -104,7 +104,8 @@ def brand(b, home):
 
 
 def header(page, b, home):
-    cur = lambda t: ' aria-current="page"' if t == page else ""
+    inside = page.startswith(("journal/", "article-"))
+    cur = lambda t: ' aria-current="page"' if t == page else ' aria-current="true"' if inside and t == "journal.html" else ""
     items = "\n".join(f'<li><a href="{b}{t}"{cur(t)}>{n}</a></li>' for t, n in MENU)
     return f"""<a class="skip" href="#main">رفتن به محتوای اصلی</a>
 <header class="site-header"><div class="wrap nav">
@@ -165,7 +166,7 @@ def outputs():
         t = journal.article(slug) if slug else f.read_text(encoding="utf8")
         if page == "journal.html":
             t = put(t, "journal", journal.listing())
-        for name, make in (("topics", journal.topics), ("near", journal.near), ("origin", lambda pg: journal.origin("parent" if "parents" in pg else "teen"))):
+        for name, make in (("topics", journal.topics), ("near", journal.near), ("close", journal.close), ("origin", lambda pg: journal.origin("parent" if "parents" in pg else "teen"))):
             if f"<!-- shared:{name} -->" in t: t = put(t, name, make(page))
         b = "/" if p.get("absolute") else "../" * page.count("/")
         home = "/" if p.get("absolute") else b or "./"

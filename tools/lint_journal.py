@@ -13,6 +13,8 @@ SLUGS = [s for t in CONF["topics"] for s in t["items"]]
 PAGES = {p.name for p in ROOT.glob("*.html")}
 BANNED = ["می‌باشد", " می باشد", "در دنیای امروز", "در عصر حاضر", "مهم است بدانید", "مهم است بدانی", "به یاد داشته باش", "به خاطر داشته باش", "در نهایت", "تضمینی", "بی‌نظیر", "بهترین رشته ", "صددرصد", "۱۰۰٪",
           "بهار می‌گوید", "بهار کمالی می‌گوید", "به تجربه من", "مراجعان من", "شاگردان من", "—", "در این مقاله", "در پایان می‌توان", "لازم به ذکر", "شایان ذکر"]
+SPELL = {"ویدئو": "ویدیو", "همه‌چیز": "همه چیز", "پیدا کردن": "پیداکردن", "حرف زدن": "حرف‌زدن", "آسیب زدن": "آسیب‌زدن", "یاد گرفتن": "یادگرفتن", "کمک گرفتن": "کمک‌گرفتن", "گوش دادن": "گوش‌دادن"}
+OURS = ["برداشت ما", "پیشنهاد ما", "ما نمی‌توانیم", "به نظر ما"]
 NEED = ["title", "seo", "desc", "audience", "keyword", "keywords", "related"]
 
 
@@ -39,7 +41,7 @@ def check(slug):
     if not 480 <= words(rest) <= 1080: bad.append(f"بدنه {words(rest)} کلمه است (۵۵۰ تا ۹۵۰)")
     h = re.findall(r"^## (.+)$", main, re.M)
     if not 3 <= len(h) <= 7: bad.append(f"{len(h)} تیتر دارد (۳ تا ۶)")
-    if len(re.findall(r"(?:^|\n)(?!>)[^\n]*\n+>", "\n" + main)) != 1: bad.append("باید دقیقاً یک تمرین با > داشته باشد")
+    if len(re.findall(r"(?:^|\n)(?!>)[^\n]*\n+>", "\n" + re.sub(r"^>> .*$", "", main, flags=re.M))) != 1: bad.append("باید دقیقاً یک تمرین با > داشته باشد")
     sources = [l for l in src.strip().split("\n") if l.startswith("- ")]
     if len(sources) < 2: bad.append(f"{len(sources)} منبع دارد (دست‌کم ۲)")
     bad += [f"منبع بی‌قالب: {s[:50]}" for s in sources if not re.match(r"- \[[^\]]+\]\(https?://[^)\s]+\):? ", s)]
@@ -55,6 +57,8 @@ def check(slug):
     if not 1 <= n <= 6: bad.append(f"{n} لینک داخلی دارد (۲ تا ۴)")
     text = re.sub(r"\([^)\s]*(?:https?:|\.html)[^)\s]*\)", "", raw.replace(a["related"], "").replace(a["audience"], ""))
     bad += [f"عبارت ممنوع: {b.strip()}" for b in BANNED if b in text]
+    bad += [f"رسم‌الخط: {k} ← {v}" for k, v in SPELL.items() if re.search(k + r"(?![\w\u200c])", main)]
+    bad += [f"«ما»ی بی‌صاحب: {o}" for o in OURS if o in re.sub(r"«[^»]*»", "", main)]
     if re.search(r"[يكى]", text): bad.append("حرف عربی (ي/ك/ى)")
     d = re.findall(r"[^\s]*[0-9]+[^\s]*", re.sub(r"^\d+[.)] ", "", text, flags=re.M))
     d = [x for x in d if not re.search(r"[A-Za-z]", x)]
@@ -81,6 +85,14 @@ if __name__ == "__main__":
                 if m: seen.setdefault((k, m.group(1).strip()), []).append(s)
         for (k, v), ss in seen.items():
             if len(ss) > 1: print(f"{k} تکراری در {ss}: {v}"); n += 1
+        pages = json.loads((ROOT / "tools/site.json").read_text(encoding="utf8"))["pages"]
+        first = lambda t: re.split(r"[؛؟|]", t)[0].strip()
+        heads = {first(p["title"]): [k] for k, p in pages.items() if not k.startswith("journal/")}
+        for s in SLUGS:
+            m = re.search(r"^seo: *(.+)$", (SRC / f"{s}.md").read_text(encoding="utf8"), re.M) if (SRC / f"{s}.md").exists() else None
+            if m: heads.setdefault(first(m.group(1)), []).append(s)
+        for v, ss in heads.items():
+            if len(ss) > 1: print(f"شروع یکسان عنوان در {ss}: {v}"); n += 1
         extra = {f.stem for f in SRC.glob("*.md")} - set(SLUGS)
         for x in extra: print(f"{x}: در journal.json نیست"); n += 1
     print("بدون ایراد" if not n else f"{n} ایراد")

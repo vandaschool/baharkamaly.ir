@@ -19,12 +19,11 @@ const cards = [
   ['article-fifteen', 'آیا در ۱۵ سالگی باید<br>شغل آینده‌ام را بدانم؟', 'مجله خودشناسی', 'art-13-15.svg', 'yellow'],
   ['article-parents', 'چطور بدون تحمیل نظر،<br>کنار نوجوانتان باشید؟', 'مجله خودشناسی، برای والدین', 'parents-conversation.svg', 'purple'],
 ];
-const ART = { nohom: ['art-13-15.svg', 'yellow'], taghir: ['art-roadmap.svg', 'paper'], daneshgah: ['art-16-18.svg', 'purple'], shenakht: ['art-reflect.svg', 'yellow'], shoghl: ['art-roadmap.svg', 'yellow'], tajrobe: ['art-steps.svg', 'yellow'], tasmim: ['art-exercise.svg', 'purple'], khanevade: ['parents-conversation.svg', 'purple'], komak: ['art-envelope.svg', 'paper'] };
 for (const t of JSON.parse(fs.readFileSync(path.join(ROOT, 'tools/journal.json'), 'utf8')).topics) {
   for (const slug of t.items) {
     const f = path.join(ROOT, 'content/journal', slug + '.md');
     if (!fs.existsSync(f)) continue;
-    cards.push(['journal/' + slug, /^title: *(.+)$/m.exec(fs.readFileSync(f, 'utf8'))[1], t.name, ...ART[t.id]]);
+    cards.push(['journal/' + slug, /^title: *(.+)$/m.exec(fs.readFileSync(f, 'utf8'))[1], t.name, ...t.art]);
   }
 }
 const css = `@font-face{font-family:V;src:url(assets/fonts/vazirmatn-arabic.woff2);font-weight:100 900}
@@ -34,7 +33,7 @@ body{margin:0;width:1200px;height:630px;font-family:V;color:#141412;display:grid
 .t{padding:0 70px 0 10px;align-self:center;display:flex;flex-direction:column;gap:20px}
 h1{margin:0;font-weight:900;line-height:1.5;text-wrap:balance}em{font-style:normal;color:#834D9F}p{margin:0;font-size:29px;font-weight:700;color:#5A2F73}.bright p{color:#141412}
 .a{display:grid;place-items:center;position:relative;overflow:hidden}.a img{width:430px;height:400px;object-fit:contain;position:relative;margin-right:20px}
-.photo .a::before{content:"";position:absolute;width:420px;height:420px;border-radius:50%;background:#F0CF16;bottom:-60px;right:-60px;clip-path:inset(0 0 70px 0)}.photo .a{align-items:end}.photo .a{overflow:visible}.photo .a img{width:420px;height:525px;margin-right:-215px}
+.photo .a::before{content:"";position:absolute;width:420px;height:420px;border-radius:50%;background:#F0CF16;bottom:-60px;right:-60px;clip-path:inset(0 0 60px 0)}.photo .a{align-items:end}.photo .a{overflow:visible}.photo .a img{width:420px;height:525px;margin-right:-215px}
 .b{grid-column:1/-1;background:#141412;color:#fff;display:flex;align-items:center;justify-content:center;gap:16px;font-size:30px;font-weight:800}.b img{width:60px;height:60px;background:#EBEBEB;border-radius:50%;padding:3px;box-sizing:border-box}.b span{font-weight:600;font-size:25px;color:#F0CF16;direction:ltr}`;
 (async () => {
   const b = await chromium.launch();

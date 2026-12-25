@@ -3,7 +3,7 @@
 ترتیب موضوع‌ها و سؤال‌ها در tools/journal.json است. برای مقالهٔ تازه: یک فایل md با همان نام بسازید،
 نامش را در journal.json بگذارید و  python3 tools/sync.py  را اجرا کنید. راهنمای نگارش: docs/project/ARTICLE_GUIDE.md
 """
-import html, json, pathlib, re
+import datetime, html, json, pathlib, re
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SRC = ROOT / "content/journal"
@@ -11,21 +11,57 @@ CONF = json.loads((ROOT / "tools/journal.json").read_text(encoding="utf8"))
 FA = str.maketrans("0123456789", "۰۱۲۳۴۵۶۷۸۹")
 fa = lambda n: str(n).translate(FA)
 e = lambda s: html.escape(s, quote=True)
+MONTHS = "فروردین اردیبهشت خرداد تیر مرداد شهریور مهر آبان آذر دی بهمن اسفند".split()
 STARTS = re.compile(r"#|- |>|\||\d+[.)] ")
 WHO = {"teen": "برای نوجوان‌ها", "parent": "برای والدین", "school": "برای مدرسه"}
 NEXT = {
     "teen": ("پنج سؤال کوتاه درباره خودت؛ بدون نمره، بدون برچسب و بدون ثبت‌نام.", "self-discovery.html", "تمرین پنج‌سؤالی را شروع کنم"),
-    "parent": ("شش جمله آماده برای گفت‌وگوی راحت‌تر، و پاسخ پرسش‌های شما درباره کوچینگ.", "parents.html#talk", "شش جمله را ببینید"),
-    "school": ("درباره کارگاه یا همکاری با مدرسه، سؤالتان را مستقیم بپرسید.", "contact.html#school", "سؤالم را از بهار بپرسم"),
+    "parent": ("شش جمله آماده برای گفت‌وگوی راحت‌تر در خانه.", "parents.html#talk", "شش جمله را ببینید"),
+    "school": ("درباره کارگاه یا همکاری با مدرسه، سؤالتان را مستقیم بپرسید.", "contact.html#school", "درباره کارگاه می‌پرسم"),
+}
+# لینک دوم کادر «قدم بعدی»؛ برای نوجوان از hub همان موضوع می‌آید
+NEXT2 = {"parent": ("parents.html#before", "جواب بهار به پرسش‌های والدین"), "school": ("coaching.html#schools", "موضوع‌ها و چارچوب کارگاه")}
+# مقاله‌هایی که قدم بعدی‌شان با بقیه فرق دارد: متن، دکمه، لینک دوم
+NEXT_BY = {
+    "kei-komak-begiram": ("اگر ستون آخر جدول حرف توست، قدم بعدی تمرین یا کوچینگ نیست؛ حرف‌زدن با یک آدم کاربلد است. این نوشته را به بزرگ‌تری که به او اعتماد داری نشان بده.",
+                          "contact.html#help", "راه‌های کمک را ببینم", "journal/coach-ya-moshaver.html", "کوچ، مشاور یا روان‌شناس؛ پیش کدام بروم؟"),
+    "entekhab-coach": ("همین هفت سؤال را از بهار هم بپرسید. جواب چند تا از آن‌ها در صفحه والدین هست؛ هزینه، تعداد جلسه‌ها و بقیه را در تماس اول بپرسید.",
+                       "parents.html#before", "جواب‌های بهار را ببینید", "contact.html#parent", "سؤالم را از بهار بپرسم"),
 }
 ABOUT = {"teen": ("با بهار آشنا شوم", "contact.html#teen", "از بهار سؤال بپرسم"), "parent": ("با بهار آشنا شوید", "contact.html#parent", "سؤالم را از بهار بپرسم"),
-         "school": ("با بهار آشنا شوید", "coaching.html#schools", "کارگاه برای مدرسه‌ها")}
+         "school": ("با بهار آشنا شوید", "contact.html#school", "ارتباط با بهار")}
 MISSING = set()
 TAG = {"teen": "", "parent": " والدین پدر مادر فرزند نوجوان", "school": " مدرسه معلم مشاور"}
 SEND = {"teen": "این نوشته را بفرست", "parent": "این نوشته را بفرستید", "school": "این نوشته را بفرستید"}
 RULE = {"teen": "قانون‌های آموزشی هر سال عوض می‌شوند. پیش از هر کاری، شرایط همان سال را از مشاور مدرسه یا سایت رسمی بپرس.",
         "parent": "قانون‌ها هر سال عوض می‌شوند. پیش از هر کاری، شرایط همان سال را از مدرسه یا سایت رسمی بپرسید.",
         "school": "قانون‌ها هر سال عوض می‌شوند. پیش از هر کاری، بخشنامه همان سال را ببینید."}
+
+
+def month(iso):
+    """۲۰۲۶-۱۲-۲۵ ← دی ۱۴۰۵؛ سال نو را ۲۱ مارس می‌گیرد که برای نام ماه و سال کافی است"""
+    d = datetime.date.fromisoformat(iso)
+    y = d.year - (d < datetime.date(d.year, 3, 21))
+    n = (d - datetime.date(y, 3, 21)).days
+    return f"{MONTHS[min(11, n // 31 if n < 186 else 6 + (n - 186) // 30)]} {fa(y - 621)}"
+
+
+def tidy(t):
+    """عنوان بعد از حرف اضافه نمی‌شکند؛ فقط برای H1 و کارت‌ها"""
+    return re.sub(r"(?<!\S)(از|به|در|با|برای|چه) ", "\\1\u00a0", e(t))
+
+
+def art(name, up="../"):
+    """نقاشی موضوع کنار عنوان؛ فقط در صفحهٔ پهن، تا در گوشی «جواب کوتاه» پایین نرود"""
+    w, h = re.search(r'viewBox="[-\d.]+[ ,]+[-\d.]+[ ,]+([\d.]+)[ ,]+([\d.]+)"', (ROOT / "assets/site-images/07_WEB" / name).read_text(encoding="utf8")).groups()
+    return f'<img class="topic-art" src="{up}assets/site-images/07_WEB/{name}" width="480" height="{round(480 * float(h) / float(w))}" loading="lazy" alt="">'
+
+
+def message(t, n, teen):
+    """پیام آماده با دکمهٔ کپی؛ در متن با «>> » شروع می‌شود"""
+    copy = html.escape(re.sub(r"^«|»$", "", t), quote=True)
+    return (f'<div class="msg"><p>{inline(t)}</p><p class="small muted">پیش از فرستادن، نام و زمان را {"عوض کن" if teen else "عوض کنید"}.</p>'
+            f'<p class="js-only"><button class="textbtn" type="button" data-copy="{copy}" data-name="متن پیام" data-status="#msg-{n}">کپی متن پیام</button></p><p class="status" id="msg-{n}" role="status"></p></div>')
 
 
 def inline(t):
@@ -42,7 +78,7 @@ def inline(t):
     return re.sub(r"\[([^\]]+)\]\(([^)\s]+)\)", link, t)
 
 
-def blocks(md):
+def blocks(md, teen=True):
     out, lines, i = [], md.strip().split("\n"), 0
     def run(test):
         nonlocal i
@@ -56,6 +92,7 @@ def blocks(md):
         elif l.startswith("## "): out.append(f"<h2>{inline(l[3:].strip())}</h2>"); i += 1
         elif l.startswith("- "): out.append('<ul class="ticks">' + "".join(f"<li>{inline(x[2:].strip())}</li>" for x in run(lambda s: s.startswith("- "))) + "</ul>")
         elif re.match(r"\d+[.)] ", l): out.append('<ol class="nums">' + "".join(f"<li>{inline(re.sub(r'^[0-9]+[.)] ', '', x).strip())}</li>" for x in run(lambda s: re.match(r"\d+[.)] ", s))) + "</ol>")
+        elif l.startswith(">> "): out.append(message(l[3:].strip(), i, teen)); i += 1
         elif l.startswith(">"): out.append('<div class="try-it"><p class="try-it__t">امتحانش کن</p><p>' + inline(" ".join(x.lstrip("> ").strip() for x in run(lambda s: s.startswith(">")))) + "</p></div>")
         elif l.startswith("|"):
             rows = [[c.strip() for c in x.strip().strip("|").split("|")] for x in run(lambda s: s.startswith("|"))]
@@ -66,7 +103,7 @@ def blocks(md):
             cell = lambda k, c: f'<th role="rowheader" scope="row"{first}>{inline(c)}</th>' if k == 0 else f'<td role="cell" data-label="{plain_cell(rows[0][k])}">{inline(c)}</td>'
             body = "".join('<tr role="row">' + "".join(cell(k, c) for k, c in enumerate(r)) + "</tr>" for r in rows[1:])
             label = plain_cell("، ".join(c for c in rows[0] if c))
-            out.append(f'<div class="table-wrap" role="region" tabindex="0" aria-label="جدول: {label}"><table role="table"><thead role="rowgroup"><tr role="row">{head}</tr></thead><tbody role="rowgroup">{body}</tbody></table></div>')
+            out.append(f'<div class="table-wrap" role="region" aria-label="جدول: {label}"><table role="table"><thead role="rowgroup"><tr role="row">{head}</tr></thead><tbody role="rowgroup">{body}</tbody></table></div>')
         else:
             text = [l.strip()]; i += 1
             text += [x.strip() for x in run(lambda s: s.strip() and not STARTS.match(s))]
@@ -102,7 +139,7 @@ def pages():
 
 
 def card(a, up=""):
-    return f'<article class="post"><p class="for">{WHO[a["audience"]]}</p><h3><a href="{up}{a["slug"]}.html">{e(a["title"])}</a></h3><p class="time">حدود {fa(a["minutes"])} دقیقه</p></article>'
+    return f'<article class="post"><p class="for">{WHO[a["audience"]]}</p><h3><a href="{up}{a["slug"]}.html">{tidy(a["title"])}</a></h3><p class="time">حدود {fa(a["minutes"])} دقیقه</p></article>'
 
 
 def main_html(slug):
@@ -110,29 +147,43 @@ def main_html(slug):
     t = a["topic"]
     rel = [r for r in a["related"] if r in ARTS and r != slug][:3]
     rel += [s for s in t["items"] if s in ARTS and s != slug and s not in rel][: 3 - len(rel)]
-    txt, u1, l1 = NEXT[a["audience"]]
-    u2, l2 = t["hub"]
-    note = f'<p class="notice">{RULE[a["audience"]]}</p>\n' if a.get("rule") else ""
+    if slug in NEXT_BY: txt, u1, l1, u2, l2 = NEXT_BY[slug]
+    else:
+        txt, u1, l1 = NEXT[a["audience"]]
+        u2, l2 = NEXT2.get(a["audience"], t["hub"])
+    note = f'<p class="notice notice--yellow"><strong>پیش از اقدام:</strong> {RULE[a["audience"]]}</p>\n' if a.get("rule") else ""
     src = ('<section class="sources"><h2>منابع</h2><ol>' + "".join(f"<li>{inline(s)}</li>" for s in a["sources"]) + "</ol></section>\n") if a["sources"] else ""
     near = '<section class="section"><div class="wrap"><h2>سؤال‌های نزدیک به این</h2><div class="grid grid--3">\n' + "\n".join(card(ARTS[r]) for r in rel) + "\n</div></div></section>\n" if rel else ""
     return f"""<main id="main">
 <article>
-<header class="page-hero page-hero--text"><div class="wrap prose-wrap"><p class="crumbs"><a href="../journal.html">مجله خودشناسی</a><span aria-hidden="true">/</span><a href="../journal.html#{t['id']}">{t['name']}</a></p><h1>{e(a['title'])}</h1>
+<header class="page-hero page-hero--text"><div class="wrap prose-wrap"><p class="crumbs"><a href="../journal.html">مجله خودشناسی</a><span aria-hidden="true">/</span><a href="../journal.html#{t['id']}">{t['name']}</a></p><h1>{tidy(a['title'])}</h1>
 <div class="answer"><p class="answer__t">جواب کوتاه</p><p>{inline(a['answer'])}</p></div>
-<p class="small muted">{WHO[a['audience']]}، حدود {fa(a['minutes'])} دقیقه، به‌روزشده در {a.get('updatedFa', CONF['updatedFa'])}. <a href="../journal.html#how">این نوشته‌ها چطور آماده می‌شوند؟</a></p></div></header>
+<p class="small muted">{WHO[a['audience']]}، حدود {fa(a['minutes'])} دقیقه، به‌روزشده در {month(a.get('updated', CONF['published']))}. <a href="../journal.html#how">این نوشته‌ها چطور آماده می‌شوند؟</a></p></div>{art(t["art"][0])}</header>
 <div class="section section--white"><div class="wrap prose-wrap prose">
-{blocks(a['body'])}
+{blocks(a['body'], a['audience'] == 'teen')}
 {note}{src}<aside class="card card--yellow stack"><h2>قدم بعدی</h2><p>{txt}</p><p class="btn-row"><a class="btn btn--dark" href="../{u1}">{l1}</a><a class="link" href="../{u2}">{l2}</a></p><p class="js-only"><button class="textbtn" type="button" data-share="" data-status="#share-status">{SEND[a['audience']]}</button></p><p class="status" id="share-status" role="status"></p></aside>
-{origin(a["audience"], "../")}</div></div></article>
+{origin(a["audience"], "../", slug)}</div></div></article>
 {near}</main>"""
 
 
-def origin(who, up=""):
-    """معرفی کوتاه مجله و بهار، پایان هر نوشته"""
+def origin(who, up="", slug=""):
+    """معرفی کوتاه مجله، پایان هر نوشته؛ روشن می‌گوید متن را بهار ننوشته است"""
     l1, u2, l2 = ABOUT[who]
+    ask = "" if slug == "kei-komak-begiram" else f'<a class="link" href="{up}{u2}">{l2}</a>'
+    own = "" if not ask else " اگر نظر خود او را می‌خواهی، از او بپرس." if who == "teen" else " اگر نظر خود او را می‌خواهید، از او بپرسید."
     return (f'<aside class="who who--sm"><img src="{up}assets/site-images/07_WEB/bahar-avatar-192.webp" width="192" height="192" loading="lazy" alt="بهار کمالی"><div><h2>این مجله از کجاست؟</h2>'
-            f'<p>مجله خودشناسی بخشی از سایت بهار کمالی است؛ کوچ توسعه فردی و مسیر شغلی نوجوانان و از ۱۴۰۰ مربی کارآفرینی نوجوانان در اتاق بازرگانی اصفهان. در نگارش و بازبینی نوشته‌ها از هوش مصنوعی کمک گرفته شده است.</p>'
-            f'<p class="btn-row"><a class="link" href="{up}about.html">{l1}</a><a class="link" href="{up}{u2}">{l2}</a></p></div></aside>\n')
+            f'<p>مجله خودشناسی بخشی از سایت بهار کمالی، کوچ توسعه فردی و مسیر شغلی نوجوانان، است. این نوشته‌ها با کمک هوش مصنوعی نوشته و بازبینی شده‌اند و یادداشت شخصی بهار نیستند.{own}</p>'
+            f'<p class="btn-row"><a class="link" href="{up}about.html">{l1}</a>{ask}</p></div></aside>\n')
+
+
+CLOSE = {"article-fifteen.html": ["entekhab-reshte-nohom", "tajrobi-riazi-ya-ensani", "sharayet-taghir-reshte"],
+         "article-interests.html": ["alaghe-avaz-mishavad", "noghat-ghovvat", "donbal-alaghe-boro"],
+         "article-parents.html": ["goftogoo-ba-noojavan", "farzandam-nemidanad", "farzand-bi-angize"]}
+
+
+def close(page):
+    """سه نوشتهٔ ریشه هم مثل مقاله‌ها به سؤال‌های نزدیک راه دارند"""
+    return '<section class="section"><div class="wrap"><h2>سؤال‌های نزدیک به این</h2><div class="grid grid--3">\n' + "\n".join(card(ARTS[s], "journal/") for s in CLOSE[page] if s in ARTS) + "\n</div></div></section>\n"
 
 
 def article(slug):

@@ -1,6 +1,5 @@
 {
  "published": "2026-12-25",
- "updatedFa": "دی ۱۴۰۵",
  "near": {
   "teen-13-15.html": [
    "entekhab-reshte-nohom",
@@ -50,6 +49,10 @@
    "hub": [
     "teen-13-15.html#ninth",
     "پنج سؤال پیش از انتخاب رشته نهم"
+   ],
+   "art": [
+    "art-13-15.svg",
+    "yellow"
    ]
   },
   {
@@ -70,6 +73,10 @@
    "hub": [
     "teen-16-18.html#criteria",
     "کاغذ سه معیار برای مقایسه دو گزینه"
+   ],
+   "art": [
+    "art-roadmap.svg",
+    "paper"
    ]
   },
   {
@@ -95,6 +102,10 @@
    "hub": [
     "teen-16-18.html#criteria",
     "کاغذ سه معیار برای مقایسه دو گزینه"
+   ],
+   "art": [
+    "art-16-18.svg",
+    "purple"
    ]
   },
   {
@@ -127,6 +138,10 @@
    "hub": [
     "article-interests.html",
     "چطور علایق خودم را بهتر بشناسم؟"
+   ],
+   "art": [
+    "art-reflect.svg",
+    "yellow"
    ]
   },
   {
@@ -152,6 +167,10 @@
    "hub": [
     "teen-16-18.html#criteria",
     "کاغذ سه معیار برای مقایسه دو گزینه"
+   ],
+   "art": [
+    "art-roadmap.svg",
+    "yellow"
    ]
   },
   {
@@ -177,6 +196,10 @@
    "hub": [
     "personal-growth.html",
     "شش مهارت و برای هر کدام یک کار کوچک"
+   ],
+   "art": [
+    "art-steps.svg",
+    "yellow"
    ]
   },
   {
@@ -202,13 +225,17 @@
    "hub": [
     "personal-growth.html",
     "شش مهارت و برای هر کدام یک کار کوچک"
+   ],
+   "art": [
+    "art-exercise.svg",
+    "purple"
    ]
   },
   {
    "id": "khanevade",
    "name": "خانواده و آینده نوجوان",
    "og": "parents",
-   "intro": "برای نوجوانی که می‌خواهد حرفش را بزند و پدر و مادری که می‌خواهد کمک کند.",
+   "intro": "برای نوجوانی که می‌خواهد حرفش را بزند و پدر و مادری که می‌خواهند کمک کنند.",
    "items": [
     "khanevade-mokhalef",
     "farzandam-nemidanad",
@@ -230,6 +257,10 @@
    "hub": [
     "coaching.html#steps",
     "جلسه‌های کوچینگ چطور پیش می‌رود؟"
+   ],
+   "art": [
+    "parents-conversation.svg",
+    "purple"
    ]
   },
   {
@@ -248,6 +279,10 @@
    "hub": [
     "coaching.html#steps",
     "جلسه‌های کوچینگ چطور پیش می‌رود؟"
+   ],
+   "art": [
+    "art-envelope.svg",
+    "paper"
    ]
   }
  ]

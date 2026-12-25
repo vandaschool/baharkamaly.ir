@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """بازبینی سریع پیش از انتشار: لینک‌ها، لنگرها، تصویرها، عنوان و توضیح، نقشه سایت و هماهنگی بخش‌های مشترک.
 اجرا:  python3 tools/check.py"""
-import html.parser, json, pathlib, subprocess, sys, urllib.parse
+import os, html.parser, json, pathlib, subprocess, sys, urllib.parse
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 errors = []
 
@@ -53,7 +53,7 @@ for p, pg in pages.items():
         if t.is_dir(): t = t / "index.html"
         if not t.exists(): err(f"مقصد نیست: {href}"); continue
         if u.fragment and t.suffix == ".html" and u.fragment not in pages[t].ids: err(f"لنگر نیست: {href}")
-if subprocess.run([sys.executable, str(ROOT / "tools/sync.py"), "--check"], capture_output=True).returncode:
-    errors.append("بخش‌های مشترک هماهنگ نیستند؛ tools/sync.py را اجرا کنید")
+r = subprocess.run([sys.executable, str(ROOT / "tools/sync.py"), "--check"], capture_output=True, text=True, encoding="utf8", env={**os.environ, "PYTHONIOENCODING": "utf8"})
+if r.returncode: errors.append((r.stdout + r.stderr).strip() or "بخش‌های مشترک هماهنگ نیستند؛ tools/sync.py را اجرا کنید")
 print("\n".join(errors) or f"همه چیز درست است ({len(files)} فایل)")
 sys.exit(bool(errors))

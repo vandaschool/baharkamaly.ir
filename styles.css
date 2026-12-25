@@ -222,7 +222,7 @@ strong{font-weight:700}
 @media (min-width:900px){
   .home-hero{display:grid;min-height:min(680px,calc(100vh - var(--header)));align-items:center;padding-block:var(--s6)}
   .home-hero__copy>div{width:min(47%,560px)}
-  .home-hero__art{position:absolute;inset-block-end:0;left:0;width:min(52vw,1200px);margin:0;-webkit-mask:linear-gradient(to left,transparent 0,#000 9%);mask:linear-gradient(to left,transparent 0,#000 9%)}
+  .home-hero__art{position:absolute;inset-block-end:0;left:0;width:min(52vw,1200px);margin:0;-webkit-mask:url("assets/icons/hero-mask.svg") 0 0/100% 100% no-repeat;mask:url("assets/icons/hero-mask.svg") 0 0/100% 100% no-repeat}
 }
 
 /* پنج سؤال */
@@ -373,6 +373,7 @@ strong{font-weight:700}
   .bounds{background:none;border-radius:0}
   .bounds thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
   .bounds tr{background:var(--white);border-radius:var(--r-lg);overflow:hidden;margin-block-end:var(--s3)}
+  .section--white .bounds tr{background:var(--paper)}
   .bounds tbody th{color:var(--ink);font-size:var(--fs-body);white-space:normal;border:0;padding-block-end:6px}
   .bounds td{border:0;padding-block:12px}
   .bounds td::before{content:attr(data-label);display:block;font-weight:800;font-size:var(--fs-sm);color:var(--purple-dark)}
@@ -420,8 +421,11 @@ strong{font-weight:700}
 .reach__value--mail{font-size:clamp(1.125rem,1rem + .5vw,1.3125rem)}
 .reach .btn-row{margin-block-start:var(--s2)}
 @media (min-width:620px) and (max-width:899px){.reach .card{display:flex;flex-direction:column}.reach .btn-row{margin-block-start:auto;padding-block-start:var(--s2)}}
-.card .status,.draft .status{min-height:0}
 .status{min-height:1.9em;font-weight:700;color:var(--purple-dark);font-size:var(--fs-sm)}
+.card .status,.draft .status,.msg .status{min-height:0}
+.card .status:empty,.msg .status:empty{margin:0}
+.sheet .status{margin-block:var(--s1)}
+.sheet .status:empty{min-height:0;margin:0}
 
 /* تمرین */
 .section--flush{padding-block-start:0}
@@ -459,7 +463,20 @@ strong{font-weight:700}
 .answers li{border:1.5px solid var(--line);border-radius:var(--r-md);padding:var(--s3) var(--s4)}
 .answers strong{display:block;line-height:1.8}
 .answers p{white-space:pre-wrap;overflow-wrap:anywhere;margin-block-start:4px}
-@media (max-width:619px){.exercise__nav{flex-direction:column-reverse;align-items:stretch}.exercise__nav .btn-row{flex-direction:column-reverse;align-items:stretch;margin:0}.exercise__nav .btn{width:100%}}
+
+/* گوشی: «سؤال بعدی» همیشه دم دست است؛ برگشت و یادداشت‌ها بعد از آن می‌آیند */
+@media (max-width:619px){
+  html:has(.exercise){scroll-padding-block-end:92px}
+  .exercise form:not([hidden]){display:flex;flex-direction:column}
+  .exercise textarea{min-height:120px}
+  .exercise__nav{display:contents}
+  .exercise__nav .btn-row{order:1;position:sticky;inset-block-end:0;z-index:1;flex-flow:row nowrap;align-items:center;gap:var(--s3);margin:0 -8px;padding:12px 8px;background:var(--white)}
+  .exercise__nav .btn-row .btn{flex:1}
+  .exercise__nav .btn-row .textbtn{flex:none;margin:0}
+  .exercise__nav>.btn{order:2;margin-block:var(--s2)}
+  #exercise-keep{order:3}
+  .exercise form>.mt-4{order:4;margin-block-start:var(--s2)}
+}
 
 /* متن بلند */
 .prose{max-width:var(--text)}
@@ -474,6 +491,10 @@ strong{font-weight:700}
 .answer p:last-child{font-size:var(--fs-lead);line-height:2}
 .prose .card>h2,.prose-wrap .card>h2{font-size:clamp(1.1875rem,1.1rem + .4vw,1.375rem)}
 .try-it{background:var(--purple-soft);border-radius:var(--r-md);padding:20px var(--s4)}
+.msg{border:1.5px solid var(--line);border-inline-start:6px solid var(--yellow);border-radius:var(--r-md);padding:var(--s3) var(--s4)}
+.msg p+p{margin-block-start:var(--s1)}
+.topic-art{display:none}
+@media (min-width:1200px){.page-hero:has(>.topic-art){position:relative}.topic-art{display:block;position:absolute;inset-block-end:0;inset-inline-end:max(24px,calc(50% - var(--content)/2 - 40px));width:min(280px,calc((100vw - var(--text))/2 - 72px));height:auto}}
 .try-it__t{font-weight:800;color:var(--purple-dark)}
 .nums{counter-reset:n;display:grid;gap:var(--s2)}
 .nums li{counter-increment:n;position:relative;padding-inline-start:42px}
@@ -532,8 +553,9 @@ strong{font-weight:700}
 .post::after{content:"";width:20px;height:20px;margin-block-start:auto;background:var(--purple-dark);-webkit-mask:var(--arrow) center/contain no-repeat;mask:var(--arrow) center/contain no-repeat;transition:transform .18s}
 .post:has(.time)::after{margin-block-start:0}
 @media (hover:hover){.post:hover::after{transform:translateX(-4px)}}
+.linklist{margin-block-start:var(--s2)}
 .linklist li{border-block-end:1.5px solid var(--line)}
-.linklist .link{width:100%;min-height:48px;justify-content:space-between;text-decoration:none}
+.linklist .link{width:100%;min-height:48px;padding-block:9px;line-height:1.7;justify-content:space-between;text-decoration:none}
 .linklist .link:hover{text-decoration:underline}
 .center-page{min-height:62vh;display:grid;place-items:center;text-align:center}
 .center-page .btn-row{justify-content:center;margin-block-start:var(--s4)}
@@ -571,7 +593,7 @@ strong{font-weight:700}
   @keyframes pop{from{transform:scale(.2)}}
   .word:active,.pick button:active{transform:scale(.97)}
   .post,.age{transition:transform .25s ease}
-  .post:hover,.age:hover{transform:translateY(-4px)}
+  @media (hover:hover){.post:hover,.age:hover{transform:translateY(-4px)}}
 
   /* خط مسیر همراه با پیمایش کشیده می‌شود */
   @supports (animation-timeline:view()){
@@ -594,5 +616,5 @@ strong{font-weight:700}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 @media (scripting:none){.js-only{display:none}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.01ms;animation-duration:.01ms}}
-@media print{.site-header,.site-footer,.btn-row,.skip,.textbtn,.status{display:none}body{background:#fff}.section{padding-block:16px}}
+@media print{details::details-content{content-visibility:visible;block-size:auto;opacity:1}h2,h3{break-after:avoid}.topic-art{display:none!important}.site-header,.site-footer,.btn-row,.skip,.textbtn,.status{display:none}body{background:#fff}.section{padding-block:16px}}
 }
