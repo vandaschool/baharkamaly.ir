@@ -62,7 +62,8 @@ def blocks(md):
             rows = [r for r in rows if not all(re.fullmatch(r":?-+:?", c) for c in r)]
             head = "".join(f'<th scope="col">{inline(c)}</th>' for c in rows[0])
             body = "".join("<tr>" + "".join((f'<th scope="row">{inline(c)}</th>' if k == 0 else f"<td>{inline(c)}</td>") for k, c in enumerate(r)) + "</tr>" for r in rows[1:])
-            out.append(f'<div class="table-wrap" role="region" tabindex="0" aria-label="جدول مقایسه"><table><thead><tr>{head}</tr></thead><tbody>{body}</tbody></table></div>')
+            label = html.escape(re.sub(r"\[([^]]*)\]\([^)]*\)|[*`]", r"\1", "، ".join(c for c in rows[0] if c)), quote=True)
+            out.append(f'<div class="table-wrap" role="region" tabindex="0" aria-label="جدول: {label}"><table><thead><tr>{head}</tr></thead><tbody>{body}</tbody></table></div>')
         else:
             text = [l.strip()]; i += 1
             text += [x.strip() for x in run(lambda s: s.strip() and not STARTS.match(s))]
