@@ -4,7 +4,7 @@
 
 ## اجرا
 ```bash
-python3 -m http.server 8000
+python3 tools/serve.py 8000
 ```
 
 ## ویرایش

@@ -24,7 +24,7 @@ NEXT2 = {"parent": ("parents.html#before", "جواب بهار به پرسش‌ه
 # مقاله‌هایی که قدم بعدی‌شان با بقیه فرق دارد: متن، دکمه، لینک دوم
 NEXT_BY = {
     "kei-komak-begiram": ("اگر ستون آخر جدول حرف توست، قدم بعدی تمرین یا کوچینگ نیست؛ حرف‌زدن با یک آدم کاربلد است. این نوشته را به بزرگ‌تری که به او اعتماد داری نشان بده.",
-                          "contact.html#help", "راه‌های کمک را ببینم", "journal/coach-ya-moshaver.html", "کوچ، مشاور یا روان‌شناس؛ پیش کدام بروم؟"),
+                          "journal/coach-ya-moshaver.html", "کوچ، مشاور یا روان‌شناس؛ پیش کدام بروم؟", "journal.html#tasmim", "سؤال‌های نزدیک به این"),
     "entekhab-coach": ("همین هفت سؤال را از بهار هم بپرسید. جواب چند تا از آن‌ها در صفحه والدین هست؛ هزینه، تعداد جلسه‌ها و بقیه را در تماس اول بپرسید.",
                        "parents.html#before", "جواب‌های بهار را ببینید", "contact.html#parent", "سؤالم را از بهار بپرسم"),
 }
@@ -51,10 +51,9 @@ def tidy(t):
     return re.sub(r"(?<!\S)(از|به|در|با|برای|چه) ", "\\1\u00a0", e(t))
 
 
-def art(name, up="../"):
-    """نقاشی موضوع کنار عنوان؛ فقط در صفحهٔ پهن، تا در گوشی «جواب کوتاه» پایین نرود"""
-    w, h = re.search(r'viewBox="[-\d.]+[ ,]+[-\d.]+[ ,]+([\d.]+)[ ,]+([\d.]+)"', (ROOT / "assets/site-images/07_WEB" / name).read_text(encoding="utf8")).groups()
-    return f'<img class="topic-art" src="{up}assets/site-images/07_WEB/{name}" width="480" height="{round(480 * float(h) / float(w))}" loading="lazy" alt="">'
+def cover(topic):
+    """عکس موضوع بالای مقاله؛ هر موضوع یک فایل: assets/photos/topic-<شناسه>.jpg"""
+    return f'<img class="cover__img" src="/assets/photos/topic-{topic}.jpg" width="1600" height="900" fetchpriority="high" alt="">'
 
 
 def message(t, n, teen):
@@ -157,9 +156,9 @@ def main_html(slug):
     near = '<section class="section"><div class="wrap"><h2>سؤال‌های نزدیک به این</h2><div class="grid grid--3">\n' + "\n".join(card(ARTS[r]) for r in rel) + "\n</div></div></section>\n" if rel else ""
     return f"""<main id="main">
 <article>
-<header class="page-hero page-hero--text"><div class="wrap prose-wrap"><p class="crumbs"><a href="../journal.html">مجله خودشناسی</a><span aria-hidden="true">/</span><a href="../journal.html#{t['id']}">{t['name']}</a></p><h1>{tidy(a['title'])}</h1>
+<header class="cover">{cover(t["id"])}<div class="cover__pane"><p class="crumbs"><a href="../journal.html">مجله خودشناسی</a><span aria-hidden="true">/</span><a href="../journal.html#{t['id']}">{t['name']}</a></p><h1>{tidy(a['title'])}</h1>
 <div class="answer"><p class="answer__t">جواب کوتاه</p><p>{inline(a['answer'])}</p></div>
-<p class="small muted">{WHO[a['audience']]}، حدود {fa(a['minutes'])} دقیقه، به‌روزشده در {month(a.get('updated', CONF['published']))}. <a href="../journal.html#how">این نوشته‌ها چطور آماده می‌شوند؟</a></p></div>{art(t["art"][0])}</header>
+<p class="small muted">{WHO[a['audience']]}، حدود {fa(a['minutes'])} دقیقه، به‌روزشده در {month(a.get('updated', CONF['published']))}. <a href="../journal.html#how">این نوشته‌ها چطور آماده می‌شوند؟</a></p></div></header>
 <div class="section section--white"><div class="wrap prose-wrap prose">
 {blocks(a['body'], a['audience'] == 'teen')}
 {note}{src}<aside class="card card--yellow stack"><h2>قدم بعدی</h2><p>{txt}</p><p class="btn-row"><a class="btn btn--dark" href="../{u1}">{l1}</a><a class="link" href="../{u2}">{l2}</a></p><p class="js-only"><button class="textbtn" type="button" data-share="" data-status="#share-status">{SEND[a['audience']]}</button></p><p class="status" id="share-status" role="status"></p></aside>

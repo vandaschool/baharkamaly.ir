@@ -5,11 +5,12 @@
 پس از تغییر عنوان، منو، فوتر یا مقاله‌های مجله:  python3 tools/sync.py
 برای اینکه فقط ببینید فایل‌ها هماهنگ‌اند:  python3 tools/sync.py --check
 """
-import hashlib, html, json, pathlib, re, sys
+import hashlib, html, json, pathlib, posixpath, re, sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SITE = json.loads((ROOT / "tools/site.json").read_text(encoding="utf8"))
 import journal
+PHOTOS = json.loads((ROOT / "tools/photos.json").read_text(encoding="utf8"))
 SITE["pages"].update(journal.pages())
 O = SITE["origin"]
 IMG = "assets/site-images/07_WEB/"
@@ -33,8 +34,31 @@ PERSON = {"@type": "Person", "@id": O + "/#bahar", "name": "بهار کمالی"
 VANDA = {"@type": "Organization", "name": "مدرسه مهارت‌های نرم وندا", "url": "https://vandaschool.ir", "founder": {"@id": O + "/#bahar"}}
 
 
+def clean(page):
+    """نشانی عمومی صفحه؛ میزبان (گردو) هر نشانی .html را به شکل بدون پسوند می‌برد"""
+    return "/" + ("" if page == "index.html" else re.sub(r"(/index)?\.html$", "", page))
+
+
 def url(page):
-    return O + "/" + ("" if page == "index.html" else page)
+    return O + clean(page)
+
+
+def photo_alts(text):
+    """متن جایگزین هر عکس از tools/photos.json می‌آید؛ وقتی عکس عوض شد فقط همان‌جا را عوض کنید"""
+    return re.sub(r'(<img[^>]*src="/assets/photos/([\w-]+)\.jpg"[^>]*) alt="[^"]*"', lambda m: f'{m[1]} alt="{e(PHOTOS[m[2]]["alt"])}"', text)
+
+
+def absolute(text, page):
+    """همهٔ نشانی‌های داخلی از ریشهٔ سایت و بدون پسوند؛ تا صفحه با هر شکلی از نشانی (/about یا /about/) سالم باز شود"""
+    here = posixpath.dirname(page)
+    def one(u):
+        if not u or re.match(r"[a-z]+:|#|//", u): return u
+        path, tail = re.match(r"([^?#]*)(.*)", u).groups()
+        full = path if path.startswith("/") else "/" + posixpath.normpath(posixpath.join(here, path)).lstrip("./")
+        full = re.sub(r"(^|/)index\.html$", r"\1", full) if full.endswith("index.html") else re.sub(r"\.html$", "", full)
+        return (full or "/") + tail
+    text = re.sub(r'(?<=[ \n])(href|src|data-share)="([^"]*)"', lambda m: f'{m[1]}="{one(m[2])}"', text)
+    return re.sub(r'(?<=[ \n])srcset="([^"]*)"', lambda m: 'srcset="' + ", ".join(" ".join([one(x.split()[0])] + x.split()[1:]) for x in m[1].split(",")) + '"', text)
 
 
 def schema(page, p, body):
@@ -53,8 +77,8 @@ def schema(page, p, body):
             {"@type": "Question", "name": clean(q), "acceptedAnswer": {"@type": "Answer", "text": clean(a)}} for q, a in qa]}]
     elif p.get("type") == "article":
         g += [{"@type": "BlogPosting", "headline": p["title"].split(" | ")[0], "description": p["desc"], "url": url(page), "inLanguage": "fa-IR",
-               "image": f"{O}/assets/og/{p['og']}.jpg", "datePublished": p.get("published", SITE["updated"]), "dateModified": p.get("updated", SITE["updated"]), "author": {"@type": "Organization", "name": "مجله خودشناسی بهار کمالی", "url": O + "/journal.html"},
-               "publisher": {"@type": "Person", "@id": O + "/#bahar", "name": "بهار کمالی", "url": O + "/about.html"}}]
+               "image": f"{O}/assets/og/{p['og']}.jpg", "datePublished": p.get("published", SITE["updated"]), "dateModified": p.get("updated", SITE["updated"]), "author": {"@type": "Organization", "name": "مجله خودشناسی بهار کمالی", "url": O + "/journal"},
+               "publisher": {"@type": "Person", "@id": O + "/#bahar", "name": "بهار کمالی", "url": O + "/about"}}]
     if page not in ("index.html", "404.html"):
         trail = ["index.html"] + ([p["parent"]] if p.get("parent") else []) + [page]
         g.append({"@type": "BreadcrumbList", "itemListElement": [
@@ -123,12 +147,11 @@ def header(page, b, home):
 def footer(page, b, home):
     cols = "\n".join(f'<nav aria-labelledby="foot-{i}"><h2 id="foot-{i}">{t}</h2><ul>' + "".join(f'<li><a href="{b}{u}">{n}</a></li>' for u, n in links) + "</ul></nav>"
                      for i, (t, links) in enumerate(FOOT, 1))
-    return f"""<footer class="site-footer on-dark"><div class="wrap">
+    return f"""<footer class="site-footer"><div class="wrap">
 <div class="footer-grid">
 <div class="stack">{brand(b, home)}<p>کمک می‌کنم خودت را بشناسی و بلد شوی چطور انتخاب کنی؛ به‌جای تو انتخاب نمی‌کنم.</p></div>
 {cols}
 </div>
-<p class="footer-help"><b>حالت خیلی بد است یا در خطری؟</b> تنها نمان. به بزرگ‌تری که به او اعتماد داری بگو یا با <a href="tel:123">۱۲۳</a> (اورژانس اجتماعی، شبانه‌روزی) تماس بگیر. <a href="{b}contact.html#help">راه‌های کمک فوری</a></p>
 <div class="footer-end"><span>© بهار کمالی، بنیان‌گذار <a href="https://vandaschool.ir" rel="noopener">مدرسه مهارت‌های نرم وندا</a></span><span><a href="{b}privacy.html">حریم خصوصی</a> · <a href="{b}terms.html">شرایط استفاده</a></span></div>
 </div></footer>
 """
@@ -148,7 +171,7 @@ def stub(folder, target):
 <html lang="fa" dir="rtl"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="refresh" content="0;url={up}{target}">
+<meta http-equiv="refresh" content="0;url={clean(target)}">
 <meta name="robots" content="noindex,follow">
 <title>{e(p['title'])}</title>
 <meta name="description" content="{e(p['desc'])}">
@@ -173,9 +196,9 @@ def outputs():
         t = put(t, "head", head(page, p, t, b))
         t = put(t, "header", header(page, b, home))
         t = put(t, "footer", footer(page, b, home))
-        out[f] = t
+        out[f] = photo_alts(absolute(t, page))
     for folder, target in SITE["redirects"].items():
-        out[ROOT / folder / "index.html"] = stub(folder, target)
+        out[ROOT / folder / "index.html"] = absolute(stub(folder, target), folder + "/index.html")
     urls = "\n".join(f"  <url><loc>{url(pg)}</loc><lastmod>{p.get('updated', SITE['updated'])}</lastmod></url>" for pg, p in SITE["pages"].items() if not p.get("robots"))
     out[ROOT / "sitemap.xml"] = f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}\n</urlset>\n'
     return out

@@ -50,7 +50,10 @@ for p, pg in pages.items():
         if u.scheme in ("mailto", "tel", "data") or (u.netloc and u.netloc != "baharkamaly.ir"): continue
         path = u.path if not u.netloc else u.path or "/"
         t = p if not path else (ROOT / path.lstrip("/") if path.startswith("/") else p.parent / path).resolve()
+        if not t.suffix and t.with_name(t.name + ".html").exists(): t = t.with_name(t.name + ".html")
         if t.is_dir(): t = t / "index.html"
+        if u.path.endswith(".html"): err(f"نشانی داخلی نباید .html داشته باشد: {href}")
+        if path and not path.startswith("/"): err(f"نشانی داخلی باید از ریشه (/) شروع شود: {href}")
         if not t.exists(): err(f"مقصد نیست: {href}"); continue
         if u.fragment and t.suffix == ".html" and u.fragment not in pages[t].ids: err(f"لنگر نیست: {href}")
 r = subprocess.run([sys.executable, str(ROOT / "tools/sync.py"), "--check"], capture_output=True, text=True, encoding="utf8", env={**os.environ, "PYTHONIOENCODING": "utf8"})
