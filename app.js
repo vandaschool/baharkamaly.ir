@@ -73,13 +73,22 @@
   const finder = $('[data-finder]');
   if (finder) {
     /* شکل گفتاری یا پیوستهٔ یک کلمه، به همان شکلی که در نوشته‌ها آمده */
-    const SAME = Object.fromEntries('دونم:دانم دونه:داند خوام:خواهم خواد:خواهد خونم:خوانم بخونم:بخوانم خونه:خانه پشیمون:پشیمان پشیمونم:پشیمان پشیمانم:پشیمان متنفرم:پشیمان متنفر:پشیمان بابا:پدر بابام:پدر پدرم:پدر مامان:مادر مامانم:مادر مادرم:مادر پسرم:فرزند دخترم:فرزند بچم:فرزند فرزندم:فرزند دعوا:مخالف مخالفه:مخالف مخالفن:مخالف مخالفند:مخالف ترسم:ترس پول:درامد شغلم:شغل رشتم:رشته رشتمو:رشته نمرم:نمره مشاوره:مشاور کوچینگ:کوچ دانشجویی:دانشجو'.split(' ').map(x => x.split(':')));
+    const SAME = Object.fromEntries('دونم:دانم دونه:داند خوام:خواهم خواد:خواهد خونم:خوانم بخونم:بخوانم خونه:خانه پشیمون:پشیمان پشیمونم:پشیمان پشیمانم:پشیمان متنفرم:پشیمان متنفر:پشیمان بابا:پدر بابام:پدر پدرم:پدر مامان:مادر مامانم:مادر مادرم:مادر پسرم:فرزند دخترم:فرزند بچم:فرزند فرزندم:فرزند دعوا:مخالف مخالفه:مخالف مخالفن:مخالف مخالفند:مخالف ترسم:ترس پول:درامد شغلم:شغل رشتم:رشته رشتمو:رشته نمرم:نمره مشاوره:مشاور کوچینگ:کوچ دانشجویی:دانشجو کشف:شناخت ذاره:مخالف ذارن:مخالف گذارد:مخالف گذارند:مخالف خودمم:خودم'.split(' ').map(x => x.split(':')));
     const plain = t => t.toLowerCase().replace(/[يئ]/g, 'ی').replace(/ؤ/g, 'و').replace(/ك/g, 'ک').replace(/[آأإ]/g, 'ا').replace(/[\u064B-\u0655\u0670\u0640]/g, '')
       .replace(/[۰-۹]/g, d => d.charCodeAt(0) - 1776).replace(/[٠-٩]/g, d => d.charCodeAt(0) - 1632).replace(/[\u200c\u00a0؟?،.«»؛:!()/_-]/g, ' ')
       .replace(/(^|\s)(ن?می)(?=\S{3})/g, '$1$2 ').split(/\s+/).filter(Boolean).map(w => SAME[w] || w).join(' ');
     const SMALL = new Set('را رو از به در و یا که چه چی چیه من منو تو خودم ام ای ها های هایم ات اش با برای است هست هستم دارم ندارم کنم چطور چگونه چجوری واقعا می نمی این ان برم بروم بشم بشه بده بدم شدم شد باشم باید اگه اگر دیگه خیلی هیچی کدوم کدام'.split(' '));
     /* این کلمه‌ها یعنی شاید کسی در خطر باشد: اول راه کمک، بعد نوشته‌ها */
-    const CARE = ['خودکش', 'خود کش', 'خودمو ?(می ?)?(بکش|کش)', 'خودم (را|رو) (می ?)?(بکش|کش)', 'خود ?زنی', 'ن?بمیر', 'می ?میر', 'مردن', 'مرگ', 'اسیب', 'ازار', 'تجاوز', 'کتک', 'تهدید', 'اخاذی', 'افسرد', 'غمگین', 'نا ?امید', 'دلم گرفته', 'زنده (نباش|باش|نمان|بمان|نمون|بمون)', 'حالم (خیلی |اصلا )?(بد|خراب|خوب نیست|خوش نیست)', '(پدر|مادر|برادرم?|داداشم?|معلمم?|منو|مرا|من را) (\\S+ ){0,2}می ?زن(ه|د|ن)( |$)', 'خسته (\\S+ ){0,2}زندگی', 'زندگی (\\S+ ){0,2}خسته'].map(x => new RegExp(`(^| )${x}`));
+    const CARE = [
+      'خود ?کش(?!ف)', 'خود(م|ش)(و| را| رو) (می ?)?ب?کش(?!ف)', 'خود ?زنی', 'خودم(و| را| رو) (می ?)?زنم', 'خودم(و| را| رو) (\\S+ ){0,3}(بنداز|پرت|حلق|خلاص|نابود)', 'حلق ?اویز',
+      'قرص (\\S+ )?خورد(م|ه)', 'تیغ( |$)', '(بدنم|دستم|رگم|پوستم)(و| را| رو)? (می ?)?(بر(م|ید)|زخم|خط)', 'صدمه', 'اسیب', 'ن?بمیر',
+      'می ?میر', 'مردن', 'مرگ', 'کاش (\\S+ )?(نبودم|مرده|می ?مردم)', 'نمی خواهم (دیگه |دیگر |این |اصلا )*(زندگی|زنده|باشم( |$))', 'زنده (نباش|باش|نمان|بمان|نمون|بمون)',
+      'خسته (\\S+ ){0,2}زندگی', 'زندگی (\\S+ ){0,2}خسته', 'زندگی (\\S+ )?(بی ?معن|معنی ندار|معنا ندار|پوچ|بی ?فایده|فایده ندار)', 'از خودم (\\S+ )?(متنفر|پشیمان|بدم)', 'افسرد', 'غمگین',
+      'نا ?امید', 'دلم گرفته', 'گریه', 'حالم (خیلی |اصلا )?(بد|خراب|خوب نیست|خوش نیست)', 'ازار', 'تجاوز',
+      'کتک', 'تهدید', 'اخاذی', 'باج(?!ناق)', 'سوء? ?استفاده', 'دست درازی',
+      '(بهم|به من) دست', 'دست (می ?)?زد( |$)', '(عکس|فیلم)\\S* (\\S+ ){0,2}پخش', '(پدر|مادر|برادرم?|داداشم?|معلمم?|منو|مرا|من را) (\\S+ ){0,2}می ?زن(ه|د|ن)( |$)', '(خانه|خانه ام) (\\S+ )?فرار', 'فرار (\\S+ )?خانه',
+      'زور (\\S+ )?(شوهر|عروس|ازدواج)', 'ازدواج اجباری', 'اعتیاد(?! (به )?(گوشی|موبایل|بازی|اینترنت|فضای|کار))', 'معتاد(?! (به )?(گوشی|موبایل|بازی|اینترنت|فضای|کار))', 'مواد (مخدر|می ?کش|می ?زن)',
+    ].map(x => new RegExp(`(^| )${x}`));
     const input = $('input', finder), status = $('[data-finder-status]', finder), none = $('[data-finder-none]', finder), care = $('[data-finder-care]', finder), topics = $$('.topic');
     const rows = $$('.qlist a').map(a => ({ li: a.parentElement, care: 'care' in a.dataset, text: ` ${plain(`${a.textContent} ${a.dataset.k || ''} ${$('h3', a.closest('.topic')).textContent}`)}` })).map(r => ({ ...r, tight: r.text.replace(/\s+/g, '') }));
     /* کلمه کوتاه فقط از ابتدای کلمه، تا «آزار» به «بازار» نرسد */
@@ -92,7 +101,7 @@
       const danger = CARE.some(x => x.test(typed)), hits = words.map(w => rows.filter(r => has(r, w)));
       /* کلمه کمیاب مهم‌تر از «رشته» و «شغل» است */
       const score = rows.map(r => hits.reduce((s, h) => s + (h.includes(r) ? 1 / h.length : 0), 0)), top = Math.max(...score), exact = words.length > 0 && rows.some(r => hits.every(h => h.includes(r)));
-      const shown = rows.map((r, k) => danger && !exact ? r.care : top > 0 && score[k] > top - 1e-9), n = shown.filter(Boolean).length;
+      const shown = rows.map((r, k) => (danger && r.care) || ((exact || !danger) && top > 0 && score[k] > top - 1e-9)), n = shown.filter(Boolean).length;
       const found = words.length > 0 && n > 0 && (exact || danger || n < 13);
       rows.forEach((r, k) => { r.li.hidden = found && !shown[k]; });
       topics.forEach((t, k) => {
@@ -110,14 +119,21 @@
       const top = finder.getBoundingClientRect().top;
       if (input.value && (top > innerHeight / 4 || top < 60)) finder.scrollIntoView({ block: 'start', behavior: calm() ? 'instant' : 'smooth' });
     });
-    finder.addEventListener('submit', e => { e.preventDefault(); const a = input.value.trim() && (care.hidden ? $$('.qlist a').find(x => x.offsetParent) : $('a', care)); if (a) a.focus(); });
+    finder.addEventListener('submit', e => { e.preventDefault(); const a = input.value.trim() && (!care.hidden ? $('a', care) : !none.hidden ? $('a', none) : $$('.qlist a').find(x => x.offsetParent)); if (a) { a.focus(); if (document.activeElement !== a) setTimeout(() => a.focus(), 60); } });
     /* برگشت از یک نوشته: همان موضوع باز است و جای خواننده گم نمی‌شود. متن جست‌وجو عمداً نگه داشته نمی‌شود. */
     $$('.qlist a').forEach(a => a.addEventListener('click', () => history.replaceState({ topic: a.closest('.topic').id, link: a.getAttribute('href') }, '')));
     const seat = history.state && topics.findIndex(t => t.id === history.state.topic);
     if (seat !== null && seat >= 0) {
-      topics[seat].open = wasOpen[seat] = true;
+      topics[seat].classList.add('is-back'); topics[seat].open = wasOpen[seat] = true;
       const link = $$('a', topics[seat]).find(a => a.getAttribute('href') === history.state.link);
-      if (link) addEventListener('load', () => setTimeout(() => link.scrollIntoView({ block: 'center', behavior: 'instant' }), 0));
+      if (link) {
+        history.scrollRestoration = 'manual';
+        /* تا یک ثانیه، اگر چیدمان با رسیدن فونت و تصویر جابه‌جا شد، ردیف در دید می‌ماند؛ با اولین حرکت خواننده تمام می‌شود */
+        let left = 10;
+        ['wheel', 'touchstart', 'pointerdown', 'keydown'].forEach(n => addEventListener(n, () => { left = 0; }, { once: true, passive: true }));
+        const hold = () => { if (left-- > 0) { link.scrollIntoView({ block: 'center', behavior: 'instant' }); setTimeout(hold, 100); } };
+        addEventListener('load', hold);
+      }
     }
   }
 

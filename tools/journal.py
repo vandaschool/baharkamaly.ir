@@ -60,7 +60,8 @@ def art(name, up="../"):
 def message(t, n, teen):
     """پیام آماده با دکمهٔ کپی؛ در متن با «>> » شروع می‌شود"""
     copy = html.escape(re.sub(r"^«|»$", "", t), quote=True)
-    return (f'<div class="msg"><p>{inline(t)}</p><p class="small muted">پیش از فرستادن، نام و زمان را {"عوض کن" if teen else "عوض کنید"}.</p>'
+    note = ("جاهای خالی را پر کن" if teen else "جاهای خالی را پر کنید") if "…" in t else "اگر لازم است، نام، زمان یا جزئیاتش را عوض " + ("کن" if teen else "کنید")
+    return (f'<div class="msg"><p>{inline(t)}</p><p class="small muted">پیش از فرستادن، {note}.</p>'
             f'<p class="js-only"><button class="textbtn" type="button" data-copy="{copy}" data-name="متن پیام" data-status="#msg-{n}">کپی متن پیام</button></p><p class="status" id="msg-{n}" role="status"></p></div>')
 
 
@@ -93,7 +94,7 @@ def blocks(md, teen=True):
         elif l.startswith("- "): out.append('<ul class="ticks">' + "".join(f"<li>{inline(x[2:].strip())}</li>" for x in run(lambda s: s.startswith("- "))) + "</ul>")
         elif re.match(r"\d+[.)] ", l): out.append('<ol class="nums">' + "".join(f"<li>{inline(re.sub(r'^[0-9]+[.)] ', '', x).strip())}</li>" for x in run(lambda s: re.match(r"\d+[.)] ", s))) + "</ol>")
         elif l.startswith(">> "): out.append(message(l[3:].strip(), i, teen)); i += 1
-        elif l.startswith(">"): out.append('<div class="try-it"><p class="try-it__t">امتحانش کن</p><p>' + inline(" ".join(x.lstrip("> ").strip() for x in run(lambda s: s.startswith(">")))) + "</p></div>")
+        elif l.startswith(">"): out.append('<div class="try-it"><p class="try-it__t">' + ("امتحانش کن" if teen else "امتحانش کنید") + '</p><p>' + inline(" ".join(x.lstrip("> ").strip() for x in run(lambda s: s.startswith(">")))) + "</p></div>")
         elif l.startswith("|"):
             rows = [[c.strip() for c in x.strip().strip("|").split("|")] for x in run(lambda s: s.startswith("|"))]
             rows = [r for r in rows if not all(re.fullmatch(r":?-+:?", c) for c in r)]

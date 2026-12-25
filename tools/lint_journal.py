@@ -59,6 +59,7 @@ def check(slug):
     bad += [f"عبارت ممنوع: {b.strip()}" for b in BANNED if b in text]
     bad += [f"رسم‌الخط: {k} ← {v}" for k, v in SPELL.items() if re.search(k + r"(?![\w\u200c])", main)]
     bad += [f"«ما»ی بی‌صاحب: {o}" for o in OURS if o in re.sub(r"«[^»]*»", "", main)]
+    text = re.sub(r"^(?:updated|published): *\d{4}-\d{2}-\d{2} *$", "", text, flags=re.M)
     if re.search(r"[يكى]", text): bad.append("حرف عربی (ي/ك/ى)")
     d = re.findall(r"[^\s]*[0-9]+[^\s]*", re.sub(r"^\d+[.)] ", "", text, flags=re.M))
     d = [x for x in d if not re.search(r"[A-Za-z]", x)]
@@ -93,6 +94,15 @@ if __name__ == "__main__":
             if m: heads.setdefault(first(m.group(1)), []).append(s)
         for v, ss in heads.items():
             if len(ss) > 1: print(f"شروع یکسان عنوان در {ss}: {v}"); n += 1
+        into = {}
+        for f in [*SRC.glob("*.md"), *ROOT.glob("*.html")]:
+            if f.name == "journal.html": continue
+            t = f.read_text(encoding="utf8")
+            if f.suffix == ".html": t = re.sub(r"<!-- shared:(header|footer).*?<!-- /shared:\1 -->", "", t, flags=re.S)
+            rel = re.search(r"^related: *(.+)$", t, re.M) if f.suffix == ".md" else None
+            for x in {*re.findall(r"journal/([\w-]+)\.html", t), *(rel.group(1).replace(" ", "").split(",") if rel else [])} - {f.stem}: into[x] = into.get(x, 0) + 1
+        for s in SLUGS:
+            if into.get(s, 0) < 2: print(f"{s}: فقط {into.get(s, 0)} صفحه به این مقاله لینک دارد (دست‌کم ۲)"); n += 1
         extra = {f.stem for f in SRC.glob("*.md")} - set(SLUGS)
         for x in extra: print(f"{x}: در journal.json نیست"); n += 1
     print("بدون ایراد" if not n else f"{n} ایراد")
