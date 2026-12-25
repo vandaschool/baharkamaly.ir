@@ -215,6 +215,7 @@
         ['در دوستی یا کار گروهی، چه چیزی برایت مهم است؟', ['صداقت', 'خنده و شوخی', 'اینکه حرفم شنیده شود', 'نظم', 'انصاف']],
         ['یک کار کوچک که همین هفته می‌شود امتحانش کرد چیست؟', ['نیم ساعت تمرین', 'پرسیدن از یک آشنا', 'ساختن یک نمونه', 'دیدن یک آموزش']]
       ],
+      labels: ['دلم نمی‌خواست تمام شود', 'دوست دارم امتحان کنم', 'خوب شد انجامش دادم', 'در جمع برایم مهم است', 'قدم کوچک این هفته'],
       empty: 'یکی از نُه تجربه کوچک را که کنجکاوت می‌کند، نیم ساعت امتحان کن. لازم نیست از قبل بدانی دوستش داری.',
       next: ['یک قدم برای این هفته', 'یک کار کوچک را که دوست داری، نیم ساعت امتحان کن. اگر چیزی به ذهنت نمی‌رسد، یکی از نُه تجربه کوچک را بردار. بعد فقط همین را بنویس: چه چیزش را دوست داشتی؟', 'نُه تجربه کوچک را ببینم', '/teen-13-15#tries']
     },
@@ -227,6 +228,7 @@
         ['درباره رشته‌ها یا کارهایی که به ذهنت می‌آید، چه چیزی را هنوز نمی‌دانی؟', ['درس‌هایش', 'بازار کارش', 'هزینه‌اش', 'یک روز کاری‌اش', 'هنوز گزینه‌ای ندارم']],
         ['برای اینکه کمی بیشتر بدانی، از چه کسی می‌توانی بپرسی یا چه چیزی را از نزدیک ببینی؟', ['یک دانشجوی آشنا', 'مشاور مدرسه', 'یک آشنای شاغل', 'دیدن محل کار یک آشنا']]
       ],
+      labels: ['حتی بدون نمره سراغش می‌روم', 'در این بهتر شده‌ام', 'برای آینده‌ام مهم است', 'هنوز نمی‌دانم', 'برای اینکه بیشتر بدانم'],
       empty: 'یک چیز را که در کار و زندگی آینده برایت مهم است بنویس؛ همان می‌شود معیار اولت. لازم نیست امروز انتخاب کنی.',
       next: ['یک قدم برای این هفته', 'سه چیزی را که در کار و زندگی آینده برایت مهم است بنویس. اگر دو گزینه در ذهنت هست، کنارشان بگذار؛ اگر نیست، همین سه معیار برای شروع کافی است. لازم نیست امروز انتخاب کنی.', 'کاغذ سه معیار را باز کنم', '/teen-16-18#criteria']
     }
@@ -240,7 +242,7 @@
   const store = { '13-15': blank(), '16-18': blank() }, unsaved = new Set();
   let age = null, index = 0, answers = store['13-15'], editing = false;
   const pick = which => { age = which; answers = store[which]; };
-  const hush = () => [typed, saved].forEach(el => { clearTimeout(el.later); el.textContent = ''; });
+  const hush = () => [typed, saved, $('[data-window-status]', app)].forEach(el => { clearTimeout(el.later); el.textContent = ''; });
 
   const filled = (notes = answers) => notes.some(a => a.trim());
   const show = name => Object.entries(part).forEach(([k, el]) => { el.hidden = k !== name; });
@@ -250,6 +252,122 @@
   /* کلمه‌های کمکی روشن و خاموش می‌شوند و همیشه با متن کادر یکی‌اند */
   const parts = () => answer.value.split('،').map(s => s.trim()).filter(Boolean);
   const mark = () => $$('.word', words).forEach(b => b.setAttribute('aria-pressed', String(parts().includes(b.textContent))));
+
+  /* «پنجره من»: عکسی از کلمه‌های خود نوجوان که همین‌جا روی دستگاه کشیده می‌شود.
+     هر جواب یک شیشه مات است؛ سؤالی که رد شده، شیشه شفاف می‌ماند و منظره از پشتش پیداست. */
+  const pane = { box: $('[data-window]', app), figure: $('[data-window-figure]', app), status: $('[data-window-status]', app), canvas: null, cut: false, turn: 0 };
+  const drawWindow = (labels, notes) => {
+    const W = 1080, H = 1440, INK = '#141412', YELLOW = '#F0CF16', PURPLE = '#834D9F', FONT = 'Vazirmatn,Tahoma,sans-serif';
+    const sheet = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; const x = c.getContext('2d'); x.imageSmoothingQuality = 'high'; return [c, x]; };
+    const [canvas, ctx] = sheet(W, H);
+    /* نوشتن فارسی: شکستن خط، دوطرف‌ترازکردن و کوچک‌کردن تا جا شود */
+    ctx.direction = 'rtl'; ctx.textAlign = 'right'; ctx.textBaseline = 'alphabetic';
+    const font = (weight, size) => { ctx.font = `${weight} ${size}px ${FONT}`; };
+    const wide = t => ctx.measureText(t).width;
+    const wrap = (text, max) => {
+      const lines = []; let line = [];
+      const words = text.split(/\s+/).filter(Boolean).flatMap(word => {
+        if (wide(word) <= max) return [word];
+        const bits = ['']; for (const ch of word) { if (wide(bits[bits.length - 1] + ch) > max) bits.push(''); bits[bits.length - 1] += ch; } return bits;
+      });
+      words.forEach(word => { if (line.length && wide([...line, word].join(' ')) > max) { lines.push(line); line = []; } line.push(word); });
+      if (line.length) lines.push(line);
+      return lines;
+    };
+    const write = (text, box, weight, sizes, color) => {
+      let size, lines, room, cut = false;
+      for (size of sizes) { font(weight, size); lines = wrap(text, box.w); room = Math.floor(box.h / (size * 1.55)); if (lines.length <= room) break; }
+      if (lines.length > room) { cut = true; lines = lines.slice(0, room); const last = lines[room - 1]; while (last.length > 1 && wide(`${last.join(' ')}…`) > box.w) last.pop(); last[last.length - 1] += '…'; }
+      ctx.fillStyle = color;
+      lines.forEach((line, i) => {
+        const y = box.y + size * 1.55 * (i + .72), spare = (box.w - line.reduce((sum, word) => sum + wide(word), 0)) / (line.length - 1);
+        if (i < lines.length - 1 && line.length > 1 && spare < size * (line.length > 3 ? .9 : .6) && !/[A-Za-z0-9]/.test(line.join(''))) { let x = box.x + box.w; line.forEach(word => { ctx.fillText(word, x, y); x -= wide(word) + spare; }); }
+        else ctx.fillText(line.join(' '), box.x + box.w, y);
+      });
+      return { cut, h: lines.length * size * 1.55 };
+    };
+
+    /* لبه پنجره به اندازه قدم این هفته بلند می‌شود و قاب بقیه جا را می‌گیرد */
+    const step = notes[4], big = [54, 48, 42, 37, 33], stepBox = { x: 72, y: 0, w: W - 144, h: 170 };
+    const ledge = step ? 108 + write(step, stepBox, 750, big, 'transparent').h : 48;
+    const frame = { x: 60, y: 206, w: 960, h: 1118 - ledge }, rim = 18, bar = 18;
+    const view = { x: frame.x + rim, y: frame.y + rim, w: frame.w - rim * 2, h: frame.h - rim * 2 };
+    const block = (c, x, y, w, h, r, foot = r) => { c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, foot); c.arcTo(x, y + h, x, y, foot); c.arcTo(x, y, x + w, y, r); c.closePath(); };
+    const glow = (x, y, r, rgb, a) => { const g = ctx.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, `rgba(${rgb},${a})`); g.addColorStop(.55, `rgba(${rgb},${a / 3})`); g.addColorStop(1, `rgba(${rgb},0)`); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); };
+
+    /* منظره، با همان خط و رنگ تصویرهای سایت */
+    const [scene, s] = sheet(view.w, view.h), w = view.w, h = view.h;
+    const shape = (fill, draw, line = 5) => { s.beginPath(); draw(); if (fill) { s.fillStyle = fill; s.fill(); } if (line) { s.lineWidth = line; s.stroke(); } };
+    s.strokeStyle = INK; s.lineJoin = s.lineCap = 'round';
+    const sky = s.createLinearGradient(w, 0, 0, h * .6); sky.addColorStop(0, '#CDB7DA'); sky.addColorStop(.55, '#F3ECF5'); sky.addColorStop(1, '#FBF0B4'); s.fillStyle = sky; s.fillRect(0, 0, w, h);
+    const sun = { x: w * .25, y: h * .37, r: 78 };
+    shape(YELLOW, () => s.arc(sun.x, sun.y, sun.r, 0, 7));
+    shape('', () => { for (let i = 0; i <= 8; i += 1) { const a = Math.PI + i * Math.PI / 8; s.moveTo(sun.x + Math.cos(a) * 108, sun.y + Math.sin(a) * 108); s.lineTo(sun.x + Math.cos(a) * (i % 2 ? 132 : 148), sun.y + Math.sin(a) * (i % 2 ? 132 : 148)); } });
+    const cloud = (x, y, k) => shape('#fff', () => { s.moveTo(x, y); s.bezierCurveTo(x - 50 * k, y, x - 46 * k, y - 52 * k, x, y - 46 * k); s.bezierCurveTo(x + 14 * k, y - 104 * k, x + 104 * k, y - 100 * k, x + 112 * k, y - 48 * k); s.bezierCurveTo(x + 172 * k, y - 58 * k, x + 176 * k, y, x + 124 * k, y); s.closePath(); });
+    cloud(w * .7, h * .17, 1.05); cloud(w * .1, h * .12, .62);
+    s.setLineDash([4, 15]); shape('', () => { s.moveTo(w * .56, h * .41); s.bezierCurveTo(w * .62, h * .24, w * .74, h * .42, w * .69, h * .35); s.bezierCurveTo(w * .66, h * .28, w * .78, h * .27, w * .83, h * .29); }, 4); s.setLineDash([]);
+    shape(YELLOW, () => { s.moveTo(w * .94, h * .235); s.lineTo(w * .835, h * .275); s.lineTo(w * .868, h * .292); s.lineTo(w * .885, h * .325); s.closePath(); });
+    shape('', () => { s.moveTo(w * .94, h * .235); s.lineTo(w * .868, h * .292); }, 4);
+    shape(PURPLE, () => { s.moveTo(-9, h * .52); s.bezierCurveTo(w * .1, h * .36, w * .26, h * .4, w * .4, h * .49); s.bezierCurveTo(w * .62, h * .36, w * .86, h * .38, w + 9, h * .47); s.lineTo(w + 9, h + 9); s.lineTo(-9, h + 9); s.closePath(); });
+    shape(YELLOW, () => { s.moveTo(-9, h * .6); s.bezierCurveTo(w * .22, h * .47, w * .5, h * .53, w * .66, h * .6); s.bezierCurveTo(w * .8, h * .55, w * .92, h * .55, w + 9, h * .58); s.lineTo(w + 9, h + 9); s.lineTo(-9, h + 9); s.closePath(); });
+    shape('#FBF9F3', () => { s.moveTo(w * .3, h * .528); s.bezierCurveTo(w * .5, h * .57, w * .1, h * .64, w * .2, h * .71); s.bezierCurveTo(w * .32, h * .79, w * .46, h * .84, w * .34, h + 9); s.lineTo(w * .02, h + 9); s.bezierCurveTo(w * .22, h * .9, w * .04, h * .8, w * .07, h * .71); s.bezierCurveTo(w * .1, h * .62, w * .36, h * .57, w * .3, h * .528); s.closePath(); });
+    shape(PURPLE, () => { s.moveTo(w * .4, h + 9); s.bezierCurveTo(w * .56, h * .84, w * .82, h * .8, w + 9, h * .87); s.lineTo(w + 9, h + 9); s.closePath(); });
+    const post = { x: w * .77, y: h * .6 };
+    shape('#fff', () => s.rect(post.x - 9, post.y, 18, h * .25));
+    shape('#fff', () => { s.moveTo(post.x - 62, post.y + 22); s.lineTo(post.x + 66, post.y + 22); s.lineTo(post.x + 96, post.y + 52); s.lineTo(post.x + 66, post.y + 82); s.lineTo(post.x - 62, post.y + 82); s.closePath(); });
+    shape(PURPLE, () => { s.moveTo(post.x + 62, post.y + 100); s.lineTo(post.x - 66, post.y + 100); s.lineTo(post.x - 96, post.y + 130); s.lineTo(post.x - 66, post.y + 160); s.lineTo(post.x + 62, post.y + 160); s.closePath(); });
+    const sprout = (x, y, k) => { shape('', () => { s.moveTo(x, y); s.quadraticCurveTo(x - 4 * k, y - 34 * k, x, y - 58 * k); }); shape('#FBF9F3', () => { s.moveTo(x, y - 54 * k); s.quadraticCurveTo(x + 10 * k, y - 98 * k, x + 52 * k, y - 92 * k); s.quadraticCurveTo(x + 46 * k, y - 54 * k, x, y - 54 * k); }); shape(PURPLE, () => { s.moveTo(x, y - 44 * k); s.quadraticCurveTo(x - 10 * k, y - 82 * k, x - 48 * k, y - 76 * k); s.quadraticCurveTo(x - 42 * k, y - 42 * k, x, y - 44 * k); }); };
+    sprout(w * .4, h * .74, 1);
+
+    /* زمینه: نور بنفش درون و نور زرد بیرون */
+    ctx.fillStyle = '#F4F3F4'; ctx.fillRect(0, 0, W, H);
+    glow(W, 0, 1000, '131,77,159', .5); glow(0, H, 1000, '240,207,22', .8);
+
+    write('پنجره من', { x: 220, y: 56, w: 800, h: 130 }, 850, [82], INK);
+    let when = ''; try { const part = new Intl.DateTimeFormat('fa-IR-u-ca-persian', { month: 'long', year: 'numeric' }).formatToParts(new Date()); when = ['month', 'year'].map(k => part.find(x => x.type === k).value).join(' '); } catch { /* مرورگر بدون تقویم فارسی */ }
+    ctx.textAlign = 'left'; font(500, 36); ctx.fillStyle = INK; ctx.fillText(when, 64, 147); ctx.textAlign = 'right';
+
+    /* قاب و چهار شیشه */
+    ctx.save(); ctx.shadowColor = 'rgba(90,47,115,.34)'; ctx.shadowBlur = 80; ctx.shadowOffsetY = 34; ctx.fillStyle = '#fff'; block(ctx, frame.x, frame.y, frame.w, frame.h, 56, 6); ctx.fill(); ctx.restore();
+    const [small, a] = sheet(w / 8, h / 8), [tiny, b] = sheet(w / 40, h / 40), [soft, c] = sheet(w / 8, h / 8);
+    a.drawImage(scene, 0, 0, small.width, small.height); b.drawImage(small, 0, 0, tiny.width, tiny.height); c.drawImage(tiny, 0, 0, soft.width, soft.height);
+    const pw = (view.w - bar) / 2, ph = (view.h - bar) / 2; let cut = false;
+    [[1, 0], [0, 0], [1, 1], [0, 1]].forEach(([col, row], i) => {
+      const x = view.x + col * (pw + bar), y = view.y + row * (ph + bar), note = notes[i];
+      ctx.save(); block(ctx, x, y, pw, ph, 36); ctx.clip();
+      ctx.drawImage(note ? soft : scene, view.x, view.y, view.w, view.h);
+      if (note) { ctx.fillStyle = 'rgba(255,255,255,.68)'; ctx.fillRect(x, y, pw, ph); }
+      ctx.restore();
+      if (!note) return;
+      const top = write(labels[i], { x: x + 34, y: y + 28, w: pw - 68, h: 56 }, 600, [34, 31, 28], '#5A2F73').h;
+      cut = write(note, { x: x + 34, y: y + 36 + top, w: pw - 68, h: ph - top - 62 }, 750, big, INK).cut || cut;
+    });
+
+    /* لبه پنجره: قدم این هفته */
+    const sill = { x: 28, y: frame.y + frame.h, w: W - 56, h: ledge };
+    ctx.save(); ctx.shadowColor = 'rgba(90,47,115,.3)'; ctx.shadowBlur = 50; ctx.shadowOffsetY = 22; ctx.fillStyle = step ? YELLOW : '#fff'; block(ctx, sill.x, sill.y, sill.w, sill.h, step ? 40 : 24); ctx.fill(); ctx.restore();
+    if (step) {
+      const top = write(labels[4], { ...stepBox, y: sill.y + 20 }, 600, [34], INK).h;
+      cut = write(step, { ...stepBox, y: sill.y + 24 + top }, 750, big, INK).cut || cut;
+    }
+    ctx.textAlign = 'center'; ctx.direction = 'ltr'; font(600, 32); ctx.fillStyle = INK; ctx.fillText('baharkamaly.ir', W / 2, H - 48);
+    return { canvas, cut };
+  };
+  const clearWindow = () => { pane.turn += 1; pane.canvas = null; pane.box.hidden = true; pane.figure.replaceChildren(); };
+  const paintWindow = async () => {
+    clearWindow();
+    if (!filled()) return;
+    const mine = pane.turn, labels = SETS[age].labels, notes = answers.map(n => n.trim());
+    try { await Promise.all([document.fonts.load('750 54px Vazirmatn', 'پنجره'), document.fonts.load('750 54px Vazirmatn', 'bahar')]); } catch { /* با فونت جایگزین کشیده می‌شود */ }
+    if (mine !== pane.turn) return;
+    try {
+      const { canvas, cut } = drawWindow(labels, notes), img = new Image(canvas.width, canvas.height);
+      img.alt = 'پنجره من: پنجره‌ای که روی هر شیشه‌اش یکی از جواب‌هایت نوشته شده. همان جواب‌ها در فهرست پایین هم هست.';
+      img.src = canvas.toDataURL('image/png');
+      pane.canvas = canvas; pane.cut = cut; pane.figure.replaceChildren(img); pane.box.hidden = false;
+      $('[data-window-open]', app).hidden = notes.slice(0, 4).every(Boolean); $('[data-window-cut]', app).hidden = !cut;
+    } catch { clearWindow(); }
+  };
 
   const paintQuestion = (focus = true) => {
     hush();
@@ -298,6 +416,7 @@
     const [t, d, l, href] = set.next;
     $('[data-next-title]', app).textContent = t; $('[data-next-text]', app).textContent = has ? d : set.empty;
     const a = $('[data-next-link]', app); a.textContent = l; a.href = href;
+    paintWindow();
     go($('[data-result-title]', app), focus);
   };
 
@@ -334,17 +453,29 @@
 
   const asText = () => `یادداشت‌های من (${SETS[age].label})\n\n` + SETS[age].questions.flatMap(([q], i) => answers[i].trim() ? [`${q}\n${answers[i].trim()}\n`] : []).join('\n') +
     `\n${SETS[age].next[0]}: ${filled() ? SETS[age].next[1] : SETS[age].empty}\n\nاین یادداشت آزمون یا تشخیص نیست.\nbaharkamaly.ir\n`;
+  const save = (blob, name) => {
+    const href = URL.createObjectURL(blob), a = document.createElement('a');
+    a.href = href; a.download = name; document.body.append(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(href), 4000);
+  };
+  $('[data-save-window]', app).addEventListener('click', () => {
+    if (!pane.canvas) return;
+    pane.canvas.toBlob(blob => {
+      if (!blob) { say(pane.status, 'عکس ساخته نشد؛ «کپی متن» را بزن.'); return; }
+      save(blob, 'panjare-man.png');
+      if (!pane.cut) unsaved.delete(age);
+      say(pane.status, matchMedia('(pointer:coarse)').matches ? 'عکس ساخته شد. اگر پیدایش نکردی، انگشتت را روی خود عکس نگه دار و ذخیره‌اش کن.' : 'عکس ساخته شد. در پوشه دانلودها دنبالش بگرد.');
+    });
+  });
   $('[data-copy-notes]', app).addEventListener('click', async () => {
     if (await copyText(asText())) { unsaved.delete(age); say(saved, 'کپی شد؛ جایی بگذارش که خودت راحتی.'); }
-    else say(saved, 'کپی نشد؛ دکمه «ذخیره فایل» را امتحان کن یا متن را دستی انتخاب کن.');
+    else say(saved, 'کپی نشد؛ دکمه «ذخیره متن» را امتحان کن یا متن را دستی انتخاب کن.');
   });
   $('[data-download]', app).addEventListener('click', () => {
-    const href = URL.createObjectURL(new Blob(['\ufeff', asText()], { type: 'text/plain;charset=utf-8' }));
-    const a = document.createElement('a'); a.href = href; a.download = 'yaddasht-man.txt'; document.body.append(a); a.click(); a.remove();
-    setTimeout(() => URL.revokeObjectURL(href), 4000);
+    save(new Blob(['\ufeff', asText()], { type: 'text/plain;charset=utf-8' }), 'yaddasht-man.txt');
     unsaved.delete(age); say(saved, 'فایل یادداشت ساخته شد. اگر پیدایش نکردی، «کپی متن» را بزن.');
   });
-  const restart = () => { Object.values(store).forEach(notes => notes.fill('')); unsaved.clear(); answer.value = ''; index = 0; editing = false; age = null; hush(); history.pushState(null, ''); show('intro'); go($('h2', part.intro), true); };
+  const restart = () => { clearWindow(); list.replaceChildren(); Object.values(store).forEach(notes => notes.fill('')); unsaved.clear(); answer.value = ''; index = 0; editing = false; age = null; hush(); history.pushState(null, ''); show('intro'); go($('h2', part.intro), true); };
   $('[data-restart]', app).addEventListener('click', () => { if (!Object.values(store).some(notes => notes.some(n => n.trim())) || !dialog.showModal) restart(); else dialog.showModal(); });
   dialog.addEventListener('close', () => { if (dialog.returnValue === 'restart') restart(); dialog.returnValue = ''; });
 
