@@ -468,7 +468,8 @@ strong{font-weight:700}
 @media (max-width:619px){
   html:has(.exercise){scroll-padding-block-end:92px}
   .exercise form:not([hidden]){display:flex;flex-direction:column}
-  .exercise textarea{min-height:120px}
+  .exercise textarea{min-height:112px;height:112px}
+  .exercise .hint{margin-block:var(--s1)}
   .exercise__nav{display:contents}
   .exercise__nav .btn-row{order:1;position:sticky;inset-block-end:0;z-index:1;flex-flow:row nowrap;align-items:center;gap:var(--s3);margin:0 -8px;padding:12px 8px;background:var(--white)}
   .exercise__nav .btn-row .btn{flex:1}

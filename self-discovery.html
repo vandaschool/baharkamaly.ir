@@ -24,7 +24,7 @@
 <link rel="icon" href="assets/site-images/07_WEB/favicon-64.png" type="image/png" sizes="64x64">
 <link rel="apple-touch-icon" href="assets/site-images/07_WEB/apple-touch-icon.png">
 <link rel="preload" href="assets/fonts/vazirmatn-arabic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=99aa1f2f">
+<link rel="stylesheet" href="styles.css?v=1036c4f4">
 <script src="app.js?v=4575b573" defer></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"خانه","item":"https://baharkamaly.ir/"},{"@type":"ListItem","position":2,"name":"تمرین پنج‌سؤالی","item":"https://baharkamaly.ir/self-discovery.html"}]}]}</script>
 <!-- /shared:head -->
@@ -67,9 +67,10 @@
 <p class="progress-label" id="exercise-step" data-progress-label>سؤال ۱ از ۵</p>
 <div class="progress" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
 <h2 id="exercise-question" tabindex="-1" aria-describedby="exercise-step">سؤال</h2>
-<p class="hint" id="exercise-hint">چند جمله، چند کلمه یا حتی یک کلمه کافی است. اگر سخت بود، از این‌ها کمک بگیر:</p>
-<div class="words" data-words role="group" aria-label="کلمه‌های پیشنهادی"></div>
+<p class="hint" id="exercise-hint">چند جمله، چند کلمه یا حتی یک کلمه کافی است.</p>
 <p class="field"><textarea id="exercise-answer" maxlength="1200" aria-labelledby="exercise-question" aria-describedby="exercise-hint exercise-keep"></textarea></p>
+<p class="hint" id="exercise-words">اگر سخت بود، از این‌ها کمک بگیر:</p>
+<div class="words" data-words role="group" aria-labelledby="exercise-words"></div>
 <p class="status" data-words-status role="status"></p>
 <p class="small muted" id="exercise-keep">نوشته‌هایت فقط تا وقتی این صفحه باز است می‌مانند.</p>
 <div class="btn-row exercise__nav"><button class="btn" type="button" data-back>سؤال قبلی</button><span class="btn-row"><button class="textbtn" type="button" data-skip>از این می‌گذرم</button><button class="btn btn--primary" type="submit" data-next>سؤال بعدی</button></span></div>
@@ -83,8 +84,8 @@
 <p class="status" data-notes-status role="status"></p>
 <p class="small muted" data-has>با بستن این صفحه، نوشته‌هایت پاک می‌شود. اگر گوشی‌ات را با کسی شریکی، نسخه‌ای را که برمی‌داری جایی بگذار که فقط خودت می‌بینی.</p>
 <div class="card card--yellow stack mt-4"><h3 data-next-title>یک قدم برای این هفته</h3><p data-next-text></p><p><a class="link" data-next-link href="teen-13-15.html">ادامه</a></p><p class="small" data-has>در برگه تازه باز می‌شود؛ نوشته‌هایت همین‌جا می‌مانند.</p></div>
-<div class="after"><p data-empty>گاهی حرف‌زدن از نوشتن راحت‌تر است. اگر خواستی، می‌توانی <a href="coaching.html">ببینی کوچینگ چطور پیش می‌رود</a> یا <a href="contact.html">از بهار سؤال بپرسی</a>.</p>
-<p data-has>اگر خواستی، این‌ها را با کسی که به او اعتماد داری در میان بگذار. می‌توانی <a href="coaching.html">ببینی کوچینگ چطور پیش می‌رود</a> یا <a href="contact.html">از بهار سؤال بپرسی</a>. نوشته‌هایت برای بهار فرستاده نمی‌شود؛ خودت تصمیم می‌گیری چه چیزی را بگویی.</p>
+<div class="after"><p data-empty>گاهی حرف‌زدن از نوشتن راحت‌تر است. اگر خواستی، می‌توانی <a href="coaching.html">ببینی کوچینگ چطور پیش می‌رود</a> یا <a href="contact.html#teen">از بهار سؤال بپرسی</a>.</p>
+<p data-has>اگر خواستی، این‌ها را با کسی که به او اعتماد داری در میان بگذار. می‌توانی <a href="coaching.html">ببینی کوچینگ چطور پیش می‌رود</a> یا <a href="contact.html#teen">از بهار سؤال بپرسی</a>. نوشته‌هایت برای بهار فرستاده نمی‌شود؛ خودت تصمیم می‌گیری چه چیزی را بگویی.</p>
 <p>اگر حالت بد است یا فکر آسیب‌زدن به خودت سراغت آمده، تنها نمان. به بزرگ‌تری که به او اعتماد داری بگو یا همین حالا با <a href="tel:123">۱۲۳</a> (اورژانس اجتماعی، شبانه‌روزی) تماس بگیر. <a href="contact.html#help">راه‌های کمک فوری</a></p>
 <p class="js-only"><button class="textbtn" type="button" data-share="" data-status="#exercise-share">این تمرین را برای یک دوست بفرست</button></p>
 <p class="small muted js-only">فقط لینک تمرین فرستاده می‌شود، نه نوشته‌های تو.</p><p class="status" id="exercise-share" role="status"></p>
