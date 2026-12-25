@@ -60,10 +60,13 @@ def blocks(md):
         elif l.startswith("|"):
             rows = [[c.strip() for c in x.strip().strip("|").split("|")] for x in run(lambda s: s.startswith("|"))]
             rows = [r for r in rows if not all(re.fullmatch(r":?-+:?", c) for c in r)]
-            head = "".join(f'<th scope="col">{inline(c)}</th>' for c in rows[0])
-            body = "".join("<tr>" + "".join((f'<th scope="row">{inline(c)}</th>' if k == 0 else f"<td>{inline(c)}</td>") for k, c in enumerate(r)) + "</tr>" for r in rows[1:])
-            label = html.escape(re.sub(r"\[([^]]*)\]\([^)]*\)|[*`]", r"\1", "، ".join(c for c in rows[0] if c)), quote=True)
-            out.append(f'<div class="table-wrap" role="region" tabindex="0" aria-label="جدول: {label}"><table><thead><tr>{head}</tr></thead><tbody>{body}</tbody></table></div>')
+            plain_cell = lambda c: html.escape(re.sub(r"\[([^]]*)\]\([^)]*\)|[*`]", r"\1", c), quote=True)
+            first = f' data-label="{plain_cell(rows[0][0])}"' if len(rows[0]) == 2 else ""
+            head = "".join(f'<th role="columnheader" scope="col">{inline(c)}</th>' for c in rows[0])
+            cell = lambda k, c: f'<th role="rowheader" scope="row"{first}>{inline(c)}</th>' if k == 0 else f'<td role="cell" data-label="{plain_cell(rows[0][k])}">{inline(c)}</td>'
+            body = "".join('<tr role="row">' + "".join(cell(k, c) for k, c in enumerate(r)) + "</tr>" for r in rows[1:])
+            label = plain_cell("، ".join(c for c in rows[0] if c))
+            out.append(f'<div class="table-wrap" role="region" tabindex="0" aria-label="جدول: {label}"><table role="table"><thead role="rowgroup"><tr role="row">{head}</tr></thead><tbody role="rowgroup">{body}</tbody></table></div>')
         else:
             text = [l.strip()]; i += 1
             text += [x.strip() for x in run(lambda s: s.strip() and not STARTS.match(s))]
