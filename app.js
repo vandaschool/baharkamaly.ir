@@ -61,29 +61,56 @@
     say(status, await copyText(url) ? 'لینک کپی شد و آماده فرستادن است.' : `لینک: ${url}`);
   }));
 
-  /* مجله: پیداکردن سؤال؛ چیزی جایی فرستاده نمی‌شود */
+  /* مجله: پیداکردن سؤال؛ چیزی جایی فرستاده یا نگه داشته نمی‌شود */
   const finder = $('[data-finder]');
   if (finder) {
-    const plain = t => t.toLowerCase().replace(/[يئ]/g, 'ی').replace(/ك/g, 'ک').replace(/[آأإ]/g, 'ا').replace(/[\u064B-\u0655\u0670\u0640]/g, '')
-      .replace(/[۰-۹]/g, d => d.charCodeAt(0) - 1776).replace(/[٠-٩]/g, d => d.charCodeAt(0) - 1632).replace(/\u200c/g, ' ').replace(/[؟?،.«»؛:!()]/g, ' ');
-    const SMALL = new Set('را از به در و یا که چه چی چیه من تو خودم ام ای ها های هایم ات اش با برای است هست دارم ندارم کنم چطور چگونه واقعا می نمی این ان'.split(' '));
-    const input = $('input', finder), status = $('[data-finder-status]', finder), topics = $$('.topic');
-    const rows = $$('.qlist a').map(a => ({ li: a.parentElement, text: plain(`${a.textContent} ${a.dataset.k || ''} ${$('h3', a.closest('.topic')).textContent}`) })).map(r => ({ ...r, tight: r.text.replace(/\s+/g, '') }));
-    const has = (r, w) => r.text.includes(w) || (w.length > 3 && r.tight.includes(w));
-    const wasOpen = topics.map(t => t.open);
+    /* شکل گفتاری یا پیوستهٔ یک کلمه، به همان شکلی که در نوشته‌ها آمده */
+    const SAME = Object.fromEntries('دونم:دانم دونه:داند خوام:خواهم خواد:خواهد خونم:خوانم بخونم:بخوانم خونه:خانه پشیمون:پشیمان پشیمونم:پشیمان پشیمانم:پشیمان متنفرم:پشیمان متنفر:پشیمان بابا:پدر بابام:پدر پدرم:پدر مامان:مادر مامانم:مادر مادرم:مادر پسرم:فرزند دخترم:فرزند بچم:فرزند فرزندم:فرزند دعوا:مخالف مخالفه:مخالف مخالفن:مخالف مخالفند:مخالف ترسم:ترس پول:درامد شغلم:شغل رشتم:رشته رشتمو:رشته نمرم:نمره مشاوره:مشاور کوچینگ:کوچ دانشجویی:دانشجو'.split(' ').map(x => x.split(':')));
+    const plain = t => t.toLowerCase().replace(/[يئ]/g, 'ی').replace(/ؤ/g, 'و').replace(/ك/g, 'ک').replace(/[آأإ]/g, 'ا').replace(/[\u064B-\u0655\u0670\u0640]/g, '')
+      .replace(/[۰-۹]/g, d => d.charCodeAt(0) - 1776).replace(/[٠-٩]/g, d => d.charCodeAt(0) - 1632).replace(/[\u200c\u00a0؟?،.«»؛:!()/_-]/g, ' ')
+      .replace(/(^|\s)(ن?می)(?=\S{3})/g, '$1$2 ').split(/\s+/).filter(Boolean).map(w => SAME[w] || w).join(' ');
+    const SMALL = new Set('را رو از به در و یا که چه چی چیه من منو تو خودم ام ای ها های هایم ات اش با برای است هست هستم دارم ندارم کنم چطور چگونه چجوری واقعا می نمی این ان برم بروم بشم بشه بده بدم شدم شد باشم باید اگه اگر دیگه خیلی هیچی کدوم کدام'.split(' '));
+    /* این کلمه‌ها یعنی شاید کسی در خطر باشد: اول راه کمک، بعد نوشته‌ها */
+    const CARE = ['خودکش', 'خود کش', 'خودمو ?(می ?)?(بکش|کش)', 'خودم (را|رو) (می ?)?(بکش|کش)', 'خود ?زنی', 'ن?بمیر', 'می ?میر', 'مردن', 'مرگ', 'اسیب', 'ازار', 'تجاوز', 'کتک', 'تهدید', 'اخاذی', 'افسرد', 'غمگین', 'نا ?امید', 'دلم گرفته', 'زنده (نباش|باش|نمان|بمان|نمون|بمون)', 'حالم (خیلی |اصلا )?(بد|خراب|خوب نیست|خوش نیست)', '(پدر|مادر|برادرم?|داداشم?|معلمم?|منو|مرا|من را) (\\S+ ){0,2}می ?زن(ه|د|ن)( |$)', 'خسته (\\S+ ){0,2}زندگی', 'زندگی (\\S+ ){0,2}خسته'].map(x => new RegExp(`(^| )${x}`));
+    const input = $('input', finder), status = $('[data-finder-status]', finder), none = $('[data-finder-none]', finder), care = $('[data-finder-care]', finder), topics = $$('.topic');
+    const rows = $$('.qlist a').map(a => ({ li: a.parentElement, care: 'care' in a.dataset, text: ` ${plain(`${a.textContent} ${a.dataset.k || ''} ${$('h3', a.closest('.topic')).textContent}`)}` })).map(r => ({ ...r, tight: r.text.replace(/\s+/g, '') }));
+    /* کلمه کوتاه فقط از ابتدای کلمه، تا «آزار» به «بازار» نرسد */
+    const has = (r, w) => r.text.includes(` ${w}`) || (w.length > 4 && r.tight.includes(w));
+    const counts = topics.map(t => $('.topic__n', t)), totals = counts.map(c => c.textContent), wasOpen = topics.map(t => t.open);
+    let timer = 0;
     finder.hidden = false;
-    finder.addEventListener('submit', e => e.preventDefault());
     const search = () => {
-      const all = plain(input.value).split(/\s+/).filter(Boolean), main = all.filter(w => !SMALL.has(w)), words = main.length ? main : all;
-      const score = rows.map(r => words.filter(w => has(r, w)).length), top = Math.max(...score), exact = top === words.length;
-      let n = 0;
-      rows.forEach((r, k) => { const hit = !words.length || (top > 0 && score[k] === top); r.li.hidden = !hit; n += hit; });
-      topics.forEach((t, k) => { const any = $$('.qlist li', t).some(li => !li.hidden); t.hidden = !any; t.open = words.length ? any : wasOpen[k]; });
-      status.textContent = !words.length ? '' : !n ? 'سؤالی با این کلمه‌ها نداریم. کلمه دیگری امتحان کن یا از بهار بپرس.' : exact ? `${fa(n)} سؤال پیدا شد.` : `دقیقاً همین را نداریم؛ ${fa(n)} سؤال نزدیک به آن هست.`;
+      const typed = plain(input.value), all = typed.split(' ').filter(Boolean), main = all.filter(w => !SMALL.has(w)), words = [...new Set(main.length ? main : all)];
+      const danger = CARE.some(x => x.test(typed)), hits = words.map(w => rows.filter(r => has(r, w)));
+      /* کلمه کمیاب مهم‌تر از «رشته» و «شغل» است */
+      const score = rows.map(r => hits.reduce((s, h) => s + (h.includes(r) ? 1 / h.length : 0), 0)), top = Math.max(...score), exact = words.length > 0 && rows.some(r => hits.every(h => h.includes(r)));
+      const shown = rows.map((r, k) => danger && !exact ? r.care : top > 0 && score[k] > top - 1e-9), n = shown.filter(Boolean).length;
+      const found = words.length > 0 && n > 0 && (exact || danger || n < 13);
+      rows.forEach((r, k) => { r.li.hidden = found && !shown[k]; });
+      topics.forEach((t, k) => {
+        const seen = $$('.qlist li', t).filter(li => !li.hidden).length;
+        t.hidden = !seen; t.open = found ? seen > 0 : wasOpen[k];
+        counts[k].textContent = found && !totals[k].startsWith(`${fa(seen)} `) ? `${fa(seen)} از ${totals[k]}` : totals[k];
+      });
+      care.hidden = !danger; none.hidden = !words.length || found;
+      const text = !found || (danger && !exact) ? '' : exact ? `${fa(n)} سؤال پیدا شد.` : `دقیقاً همین را نداریم؛ ${fa(n)} سؤال نزدیک به آن هست.`;
+      clearTimeout(timer);
+      if (text) timer = setTimeout(() => { status.textContent = text; }, 400); else status.textContent = '';
     };
-    input.addEventListener('input', search);
-    /* دکمه موضوع، حتی وسط جست‌وجو یا برای بار دوم، همان موضوع را باز می‌کند */
-    $$('.topics a').forEach(a => a.addEventListener('click', () => { const k = topics.findIndex(t => `#${t.id}` === a.hash); if (k < 0) return; if (input.value) { input.value = ''; search(); } topics[k].open = wasOpen[k] = true; }));
+    input.addEventListener('input', () => {
+      search();
+      const top = finder.getBoundingClientRect().top;
+      if (input.value && (top > innerHeight / 4 || top < 60)) finder.scrollIntoView({ block: 'start', behavior: calm() ? 'instant' : 'smooth' });
+    });
+    finder.addEventListener('submit', e => { e.preventDefault(); const a = input.value.trim() && (care.hidden ? $$('.qlist a').find(x => x.offsetParent) : $('a', care)); if (a) a.focus(); });
+    /* برگشت از یک نوشته: همان موضوع باز است و جای خواننده گم نمی‌شود. متن جست‌وجو عمداً نگه داشته نمی‌شود. */
+    $$('.qlist a').forEach(a => a.addEventListener('click', () => history.replaceState({ topic: a.closest('.topic').id, link: a.getAttribute('href') }, '')));
+    const seat = history.state && topics.findIndex(t => t.id === history.state.topic);
+    if (seat !== null && seat >= 0) {
+      topics[seat].open = wasOpen[seat] = true;
+      const link = $$('a', topics[seat]).find(a => a.getAttribute('href') === history.state.link);
+      if (link) addEventListener('load', () => setTimeout(() => link.scrollIntoView({ block: 'center', behavior: 'instant' }), 0));
+    }
   }
 
   /* ۱۳ تا ۱۵: تجربه‌های این هفته */

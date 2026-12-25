@@ -21,7 +21,7 @@ NEXT = {
 ABOUT = {"teen": ("با بهار آشنا شوم", "contact.html#teen", "از بهار سؤال بپرسم"), "parent": ("با بهار آشنا شوید", "contact.html#parent", "سؤالم را از بهار بپرسم"),
          "school": ("با بهار آشنا شوید", "coaching.html#schools", "کارگاه برای مدرسه‌ها")}
 MISSING = set()
-TAG = {"teen": "", "parent": " والدین پدر مادر", "school": " مدرسه معلم مشاور"}
+TAG = {"teen": "", "parent": " والدین پدر مادر فرزند نوجوان", "school": " مدرسه معلم مشاور"}
 SEND = {"teen": "این نوشته را بفرست", "parent": "این نوشته را بفرستید", "school": "این نوشته را بفرستید"}
 RULE = {"teen": "قانون‌های آموزشی هر سال عوض می‌شوند. پیش از هر کاری، شرایط همان سال را از مشاور مدرسه یا سایت رسمی بپرس.",
         "parent": "قانون‌ها هر سال عوض می‌شوند. پیش از هر کاری، شرایط همان سال را از مدرسه یا سایت رسمی بپرسید.",
@@ -154,9 +154,8 @@ def article(slug):
 
 
 def topics(page):
-    """ردیف موضوع‌ها؛ در خود مجله به لنگر همان صفحه می‌رود"""
-    base = "" if page == "journal.html" else "journal.html"
-    return '<nav class="topics" aria-label="موضوع‌های مجله"><ul>' + "".join(f'<li><a href="{base}#{t["id"]}">{t["name"]}</a></li>' for t in CONF["topics"] if t.get("pages") or any(s in ARTS for s in t["items"])) + "</ul></nav>\n"
+    """ردیف موضوع‌ها برای صفحه‌های دیگر؛ در خود مجله همان نه موضوع، فهرست بازشو دارند"""
+    return '<nav class="topics" aria-label="موضوع‌های مجله"><ul>' + "".join(f'<li><a href="journal.html#{t["id"]}">{t["name"]}</a></li>' for t in CONF["topics"] if t.get("pages") or any(s in ARTS for s in t["items"])) + "</ul></nav>\n"
 
 
 def near(page):
@@ -166,11 +165,11 @@ def near(page):
 
 
 def listing():
-    out = [topics("journal.html")]
+    out = []
     for n, t in enumerate(CONF["topics"]):
         items = [ARTS[s] for s in t["items"] if s in ARTS]
         extra = [f'<li><a href="{u}" data-k="{e(k)}">{e(n2)}</a></li>' for u, n2, k in t.get("pages", [])]
         if not items and not extra: continue
-        lis = "".join(f'<li><a href="journal/{a["slug"]}.html" data-k="{e(a.get("keyword", ""))} {e(a.get("keywords", ""))}{TAG[a["audience"]]}">{e(a["title"])}</a></li>' for a in items) + "".join(extra)
+        lis = "".join(f'<li><a href="journal/{a["slug"]}.html" data-k="{e(a.get("keyword", ""))} {e(a.get("keywords", ""))}{TAG[a["audience"]]}"{" data-care" if a.get("care") else ""}>{e(a["title"])}</a></li>' for a in items) + "".join(extra)
         out.append(f'<details class="ask topic" id="{t["id"]}"{" open" if n == 0 else ""}><summary><h3>{t["name"]}</h3><span class="topic__n">{fa(len(items) + len(extra))} سؤال</span></summary><div class="ask__body"><p>{t["intro"]}</p><ul class="qlist">{lis}</ul></div></details>')
     return "\n".join(out) + "\n"

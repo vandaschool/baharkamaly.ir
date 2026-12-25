@@ -504,7 +504,11 @@ strong{font-weight:700}
 .finder{margin-block:var(--s4);max-width:var(--text)}
 .finder label{display:block;font-weight:700;margin-block-end:var(--s1)}
 .finder input{width:100%;min-height:56px;padding:10px 20px;border:2px solid var(--ink);border-radius:var(--r-pill);background:var(--white)}
-.finder p{min-height:1.9em;margin-block-start:var(--s1)}
+.finder p{margin-block-start:var(--s1)}
+.finder [data-finder-status]{min-height:1.9em}
+.finder [data-finder-status]:has(~[data-finder-none]:not([hidden])){display:none}
+.finder .notice{margin-block-start:var(--s2);padding:var(--s3)}
+.finder .notice p:first-child{margin:0}
 .topics ul{display:flex;flex-wrap:wrap;gap:var(--s1);margin-block:var(--s4)}
 .topics a{display:inline-flex;align-items:center;min-height:44px;padding:4px 18px;border-radius:var(--r-pill);background:var(--yellow-soft);color:var(--ink);font-weight:600;text-decoration:none}
 @media (hover:hover){.topics a:hover{background:var(--yellow)}}
