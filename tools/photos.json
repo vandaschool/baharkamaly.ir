@@ -1,0 +1,23 @@
+{
+  "_": "هر جای عکس در سایت یک فایل در assets/photos دارد. فایل تازه را با همان نام جای قبلی بگذارید. alt همین‌جا نوشته می‌شود و tools/sync.py آن را در صفحه‌ها می‌گذارد.",
+  "bahar": {"size": [1200, 1500], "alt": "بهار کمالی، کوچ توسعه فردی و مسیر شغلی نوجوانان"},
+  "home-path": {"size": [2000, 1125], "alt": ""},
+  "teen-13-15": {"size": [1500, 1000], "alt": ""},
+  "teen-16-18": {"size": [1500, 1000], "alt": ""},
+  "parents": {"size": [1500, 1000], "alt": "گفت‌وگوی مادر و نوجوان کنار میز چای"},
+  "coaching": {"size": [1500, 1000], "alt": ""},
+  "growth": {"size": [1500, 1000], "alt": ""},
+  "journal": {"size": [1500, 1000], "alt": ""},
+  "about-1": {"size": [1500, 1000], "alt": ""},
+  "about-2": {"size": [1000, 1000], "alt": ""},
+  "about-3": {"size": [1000, 1000], "alt": ""},
+  "topic-nohom": {"size": [1600, 900], "alt": ""},
+  "topic-taghir": {"size": [1600, 900], "alt": ""},
+  "topic-daneshgah": {"size": [1600, 900], "alt": ""},
+  "topic-shenakht": {"size": [1600, 900], "alt": ""},
+  "topic-shoghl": {"size": [1600, 900], "alt": ""},
+  "topic-tajrobe": {"size": [1600, 900], "alt": ""},
+  "topic-tasmim": {"size": [1600, 900], "alt": ""},
+  "topic-khanevade": {"size": [1600, 900], "alt": ""},
+  "topic-komak": {"size": [1600, 900], "alt": ""}
+}
