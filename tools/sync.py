@@ -18,7 +18,7 @@ CSP = ("default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' 
        "connect-src 'self'; base-uri 'self'; form-action 'none'")
 e = lambda s: html.escape(s, quote=True)
 # نسخه از محتوای خود فایل ساخته می‌شود تا بازدیدکننده قبلی ظاهر یا کد کهنه نبیند
-VER = {f: hashlib.sha1((ROOT / f).read_bytes()).hexdigest()[:8] for f in ("styles.css", "app.js")}
+VER = {f: hashlib.sha1((ROOT / f).read_bytes()).hexdigest()[:10] for f in ("styles.css", "app.js")}
 
 MENU = [("teen-13-15.html", "۱۳ تا ۱۵ سال"), ("teen-16-18.html", "۱۶ تا ۱۸ سال"), ("parents.html", "برای والدین"), ("journal.html", "مجله"),
         ("coaching.html", "کوچینگ"), ("about.html", "درباره بهار"), ("contact.html", "ارتباط")]
