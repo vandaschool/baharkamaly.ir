@@ -16,6 +16,15 @@
 .hero h2 mark{display:inline-block;background:var(--yellow);color:var(--ink);padding:0 .45em;border-radius:.35em;margin-top:.18em}
 .hero h2{font-size:clamp(18px,4.8vw,28px)}
 @media(min-width:851px){.hero h2{font-size:clamp(21px,2.1vw,28px)}}
+.line-art{display:block;width:min(76%,290px);height:auto;margin:30px auto 0}
+.illustrated{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.illustrated .line-art{width:min(28%,216px);margin:0}
+@media(max-width:600px){
+.line-art{width:55%;margin-top:18px}
+.illustrated h2{font-size:21px}
+.illustrated .label{font-size:16px;gap:6px}
+.illustrated .label:before{width:22px}
+}
 </style>
 </head>
 <body id="home">
@@ -53,7 +62,7 @@
 </section>
 <section id="about"><div class="wrap split">
 <div><div class="label">درباره من</div><h2>از مدیریت صنعتی<br> تا کوچینگ کسب‌وکار</h2>
-<blockquote>«اگر قرار باشد یک روز معمولی از زندگی کاری‌ات را بارها تکرار کنی، دوست داری آن روز چطور بگذرد؟»</blockquote></div>
+<blockquote>«اگر قرار باشد یک روز معمولی از زندگی کاری‌ات را بارها تکرار کنی، دوست داری آن روز چطور بگذرد؟»</blockquote><img class="line-art" src="/assets/site-images/07_WEB/art-reflect.svg" alt="" loading="lazy"></div>
 <div><p>من بهار کمالی‌ام. با <strong>نوجوانان ۱۵ تا ۱۸ سال</strong> کار می‌کنم. وقتی از آینده حرف می‌زنیم، برایم مهم است صدای خود نوجوان را بشنوم. مثلاً اگر بگویی «دوست دارم معمار شوم»، کنجکاوم بدانم کدام بخش معماری برایت جذاب است. طراحی یک فضا؟ ساختن یک ماکت؟ یا پیدا کردن راهی برای اینکه آدم‌ها در خانه‌شان راحت‌تر زندگی کنند؟</p>
 <p>کارشناسی مدیریت صنعتی را در دانشگاه اصفهان گذراندم. آنجا یاد گرفتم به کار از زاویهٔ فرایندها و تصمیم‌های یک سازمان نگاه کنم. در مقطع کارشناسی ارشد مربیگری کسب‌وکار (کوچینگ کسب‌وکار) در دانشگاه تهران، توجهم بیشتر به آدم‌هایی جلب شد که این تصمیم‌ها را می‌گیرند. چه چیزی برایشان ارزشمند است و چطور راه خودشان را پیدا می‌کنند؟</p>
 <p>من <strong>بنیان‌گذار <a href="https://vandaschool.ir">مدرسهٔ مهارت‌های نرم وندا</a></strong> هستم و در مجموعهٔ کاردرست مربی‌گری می‌کنم. تدریس در اتاق‌های بازرگانی اصفهان و خرمشهر و مربی‌گری در طرح کارپویهٔ شهرداری هم بخشی از مسیر حرفه‌ای من بوده است.</p>
@@ -61,17 +70,17 @@
 </div></section>
 <section id="coaching" class="wrap split">
 <div><div class="label">کوچینگ فردی</div><h2>کوچینگ چیست؟</h2>
-<p>کوچینگ گفت‌وگویی هدفمند دربارهٔ موضوعی است که خودت انتخاب می‌کنی. من گوش می‌دهم و سؤال می‌پرسم تا بتوانی از زاویه‌های مختلف به مسئله نگاه کنی. تصمیم نهایی با خودت است.</p></div>
+<p>کوچینگ گفت‌وگویی هدفمند دربارهٔ موضوعی است که خودت انتخاب می‌کنی. من گوش می‌دهم و سؤال می‌پرسم تا بتوانی از زاویه‌های مختلف به مسئله نگاه کنی. تصمیم نهایی با خودت است.</p><img class="line-art" src="/assets/site-images/07_WEB/art-steps.svg" alt="" loading="lazy"></div>
 <div><h3>۱. موضوع جلسه را مشخص می‌کنیم</h3><p>مثلاً می‌پرسی «هم طراحی را دوست دارم، هم برنامه‌نویسی را. چطور بفهمم کدام مسیر بیشتر به من می‌آید؟»</p>
 <h3>۲. انتخاب‌ها را بررسی می‌کنیم</h3><p>آخرین بار که چیزی طراحی کردی یا کد نوشتی، کدام بخشش آن‌قدر جذاب بود که گذر زمان را حس نکردی؟ وقتی به مشکل خوردی، چه کار کردی؟</p>
 <h3>۳. قدم بعدی را انتخاب می‌کنی</h3><p>مثلاً تصمیم می‌گیری این هفته یک صفحهٔ ساده برای گروه مدرسه‌ات طراحی کنی، بخشی از آن را با کد بسازی و از هم‌گروهی‌هایت بازخورد بگیری.</p></div>
 </section>
 <section id="courses"><div class="wrap collection">
-<div class="label">دوره‌ها</div><h2>دوره‌های بهار کمالی</h2>
+<div class="illustrated"><div><div class="label">دوره‌ها</div><h2>دوره‌های بهار کمالی</h2></div><img class="line-art" src="/assets/site-images/07_WEB/art-exercise-on-dark.svg" alt="" loading="lazy"></div>
 <div id="courseList"><p>برای آشنایی با دورهٔ خودشناسی شغلی <a href="#contact">پیام بده</a>.</p></div>
 </div></section>
 <section id="magazine" class="wrap collection">
-<div class="label">یادداشت‌های بهار</div><h2>مجلهٔ کوچینگ</h2>
+<div class="illustrated"><div><div class="label">یادداشت‌های بهار</div><h2>مجلهٔ کوچینگ</h2></div><img class="line-art" src="/assets/site-images/07_WEB/art-magazine.svg" alt="" loading="lazy"></div>
 <div id="topics" role="group" aria-label="موضوع مقاله"></div>
 <div id="articles"></div>
 </section>

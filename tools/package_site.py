@@ -8,6 +8,8 @@ files = ['library-v1.css','library-v1.js','library.json','index.html','404.html'
          'assets/fonts/vazirmatn-arabic.woff2',
          'assets/site-images/04_BRAND/about-bahar-real-photo-transparent.png',
          'start/index.html']
+files.extend(f'assets/site-images/07_WEB/art-{name}.svg'
+             for name in ('reflect', 'steps', 'exercise-on-dark', 'magazine'))
 for route in ('about','coaching','faq','contact','privacy','terms'):
     files.extend([route+'.html',route+'/index.html'])
 with ZipFile(root.parent/'baharkamaly-site.zip','w',ZIP_DEFLATED) as archive:
