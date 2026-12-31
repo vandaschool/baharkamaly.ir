@@ -1,0 +1,26 @@
+nav{gap:clamp(14px,2vw,32px)}
+blockquote{border-right:3px solid var(--yellow);margin:32px 0 0;padding:0 20px;font-size:20px;color:#5A2F73}
+.collection{padding-block:64px}
+#courses{background:#141412;color:#EBEBEB}
+#courses .label{color:#F0CF16}
+#courses .label:before{background:currentColor}
+#courses article{margin-top:28px;padding:clamp(20px,4vw,54px);border-radius:24px;background:#FFF6C9;color:#141412;border-right:8px solid #F0CF16}
+#courses h3{font-size:28px}
+#courses article p{max-width:76ch}
+#courses details{border-color:#D9B800}
+#courses .btn{background:#141412;color:#EBEBEB}
+#courses .btn:hover{background:#5A2F73}
+#topics{display:flex;gap:8px;flex-wrap:wrap;margin:24px 0 32px}
+#topics button{font-size:15px;padding:4px 18px;border-radius:24px;border:1px solid #834D9F}
+#topics button[aria-pressed=true]{background:#5A2F73;color:#F1E9F7}
+#articles small{display:block;color:#5A2F73;font-weight:500}
+#articles summary{font-size:20px}
+#articles p{max-width:70ch}
+#articles details[open]{background:#F1E9F7;padding:22px;border-radius:18px;border:0}
+#magazine{border-bottom:1px solid var(--line)}
+@media(max-width:850px){
+nav{display:grid;grid-template-columns:repeat(3,1fr);text-align:center;gap:4px}
+.collection{padding-block:40px}
+#topics button{padding:3px 10px;font-size:14px}
+#articles summary{font-size:17px}
+}
