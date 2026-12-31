@@ -1,0 +1,65 @@
+<!doctype html><html lang="fa" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ویرایش دوره‌ها و مجله بهار کمالی</title>
+<style>
+body{font:16px/2 Tahoma,sans-serif;background:#F1E9F7;color:#141412;max-width:760px;margin:auto;padding:24px}
+input,textarea,button,select{box-sizing:border-box;font:inherit;border:1px solid #834D9F;background:white;border-radius:12px;padding:6px 12px;margin:4px 0 14px;width:100%}
+button{background:#F0CF16;cursor:pointer;width:auto}a{color:#5A2F73}form{padding:20px;background:white;border-radius:20px}
+</style>
+<h1>دوره‌ها و مجلهٔ بهار کمالی</h1>
+<p>برای ویرایش بعدی ابتدا <a href="https://github.com/vandaschool/baharkamaly.ir/blob/main/library.json" target="_blank">تازه‌ترین فایل سایت</a> را با Download raw file بگیر و اینجا انتخاب کن. با انتخاب فایل، فهرست زیر جایگزین می‌شود.</p>
+<input type="file" accept=".json" id="importFile">
+<select aria-label="انتخاب نوشته" id="list"></select>
+<form>
+<label>موضوع<select id="topic"><option>دوره</option><option>کوچینگ</option><option>مسیر شغلی</option><option>خودشناسی</option></select></label>
+<label>عنوان<input id="headline" required pattern=".*\S.*"></label>
+<label>متن<textarea id="bodyText" required rows="8"></textarea></label>
+<div id="courseFields">برای دوره، پاراگراف اول معرفی است و خط‌های بعدی زیر «تمرین شروع دوره» قرار می‌گیرند.
+<label>لینک دوره یا فایل عمومی (اختیاری)<input id="urlField" dir="ltr" type="url" pattern="https://.+" placeholder="https://"></label>
+بدون لینک، دکمهٔ پیامک نمایش داده می‌شود. برای محتوای پولی از لینک سامانهٔ آموزشی خودت استفاده کن.</div>
+<button>ذخیره در فهرست</button>
+</form>
+<p id="notice" role="status"></p>
+<button id="download">دانلود فهرست کامل</button>
+<p>برای انتشار، فایل دانلودشده را با نام دقیق <bdi>library.json</bdi> در <a target="_blank" href="https://github.com/vandaschool/baharkamaly.ir/upload/main">صفحهٔ بارگذاری گیت‌هاب</a> قرار بده و Commit changes را بزن. تا آن زمان تغییری روی سایت ایجاد نمی‌شود. قبل از بستن این صفحه حتماً فایل را دانلود کن.</p>
+<script type="application/json" id="initial">[]</script>
+<script>
+const get=id=>document.getElementById(id);
+let data=JSON.parse(get('initial').textContent);
+const select=get('list'), topic=get('topic'), form=document.querySelector('form');
+topic.onchange=()=>{get('courseFields').hidden=get('urlField').disabled=topic.value!=='دوره'};
+select.onchange=()=>{
+ const item=data[select.value] || {topic:'دوره'};
+ topic.value=item.topic;
+ get('headline').value=item.title||'';
+ get('bodyText').value=item.text||'';
+ get('urlField').value=item.link||'';
+ topic.onchange();
+};
+function render(i=-1){
+ select.replaceChildren(new Option('＋ افزودن دوره یا مقاله',-1),...data.map((x,n)=>new Option(x.title,n)));
+ select.value=i;
+ select.onchange();
+}
+get('importFile').onchange=async e=>{
+ try{
+ const entries=JSON.parse(await e.target.files[0].text());
+ if(!Array.isArray(entries)||!entries.every(x=>x.title&&x.text&&Array.from(topic.options).some(o=>o.value===x.topic)))throw Error();
+ data=entries; render(); get('notice').textContent='فهرست بارگذاری شد.';
+ }catch{get('notice').textContent='فایل معتبر نیست.'}
+};
+form.onsubmit=e=>{
+ e.preventDefault();
+ const item={topic:topic.value,title:get('headline').value.trim(),text:get('bodyText').value.trim()};
+ if(!item.text)return;
+ if(item.topic==='دوره')item.link=get('urlField').value;
+ const i=Number(select.value);
+ if(i<0)data.unshift(item);else data[i]=item;
+ render(Math.max(0,i));get('notice').textContent='در فهرست ذخیره شد. برای نگهداری تغییرات، فایل را دانلود کن.';
+};
+get('download').onclick=()=>{
+ const a=document.createElement('a');
+ a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));
+ a.download='library.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
+};
+render();
+</script></html>
