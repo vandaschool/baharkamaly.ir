@@ -10,7 +10,8 @@
 <link rel="stylesheet" href="/profile-v1.css">
 <link rel="stylesheet" href="/library-v1.css">
 <script defer src="/library-v1.js"></script>
-<script defer src="/profile-v1.js"></script>
+<link rel="stylesheet" href="/booking.css">
+<script defer src="/booking.js"></script>
 <style>
 .hero h2 strong{font-weight:800;color:#5A2F73}
 .hero h2 mark{display:inline-block;background:var(--yellow);color:var(--ink);padding:0 .45em;border-radius:.35em;margin-top:.18em}
@@ -54,7 +55,7 @@
 <h1>بهار کمالی‌ام</h1>
 <h2><strong>کوچ مسیر شغلی و مهارت‌های نرم<br><mark>نوجوانان ۱۵ تا ۱۸ سال</mark></strong></h2>
 <p>بین چند رشته مرددی؟ دوست داری وقتی دیگران دربارهٔ آینده‌ات حرف می‌زنند، نظر خودت را هم با اطمینان بگویی؟ با هم از تجربه‌های خودت شروع می‌کنیم تا علایقت را بهتر بشناسی، تصمیم بگیری و از انتخابت حرف بزنی.</p>
-<div class="actions"><a class="btn" href="#contact"><svg viewBox="0 0 24 24"><use href="#message"/></svg>پیام برای رزرو جلسه</a><a class="more" href="#coaching">کوچینگ چیست؟ <span>↓</span></a></div>
+<div class="actions"><a class="btn" href="#contact"><svg viewBox="0 0 24 24"><use href="#message"/></svg>فرم رزرو جلسه</a><a class="more" href="#coaching">کوچینگ چیست؟ <span>↓</span></a></div>
 </div>
 <div class="portrait"><div><img fetchpriority="high" src="/assets/site-images/04_BRAND/about-bahar-real-photo-transparent.png" alt="بهار کمالی"></div>
 <svg viewBox="0 0 160 240" aria-hidden="true"><use href="#sprig" transform="translate(160 0) scale(-1 1)"/></svg>
@@ -76,7 +77,8 @@
 <h3>۳. قدم بعدی را انتخاب می‌کنی</h3><p>مثلاً تصمیم می‌گیری این هفته یک صفحهٔ ساده برای گروه مدرسه‌ات طراحی کنی، بخشی از آن را با کد بسازی و از هم‌گروهی‌هایت بازخورد بگیری.</p></div>
 </section>
 <section id="courses"><div class="wrap collection">
-<div class="illustrated"><div><div class="label">دوره‌ها</div><h2>دوره‌های بهار کمالی</h2></div><img class="line-art" src="/assets/site-images/07_WEB/art-exercise-on-dark.svg" alt="" loading="lazy"></div>
+<h2>دوره‌ها</h2>
+<img class="journey" src="/growth.svg" width="480" style="height:auto" alt="جاده‌ای زرد میان تپه‌ها که به گلی شکفته در نور خورشید می‌رسد">
 <div id="courseList"><p>برای آشنایی با دورهٔ خودشناسی شغلی <a href="#contact">پیام بده</a>.</p></div>
 </div></section>
 <section id="magazine" class="wrap collection">
@@ -91,11 +93,27 @@
 <details><summary>هزینه و مدت جلسه چقدر است؟</summary><p>برای اطلاع از هزینه، مدت و زمان‌های آزاد <a href="#contact">پیام بده</a>. قبل از قطعی شدن رزرو دربارهٔ این موارد هماهنگ می‌کنیم.</p></details>
 </div></section>
 <section id="contact"><div class="wrap">
-<h2>برای رزرو جلسه پیام بده</h2>
-<p>برای هماهنگی جلسهٔ کوچینگ نوجوانان ۱۵ تا ۱۸ سال، خودت یا یکی از والدینت می‌توانید پیام بدهید. کافی است بنویسی «سلام بهار، برای رزرو جلسهٔ کوچینگ چه زمان‌هایی در دسترسه؟» رزرو بعد از هماهنگی و تأیید زمان جلسه قطعی می‌شود.</p>
-<div class="actions"><a class="btn" href="sms:+989198091637"><svg viewBox="0 0 24 24"><use href="#message"/></svg>ارسال پیامک</a><a class="btn" href="mailto:baharkamaly.ir@gmail.com?subject=درخواست%20جلسه%20کوچینگ">ارسال ایمیل</a></div>
-<div class="actions"><button dir="ltr" type="button" title="کپی شماره">۰۹۱۹ ۸۰۹ ۱۶۳۷ (کپی)</button><a dir="ltr" href="mailto:baharkamaly.ir@gmail.com">baharkamaly.ir@gmail.com</a></div>
-<div role="status"></div>
+<h2>برای رزرو جلسه فرم را تکمیل کنید</h2>
+<p>نوجوانان ۱۵ تا ۱۸ سال یا والدینشان می‌توانند درخواست جلسه بدهند. زمان جلسه پس از هماهنگی با من قطعی می‌شود.</p>
+<form id="booking" method="post">
+<div class="fields">
+<label>نام کوچک<input id="firstName" required maxlength="40" autocomplete="given-name" pattern=".*\S.*"></label>
+<label>شمارهٔ تماس<input id="phone" required type="tel" inputmode="tel" autocomplete="tel" dir="ltr" maxlength="20" placeholder="0912 000 0000"></label>
+<label>موضوع جلسه<select id="subject" required>
+<option value="">انتخاب کنید</option><option>انتخاب رشته و مسیر شغلی</option><option>خودشناسی شغلی</option><option>مهارت‌های نرم</option><option>آشنایی با کوچینگ</option></select></label>
+<label>زمان مناسب تماس (اختیاری)<select id="availability"><option>فرقی ندارد</option><option>صبح</option><option>ظهر</option><option>عصر</option></select></label>
+</div>
+<p>با انتخاب یکی از دکمه‌ها، متن درخواست در برنامهٔ پیامک یا ایمیل شما باز می‌شود. برای تکمیل درخواست، در همان برنامه «ارسال» را بزنید.</p>
+<div class="actions">
+<button type="submit" class="btn" value="sms">ارسال پیامک</button>
+<button type="submit" class="btn email" value="email">ارسال ایمیل</button>
+<button type="button" id="copyRequest">کپی متن درخواست</button>
+</div>
+<div id="feedback" role="status"></div>
+<noscript>برای آماده‌سازی پیام، جاوااسکریپت را فعال کنید یا از راه‌های تماس زیر استفاده کنید.</noscript>
+</form>
+<div class="actions"><button id="copyNumber" dir="ltr" type="button" title="کپی شماره">۰۹۱۹ ۸۰۹ ۱۶۳۷ (کپی)</button><a dir="ltr" href="mailto:baharkamaly.ir@gmail.com">baharkamaly.ir@gmail.com</a></div>
+<div id="numberStatus" role="status"></div>
 </div></section>
 </main>
 <footer class="wrap">© بهار کمالی <a href="/privacy">حریم خصوصی</a> <a href="/terms">شرایط</a> <a href="#home">بازگشت به بالا ↑</a></footer>
