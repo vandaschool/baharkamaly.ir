@@ -21,13 +21,10 @@ function entry(item) {
     const linked = /^https:\/\//i.test(item.link);
     const action = element('a', linked ? 'مشاهدهٔ دوره' : 'پرسش دربارهٔ زمان برگزاری');
     action.className = 'btn';
-    action.href = linked ? item.link : 'sms:+989198091637?body=' +
-      encodeURIComponent('سلام بهار، می‌خواستم از زمان برگزاری دورهٔ «' + item.title + '» باخبر بشم.');
-    const contact = element('a','راه‌های تماس');
-    contact.href = '#contact';
+    action.href = linked ? item.link : '#contact';
     const row = element('div','');
     row.className = 'actions';
-    row.append(action,contact);
+    row.append(action);
     box.append(row);
   }
   return box;

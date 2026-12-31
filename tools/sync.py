@@ -28,7 +28,7 @@ FOOT = [("مسیرها", [("teen-13-15.html", "۱۳ تا ۱۵ سال"), ("teen-1
                              ("coaching.html#schools", "برای مدرسه‌ها"), ("faq.html", "پرسش‌های متداول"), ("contact.html", "ارتباط با بهار")])]
 PERSON = {"@type": "Person", "@id": O + "/#bahar", "name": "بهار کمالی", "url": O + "/",
           "image": O + "/assets/og/about.jpg", "jobTitle": "کوچ توسعه فردی و مسیر شغلی نوجوانان",
-          "email": "baharkamaly.ir@gmail.com", "telephone": "+989198091637",
+          "telephone": "+982191098493",
           "knowsAbout": ["کوچینگ نوجوان", "خودشناسی نوجوانان", "مسیر شغلی نوجوانان", "آموزش کارآفرینی"],
           "affiliation": [{"@type": "Organization", "name": "مجموعه کاردرست"}, {"@type": "Organization", "name": "اتاق بازرگانی اصفهان"}]}
 VANDA = {"@type": "Organization", "name": "مدرسه مهارت‌های نرم وندا", "url": "https://vandaschool.ir", "founder": {"@id": O + "/#bahar"}}

@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>بهار کمالی | کوچ مسیر شغلی و مهارت‌های نرم نوجوانان ۱۵ تا ۱۸ سال</title>
 <link rel="icon" href="/assets/site-images/07_WEB/logo-192.webp">
-<meta name="description" content="با بهار کمالی، کوچ مسیر شغلی و مهارت‌های نرم نوجوانان ۱۵ تا ۱۸ سال، آشنا شوید. درباره روند کوچینگ بخوانید و برای هماهنگی جلسه پیام بدهید.">
+<meta name="description" content="با بهار کمالی، کوچ مسیر شغلی و مهارت‌های نرم نوجوانان ۱۵ تا ۱۸ سال، آشنا شوید. درباره روند کوچینگ بخوانید و برای هماهنگی جلسه تماس بگیرید.">
 <link rel="canonical" href="https://baharkamaly.ir/">
 <link rel="stylesheet" href="/profile-v1.css">
 <link rel="stylesheet" href="/library-v1.css">
-<script defer src="/library-v1.js"></script>
+<script defer src="/library-v1.js?v=2"></script>
 <link rel="stylesheet" href="/booking.css">
-<script defer src="/booking.js"></script>
+<script defer src="/booking.js?v=2"></script>
 <style>
 .hero h2 strong{font-weight:800;color:#5A2F73}
 .hero h2 mark{display:inline-block;background:var(--yellow);color:var(--ink);padding:0 .45em;border-radius:.35em;margin-top:.18em}
@@ -79,7 +79,7 @@
 <section id="courses"><div class="wrap collection">
 <h2>دوره‌ها</h2>
 <img class="journey" src="/growth.svg" width="480" style="height:auto" alt="جاده‌ای زرد میان تپه‌ها که به گلی شکفته در نور خورشید می‌رسد">
-<div id="courseList"><p>برای آشنایی با دورهٔ خودشناسی شغلی <a href="#contact">پیام بده</a>.</p></div>
+<div id="courseList"><p>برای آشنایی با دورهٔ خودشناسی شغلی <a href="#contact">تماس بگیر</a>.</p></div>
 </div></section>
 <section id="magazine" class="wrap collection">
 <div class="illustrated"><div><div class="label">یادداشت‌های بهار</div><h2>مجلهٔ کوچینگ</h2></div><img class="line-art" src="/assets/site-images/07_WEB/art-magazine.svg" alt="" loading="lazy"></div>
@@ -90,30 +90,29 @@
 <h2>سؤالات متداول</h2><div>
 <details><summary>برای جلسهٔ اول چه چیزی آماده کنم؟</summary><p>یک سؤال یا موقعیتی که این روزها ذهنت را مشغول کرده کافی است. اگر هنوز نمی‌توانی مسئله را دقیق بیان کنی، با هم آن را روشن می‌کنیم.</p></details>
 <details><summary>کوچینگ چه تفاوتی با مشاوره و درمان دارد؟</summary><p>مشاور ممکن است بر اساس تخصصش راهکار پیشنهاد بدهد. در کوچینگ با پرسش و گفت‌وگو راه متناسب با شرایطت را پیدا می‌کنی. برای تشخیص یا درمان مشکلات سلامت روان باید به متخصص سلامت روان مراجعه کنی.</p></details>
-<details><summary>هزینه و مدت جلسه چقدر است؟</summary><p>برای اطلاع از هزینه، مدت و زمان‌های آزاد <a href="#contact">پیام بده</a>. قبل از قطعی شدن رزرو دربارهٔ این موارد هماهنگ می‌کنیم.</p></details>
+<details><summary>هزینه و مدت جلسه چقدر است؟</summary><p>برای اطلاع از هزینه، مدت و زمان‌های آزاد <a href="#contact">تماس بگیر</a>. قبل از قطعی شدن رزرو دربارهٔ این موارد هماهنگ می‌کنیم.</p></details>
 </div></section>
 <section id="contact"><div class="wrap">
-<h2>برای رزرو جلسه فرم را تکمیل کنید</h2>
+<h2>درخواست رزرو جلسه</h2>
 <p>نوجوانان ۱۵ تا ۱۸ سال یا والدینشان می‌توانند درخواست جلسه بدهند. زمان جلسه پس از هماهنگی با من قطعی می‌شود.</p>
 <form id="booking" method="post">
 <div class="fields">
 <label>نام کوچک<input id="firstName" required maxlength="40" autocomplete="given-name" pattern=".*\S.*"></label>
-<label>شمارهٔ تماس<input id="phone" required type="tel" inputmode="tel" autocomplete="tel" dir="ltr" maxlength="20" placeholder="0912 000 0000"></label>
+<label>شمارهٔ تماس شما<input id="phone" required type="tel" inputmode="tel" autocomplete="tel" dir="ltr" maxlength="20" placeholder="09xx xxx xxxx"></label>
 <label>موضوع جلسه<select id="subject" required>
 <option value="">انتخاب کنید</option><option>انتخاب رشته و مسیر شغلی</option><option>خودشناسی شغلی</option><option>مهارت‌های نرم</option><option>آشنایی با کوچینگ</option></select></label>
-<label>زمان مناسب تماس (اختیاری)<select id="availability"><option>فرقی ندارد</option><option>صبح</option><option>ظهر</option><option>عصر</option></select></label>
+<label>روز و تاریخ پیشنهادی جلسه<select id="availability" required><option value="">تاریخ را انتخاب کنید</option></select></label>
 </div>
-<p>با انتخاب یکی از دکمه‌ها، متن درخواست در برنامهٔ پیامک یا ایمیل شما باز می‌شود. برای تکمیل درخواست، در همان برنامه «ارسال» را بزنید.</p>
+<p>تاریخ‌ها شمسی و به وقت تهران هستند. این فرم فقط متن درخواست را آماده می‌کند. برای هماهنگی و تأیید جلسه تماس بگیرید.</p>
 <div class="actions">
-<button type="submit" class="btn" value="sms">ارسال پیامک</button>
-<button type="submit" class="btn email" value="email">ارسال ایمیل</button>
+<button type="submit" class="btn">مشاهدهٔ درخواست</button>
 <button type="button" id="copyRequest">کپی متن درخواست</button>
 </div>
-<div id="feedback" role="status"></div>
-<noscript>برای آماده‌سازی پیام، جاوااسکریپت را فعال کنید یا از راه‌های تماس زیر استفاده کنید.</noscript>
+<div id="feedback" role="status" style="white-space:pre-line"></div>
+<noscript>برای انتخاب تاریخ جاوااسکریپت را فعال کنید یا تلفنی هماهنگ کنید.</noscript>
 </form>
-<div class="actions"><button id="copyNumber" dir="ltr" type="button" title="کپی شماره">۰۹۱۹ ۸۰۹ ۱۶۳۷ (کپی)</button><a dir="ltr" href="mailto:baharkamaly.ir@gmail.com">baharkamaly.ir@gmail.com</a></div>
-<div id="numberStatus" role="status"></div>
+<p>برای صحبت با بهار کمالی با این شماره تماس بگیرید.</p>
+<div class="actions"><a class="btn" dir="ltr" href="tel:+982191098493">۰۲۱ ۹۱۰۹ ۸۴۹۳</a></div>
 </div></section>
 </main>
 <footer class="wrap">© بهار کمالی <a href="/privacy">حریم خصوصی</a> <a href="/terms">شرایط</a> <a href="#home">بازگشت به بالا ↑</a></footer>
